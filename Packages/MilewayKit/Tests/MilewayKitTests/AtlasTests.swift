@@ -122,6 +122,7 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
 
 @Suite struct Wording {
     @Test func amounts() {
+        #expect(Units.miles.total([3017.3, 469.2, 663.3]) == "4,149 miles" && Units.kilometers.total([100, 100]) == "322 kilometers")
         #expect(Units.miles.text(2171.7) == "2,172 miles" && Units.kilometers.text(100) == "161 kilometers" && Units.miles.text(1) == "1 mile" && Units.miles.text(3.14) == "3.1 miles")
         #expect(Units.miles.up(11158) == "11,158 feet")
         #expect(Words.place(1) == "1st" && Words.place(12) == "12th" && Words.place(23) == "23rd")

@@ -18,6 +18,11 @@ public enum Units: String, Codable, Sendable, CaseIterable {
     public func word(for miles: Double) -> String { number(miles) == "1" ? (self == .miles ? "mile" : "kilometer") : word }
     /// "2,172 miles"
     public func text(_ miles: Double) -> String { number(miles) + " " + word(for: miles) }
+    /// The sum of several distances as they are shown, so that it matches when somebody adds them up.
+    public func total(_ miles: [Double]) -> String {
+        let sum = miles.reduce(0.0) { let v = distance($1); return $0 + (v < 9.95 ? (v * 10).rounded() / 10 : v.rounded()) }
+        return text(self == .miles ? sum : sum / 1.609344)
+    }
     /// "11,158 feet"
     public func up(_ feet: Double) -> String { Self.plain(height(feet)) + (self == .miles ? " feet" : " meters") }
     public func upNumber(_ feet: Double) -> String { Self.plain(height(feet)) }

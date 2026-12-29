@@ -174,7 +174,7 @@ struct ListPage: View {
                             Text("Add the roads you want to keep together.").font(.reading).foregroundStyle(Look.quiet).padding(.horizontal, Look.side).padding(.top, 4)
                         } else {
                             Sketch(roads, color: Look.greenText, width: 3).aspectRatio(1.55, contentMode: .fit).padding(.horizontal, 10).padding(.top, 8)
-                            Text("\(Words.count(roads.count, "road")), \(u.text(roads.reduce(0) { $0 + $1.miles })) in all").font(.lead).padding(.horizontal, Look.side).padding(.top, 14).padding(.bottom, 8)
+                            Text("\(Words.count(roads.count, "road")), \(u.total(roads.map(\.miles))) in all").font(.lead).padding(.horizontal, Look.side).padding(.top, 14).padding(.bottom, 8)
                             ForEach(roads) { r in
                                 HStack(spacing: 0) {
                                     Button { app.open(.road(r.id)) } label: { RoadRow(road: r, figure: isEditing ? nil : u.text(r.miles), showsArrow: !isEditing) }.buttonStyle(QuietPress())

@@ -57,7 +57,7 @@ private struct FollowView: View {
         .onChange(of: isFlat) { drive.isHeld = !isFlat && !report.isReady }
         .task(id: isFlat) {
             // If the land doesn't come, don't leave the person waiting.
-            guard !isFlat else { return }
+            guard !isFlat, Launch.open != "follow" else { return }
             try? await Task.sleep(for: .seconds(12))
             if !Task.isCancelled, !isFlat, !report.isReady { isFlat = true; note = "The mountain view is slow to load, so here is the flat map." }
         }

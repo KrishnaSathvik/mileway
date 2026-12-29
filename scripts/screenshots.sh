@@ -15,6 +15,8 @@ shot() { # name, light or dark, seconds to wait, launch arguments
   xcrun simctl ui "$sim" appearance "$look"
   xcrun simctl terminate "$sim" $id 2>/dev/null || true
   xcrun simctl launch "$sim" $id -mwReset YES -AppleLanguages "(en-US)" -AppleLocale en_US "$@" >/dev/null
+  # The older Macs draw much more slowly.
+  [[ "$(uname -m)" == arm64 ]] || wait=$(( wait * 5 / 2 + 6 ))
   sleep "$wait"
   # A slow Mac may not have drawn the screen yet: an empty one makes a very small file.
   local tries=0

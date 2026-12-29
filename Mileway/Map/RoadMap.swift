@@ -28,17 +28,21 @@ struct MapMark: Hashable {
 extension MapMark {
     /// Spots for signs, one on each line, as far from each other as they can be.
     static func apart(_ lines: [(line: RoadLine, from: Double, to: Double)]) -> [Coordinate] {
-        var placed: [Coordinate] = []
+        var placed: [Coordinate] = [], before: [Coordinate] = []
         for l in lines {
             let options = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88].map { l.line.point(at: l.from + (l.to - l.from) * $0) }
             var best = options[0], most = -1.0
             for (i, p) in options.enumerated() {
                 let room: Double = placed.map { $0.miles(to: p) }.min() ?? 1
                 // The middle of the road wins when there is little between them.
-                let worth = room * (1 - Double(i) * 0.03)
+                var worth = room * (1 - Double(i) * 0.03)
+                // Where two roads are one, the sign of the road that came first in the list stands there.
+                if before.contains(where: { abs($0.lat - p.lat) < 0.007 && abs($0.lon - p.lon) < 0.012 && $0.miles(to: p) < 0.45 }) { worth *= 0.1 }
                 if worth > most { (best, most) = (p, worth) }
             }
             placed.append(best)
+            let n = min(max(Int((l.to - l.from) / 0.6), 1), 400)
+            before += (0...n).map { l.line.point(at: l.from + (l.to - l.from) * Double($0) / Double(n)) }
         }
         return placed
     }
