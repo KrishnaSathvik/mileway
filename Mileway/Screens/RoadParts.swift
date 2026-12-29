@@ -60,7 +60,7 @@ struct GeographyPart: View {
         VStack(alignment: .leading, spacing: 0) {
             RoadMap(shows: MapShows(look: .standard, kinds: [], signs: false), picked: road.id, marks: [MapMark(at: app.atlas.line(road).point(at: at), kind: .here)],
                     view: MapAim(aim: .box(road.box, most: 11)), covered: UIEdgeInsets(top: 24, left: 26, bottom: 24, right: 26), isInteractive: false, summary: "Map of \(road.title)")
-                .frame(height: 190)
+                .frame(height: 158)
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 0) {

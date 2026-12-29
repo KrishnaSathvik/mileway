@@ -266,7 +266,7 @@ struct RoadStrip: View {
     var body: some View {
         RoadMap(shows: MapShows(look: Settings.shared.mapShows.look, kinds: [], signs: false, towns: false),
                 lines: [MapLine(id: road.id, points: app.atlas.line(road).parts.map(\.points), color: UIColor(Color(light: 0x17191A, dark: 0xE9EFEC)), width: 6.5, hasPaint: true)],
-                marks: marks, view: MapAim(aim: .box(road.box, most: 11.5)), covered: UIEdgeInsets(top: 34, left: 34, bottom: 62, right: 34), isInteractive: false,
+                marks: marks, view: MapAim(aim: .box(road.box, most: 11.5)), covered: UIEdgeInsets(top: 34, left: 46, bottom: 62, right: 46), isInteractive: false,
                 summary: "Map of \(road.title)")
     }
 
