@@ -116,7 +116,11 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
     /// Words people should never have to read in the app.
     @Test func plainWords() throws {
         let c = try Content(folder: folder)
-        let all = c.cities.flatMap { x in [x.intro] + x.steps.flatMap { [$0.role, $0.text] } } + c.collections.flatMap { x in [x.title, x.text] + x.roads.map(\.note) } + c.moments.flatMap { [$0.title, $0.text] } + c.stories.values.flatMap { [$0.lead] + $0.text + $0.dates.map(\.text) }
+        var all: [String] = []
+        for x in c.cities { all.append(x.intro); for s in x.steps { all.append(s.role); all.append(s.text) } }
+        for x in c.collections { all.append(x.title); all.append(x.text); for r in x.roads { all.append(r.note) } }
+        for m in c.moments { all.append(m.title); all.append(m.text) }
+        for s in c.stories.values { all.append(s.lead); all += s.text; for d in s.dates { all.append(d.text) } }
         for t in all { for w in ["concurren", "auxiliary", "terminus", "corridor", "decommission", "designat", "controlled-access", "segment", "—", "–"] { #expect(!t.lowercased().contains(w), "\(w) in: \(t)") } }
     }
 }

@@ -38,8 +38,8 @@ jobs:
         run: |
           xcodebuild build-for-testing -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
             -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary \
-            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-expression-type-checking=700 -Xfrontend -warn-long-function-bodies=1500' SWIFT_OPTIMIZATION_LEVEL=-O CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
-            || { grep -E "error:" -A3 build.log | grep -vE '^--$' | awk '!seen[$0]++' | head -400; grep -E "warning:.*(actor|isolat|Sendable)" build.log | sort -u | head -5; exit 1; }
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-expression-type-checking=700 -Xfrontend -warn-long-function-bodies=1500' SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|^ld: |^Undefined|referenced from" -B2 -A3 build.log | grep -vE '^--$' | cut -c1-600 | awk '!seen[$0]++' | head -400; grep -E "warning:.*(actor|isolat|Sendable)" build.log | sort -u | head -5; exit 1; }
           sed -n '/Build Timing Summary/,$p' build.log | head -12
           grep -E "/mileway/(Mileway|Packages).*warning:" build.log | sort -u | head -30 || true
           xcrun simctl bootstatus "$SIM" -b > /dev/null
