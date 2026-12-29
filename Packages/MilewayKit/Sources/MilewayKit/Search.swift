@@ -98,6 +98,7 @@ public struct Search: Sendable {
                     }
                 }
                 var s = exact ? 0.0 : 100
+                if let f = n.family, f.count == 2, f != "us", r.kind == .state { s -= 3 }
                 s += [.main: 0, .historic: 1, .us: 3, .city: 2, .toll: 4, .state: 5, .scenic: 4][r.kind] ?? 6
                 if let here, r.miles < 200 { s += min(here.miles(to: r.middle) / 400, 6) - 3 }
                 return s - min(r.miles, 3000) / 4000

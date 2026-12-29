@@ -85,6 +85,8 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         #expect(b.first?.contains { $0.hasPrefix("I-55 ") } == true, "\(b)")
         let c = names("Los Angeles", "New York")
         #expect(!c.isEmpty, "\(c)")
+        // I-69 is in pieces. No way may jump from Texas to Kentucky on it.
+        #expect(!c.contains { w in w.contains { $0.hasPrefix("I-69 ") } }, "\(c)")
         print("WAYS", a, b, c, names("Seattle", "Miami"), names("Dallas", "Houston"), names("Phoenix", "Denver"))
     }
 }

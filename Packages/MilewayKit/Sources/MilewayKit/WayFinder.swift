@@ -22,6 +22,9 @@ public final class WayFinder: @unchecked Sendable {
     private let roads: [Road]
     private let joins: [[Join]]
     private let index: [String: Int]
+    /// Where a road stops and starts again somewhere else. Nobody can drive across.
+    private struct Break { let mile: Double, before: Coordinate, after: Coordinate }
+    private let breaks: [Int: [Break]]
 
     public init(atlas: Atlas, folder: URL) throws {
         self.atlas = atlas
@@ -35,6 +38,15 @@ public final class WayFinder: @unchecked Sendable {
             }
         }
         index = Dictionary(uniqueKeysWithValues: roads.enumerated().map { ($0.element.id, $0.offset) })
+        var found: [Int: [Break]] = [:]
+        for (i, r) in roads.enumerated() where r.lineCounts.count > 1 {
+            let parts = atlas.line(r).parts
+            for (a, b) in zip(parts, parts.dropFirst()) {
+                guard let end = a.points.last, let start = b.points.first, let mile = a.miles.last, end.miles(to: start) > 3 else { continue }
+                found[i, default: []].append(Break(mile: mile, before: end, after: start))
+            }
+        }
+        breaks = found
     }
 
     /// Up to three different ways, the most direct first. Ways on fewer roads are favored over ones that keep changing.
@@ -92,11 +104,24 @@ public final class WayFinder: @unchecked Sendable {
                 if v < cost[m] ?? .infinity { cost[m] = v; from[m] = n; heap.push(v, m) }
             }
             let s = stops(n.road), i = s.firstIndex(of: n.mile) ?? 0
-            if i > 0 { reach(Node(road: n.road, mile: s[i - 1]), c + (n.mile - s[i - 1]) * weight(n.road)) }
-            if i + 1 < s.count { reach(Node(road: n.road, mile: s[i + 1]), c + (s[i + 1] - n.mile) * weight(n.road)) }
+            let holes = breaks[n.road] ?? []
+            func isWhole(_ x: Double, _ y: Double) -> Bool { !holes.contains { $0.mile > min(x, y) + 0.15 && $0.mile < max(x, y) - 0.15 } }
+            // Right at a break the same mile stands for two places. Which one it is depends on how we got there.
+            var canGoBack = true, canGoOn = true, spot: Coordinate?
+            if let hole = holes.first(where: { abs($0.mile - n.mile) <= 0.15 }) {
+                let isBefore: Bool
+                if let p = from[n], p.road == n.road { isBefore = p.mile < n.mile } else {
+                    let c = from[n].map { atlas.line(roads[$0.road]).point(at: $0.mile) } ?? a
+                    isBefore = c.miles(to: hole.before) < c.miles(to: hole.after)
+                }
+                (canGoBack, canGoOn, spot) = (isBefore, !isBefore, isBefore ? hole.before : hole.after)
+            }
+            if i > 0, canGoBack, isWhole(n.mile, s[i - 1]) { reach(Node(road: n.road, mile: s[i - 1]), c + (n.mile - s[i - 1]) * weight(n.road)) }
+            if i + 1 < s.count, canGoOn, isWhole(n.mile, s[i + 1]) { reach(Node(road: n.road, mile: s[i + 1]), c + (s[i + 1] - n.mile) * weight(n.road)) }
             for j in joins[n.road] where j.mile == n.mile && !without.contains(roads[j.road].id) {
                 // Leave the new road at the stop closest to where the two meet.
                 guard let m = stops(j.road).min(by: { abs($0 - j.other) < abs($1 - j.other) }), abs(m - j.other) < 3 else { continue }
+                if let spot, atlas.line(roads[j.road]).point(at: j.other).miles(to: spot) > 5 { continue }
                 reach(Node(road: j.road, mile: m), c + 9)
             }
         }
