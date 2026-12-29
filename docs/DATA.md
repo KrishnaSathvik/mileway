@@ -29,7 +29,7 @@ Interstates with even numbers run west to east and odd ones south to north, and 
 
 ## Written parts
 
-- History: 128 roads have a written past: nearly every main Interstate, 25 US highways and most roads with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
+- History: 128 roads have a written past: 80 of the 82 main Interstates, 22 US highways and 26 other roads, most of them with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
 - Cities: 56 metro areas. Denver and Kansas City were written by hand. The others are built by rules from the map: which side of the city a road is on, where it goes on to, what it joins (`cities.py`).
 - Collections and the time machine: `collect.py` and `moments.py`, each moment with its source.
 - Number rules: the Interstate and US highway articles on Wikipedia, which cite AASHTO.
