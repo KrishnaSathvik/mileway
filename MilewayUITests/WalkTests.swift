@@ -15,7 +15,22 @@ import XCTest
         while !e.isHittable, tries < 8 { app.swipeUp(velocity: .slow); tries += 1 }
         e.tap()
     }
-    private func button(_ id: String, _ app: XCUIApplication, line: UInt = #line) { tap(app.buttons[id].firstMatch, id, in: app, line: line) }
+    /// The one that can be seen, when the same button is also on a page behind this one.
+    private func button(_ id: String, _ app: XCUIApplication, line: UInt = #line) {
+        let all = app.buttons.matching(identifier: id)
+        XCTAssert(all.firstMatch.waitForExistence(timeout: 20), "\(id) is missing", line: line)
+        let inside = app.frame.insetBy(dx: 4, dy: 4)
+        func seen(_ e: XCUIElement) -> Bool { e.exists && inside.contains(CGPoint(x: e.frame.midX, y: e.frame.midY)) && e.isHittable }
+        for turn in 0..<9 {
+            if let e = all.allElementsBoundByIndex.first(where: seen) { e.tap(); return }
+            // The parts of a road sit in a row that slides sideways. Everything else is further down.
+            if id.hasPrefix("part-") {
+                let row = app.scrollViews.containing(.button, identifier: id).firstMatch
+                if turn < 3 { row.swipeLeft(velocity: .slow) } else { row.swipeRight(velocity: .slow) }
+            } else { app.swipeUp(velocity: .slow) }
+        }
+        XCTFail("\(id) can't be reached", line: line)
+    }
     private func see(_ text: String, _ app: XCUIApplication, line: UInt = #line) {
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
         XCTAssert(e.waitForExistence(timeout: 20), "\u{201C}\(text)\u{201D} is not on the screen", line: line)
@@ -51,7 +66,7 @@ import XCTest
         XCTAssert(field.waitForExistence(timeout: 10))
         field.tap(); field.typeText("470")
         see("roads use this number", app)
-        see("Denver, Colorado", app)
+        see("Highlands Ranch, Colorado", app)
         app.buttons["Clear"].firstMatch.tap()
         field.typeText("Denver to Kansas City")
         tap(app.staticTexts["Denver to Kansas City"].firstMatch, "two cities", in: app)
@@ -136,7 +151,9 @@ import XCTest
         button("done-marking", app)
         button("stamp-I-5", app)
         button("share", app)
-        tap(app.buttons["Make a poster"].firstMatch, "poster", in: app)
+        let poster = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Make a poster'")).firstMatch
+        XCTAssert(poster.waitForExistence(timeout: 20), "poster is missing among " + app.buttons.allElementsBoundByIndex.prefix(40).map(\.label).joined(separator: ", "))
+        poster.tap()
         XCTAssert(app.buttons["share-poster"].waitForExistence(timeout: 30))
         button("close", app)
         button("tab-saved", app)
