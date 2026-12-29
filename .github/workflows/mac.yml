@@ -72,7 +72,7 @@ jobs:
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Mileway.app
           scripts/why.sh "$SIM"
       - name: Pictures of every screen
-        if: inputs.what == 'pictures'
+        if: startsWith(inputs.what, 'pictures')
         run: |
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | grep -v '^intel$' | head -1)
           app=build/Build/Products/Debug-iphonesimulator/Mileway.app
@@ -82,10 +82,11 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null; xcrun simctl install "$SIM" $app
           xcrun simctl launch "$SIM" com.krishnasathvik.mileway -mwReset YES; sleep 40
           xcrun simctl spawn "$SIM" launchctl list | grep -q mileway || { scripts/why.sh "$SIM"; exit 1; }
-          LOOK=dark scripts/screenshots.sh $app shots-dark "$other" "$only" & dark=$!
-          LOOK=light scripts/screenshots.sh $app shots "$SIM" "$only"
-          wait $dark
-          mv shots-dark/*.png shots/ || true
+          # pictures-light and pictures-dark share the work between two slow Macs.
+          dark=; [[ "${{ inputs.what }}" == pictures-light ]] || { LOOK=dark scripts/screenshots.sh $app shots-dark "$other" "$only" & dark=$!; }
+          [[ "${{ inputs.what }}" == pictures-dark ]] || LOOK=light scripts/screenshots.sh $app shots "$SIM" "$only"
+          [ -z "$dark" ] || wait $dark
+          mkdir -p shots; mv shots-dark/*.png shots/ || true
           xcrun simctl delete "$other"
           xcrun simctl spawn "$SIM" log show --last 10m --predicate 'process == "Mileway" AND messageType >= 16' --style compact | tail -40 > shots/log.txt || true
           cp Mileway.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved shots/
@@ -97,13 +98,13 @@ jobs:
           scripts/audit.sh build/Build/Products/Debug-iphonesimulator/Mileway.app shots "$SIM" "$small" "$only" "${{ inputs.what }}"
           cd shots; for f in $(ls *.png 2> /dev/null); do sips -Z 1100 "$f" > /dev/null; done; rm -f log.txt
       - name: Pictures as text, for reading them from the log
-        if: (inputs.what == 'pictures' || startsWith(inputs.what, 'audit')) && !cancelled()
+        if: (startsWith(inputs.what, 'pictures') || startsWith(inputs.what, 'audit')) && !cancelled()
         run: |
           cd shots
           for f in $(ls *.png 2> /dev/null); do sips -s format jpeg -s formatOptions ${{ startsWith(inputs.what, 'audit') && 55 || 80 }} "$f" --out "${f%.png}.jpg" > /dev/null; done
           tar -cf - $(ls *.jpg log.txt Package.resolved 2> /dev/null) | base64 -b 3000 | sed 's/^/SHOT:/'
       - uses: actions/upload-artifact@v4
-        if: (inputs.what == 'pictures' || startsWith(inputs.what, 'audit')) && !cancelled()
+        if: (startsWith(inputs.what, 'pictures') || startsWith(inputs.what, 'audit')) && !cancelled()
         with: { name: "shots-${{ inputs.mac }}", path: shots }
       - name: Walk through the app as a new user
         if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
