@@ -1,0 +1,30 @@
+# The same for the smallest iPhone.
+atlas 1 atlas
+denver-map 1 map -mwAt W105,39.75,9.2
+here 2 here -mwAt W106.0288,39.6451,234
+here-denied 1 here -mwDenied YES
+follow 1 follow -mwPart I-70 -mwAt 428
+follow-h1 1 follow -mwPart I-H1 -mwAt 10
+poster 2 poster -mwPart I-70
+hint 1 atlas -mwAt hint
+I-90-1 4 road -mwPart I-90
+I-90-2 4 road -mwPart I-90/journey
+I-90-3 3 road -mwPart I-90/geography
+I-90-4 3 road -mwPart I-90/connections
+I-90-5 3 road -mwPart I-90/sights
+I-90-6 3 road -mwPart I-90/history
+disc 8 discover
+city-denver 3 city -mwPart denver
+step-denver 1 city -mwPart denver -mwAt 7
+compare-r 5 compare -mwPart I-70/I-80
+compare 2 compare
+saved 4 saved -mwExample YES
+passport 3 passport -mwExample YES
+mark 1 passport -mwExample YES -mwAt mark
+settings 3 settings
+lesson 2 lesson -mwPart split
+signs 3 signs
+time 1 time -mwAt 1956
+ways 3 ways -mwPart Denver/Kansas_City
+pick 1 pick
+search 2 search -mwPart 70

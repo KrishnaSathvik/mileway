@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
 concurrency:
   # New pictures don't stop tests that are still running, and the other way around.
-  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only intel]') && github.sha || contains(github.event.head_commit.message, '[pictures]') && 'pictures' || 'tests' }}
+  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only intel]') && github.sha || contains(github.event.head_commit.message, '[pictures]') && 'pictures' || contains(github.event.head_commit.message, '[audit]') && 'audit' || 'tests' }}
   cancel-in-progress: true
 permissions:
   contents: read
   actions: read
 # GitHub's Macs are often busy, and a job that waits 15 minutes is dropped. So the work is asked for on two kinds
 # of Mac, and once more a while later when neither has begun. One of each is enough.
-# [pictures], [tests] or [release] in the commit message does only that. [only name|name] takes just the pictures whose names fit (the pattern can’t hold square brackets).
+# [pictures], [tests], [release] or [audit] in the commit message does only that. [audit] is a thorough look and never runs by itself. [only name|name] takes just the pictures whose names fit (the pattern can’t hold square brackets).
 jobs:
   plan:
     if: "!contains(github.event.head_commit.message, '[only intel]')"
@@ -23,7 +23,7 @@ jobs:
       - id: list
         env: { MESSAGE: "${{ github.event.head_commit.message }}" }
         run: |
-          what=$(grep -oE '\[(pictures|tests|release|crash)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
+          what=$(grep -oE '\[(pictures|tests|release|crash|audit)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
           [ -n "$what" ] || what="pictures tests release"
           list=$(for w in $what; do for m in macos-15 macos-26; do [[ "$w $m" = "release macos-15" ]] || echo "{\"what\":\"$w\",\"mac\":\"$m\"}"; done; done | paste -sd,)
           echo "list=[$list]" | tee -a "$GITHUB_OUTPUT"

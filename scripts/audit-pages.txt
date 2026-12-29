@@ -1,0 +1,79 @@
+# name, most screenfuls, what to open. Used by audit.sh for a look from top to bottom.
+I-70-1 5 road -mwPart I-70
+I-70-2 5 road -mwPart I-70/journey
+I-70-3 3 road -mwPart I-70/geography
+I-70-4 4 road -mwPart I-70/connections
+I-70-5 3 road -mwPart I-70/sights
+I-70-6 3 road -mwPart I-70/history
+I-375-MI-1 5 road -mwPart I-375-MI
+I-375-MI-2 5 road -mwPart I-375-MI/journey
+I-375-MI-3 3 road -mwPart I-375-MI/geography
+I-375-MI-4 4 road -mwPart I-375-MI/connections
+I-375-MI-5 3 road -mwPart I-375-MI/sights
+I-375-MI-6 3 road -mwPart I-375-MI/history
+US-163-1 5 road -mwPart US-163
+US-163-2 5 road -mwPart US-163/journey
+US-163-3 3 road -mwPart US-163/geography
+US-163-4 4 road -mwPart US-163/connections
+US-163-5 3 road -mwPart US-163/sights
+US-163-6 3 road -mwPart US-163/history
+nj-turnpike-1 5 road -mwPart nj-turnpike
+nj-turnpike-2 5 road -mwPart nj-turnpike/journey
+nj-turnpike-3 3 road -mwPart nj-turnpike/geography
+nj-turnpike-4 4 road -mwPart nj-turnpike/connections
+nj-turnpike-5 3 road -mwPart nj-turnpike/sights
+nj-turnpike-6 3 road -mwPart nj-turnpike/history
+I-H1-1 5 road -mwPart I-H1
+I-H1-2 5 road -mwPart I-H1/journey
+I-H1-3 3 road -mwPart I-H1/geography
+I-H1-4 4 road -mwPart I-H1/connections
+I-H1-5 3 road -mwPart I-H1/sights
+I-H1-6 3 road -mwPart I-H1/history
+US-400-1 5 road -mwPart US-400
+US-400-2 5 road -mwPart US-400/journey
+US-400-3 3 road -mwPart US-400/geography
+US-400-4 4 road -mwPart US-400/connections
+US-400-5 3 road -mwPart US-400/sights
+US-400-6 3 road -mwPart US-400/history
+disc 9 discover
+states 6 states
+state-CO 6 state -mwPart CO
+state-HI 5 state -mwPart HI
+state-AK 5 state -mwPart AK
+state-DE 5 state -mwPart DE
+cities 5 cities
+city-denver 4 city -mwPart denver
+city-kansas-city 4 city -mwPart kansas-city
+city-new-york 4 city -mwPart new-york
+city-houston 4 city -mwPart houston
+city-los-angeles 4 city -mwPart los-angeles
+city-atlanta 4 city -mwPart atlanta
+city-boise 4 city -mwPart boise
+city-raleigh 4 city -mwPart raleigh
+city-seattle 4 city -mwPart seattle
+city-omaha 4 city -mwPart omaha
+step-new-york 1 city -mwPart new-york -mwAt 3
+step-houston 1 city -mwPart houston -mwAt 2
+step-boise 1 city -mwPart boise -mwAt 1
+step-seattle 1 city -mwPart seattle -mwAt 4
+coll-shortest 3 collection -mwPart shortest
+coll-parks 4 collection -mwPart parks
+rank-highest 4 rankings -mwPart highest
+lessons 2 lessons
+signs 3 signs
+time 3 time -mwAt 1970
+compare 3 compare
+compare-3 6 compare -mwPart I-70/US-50/I-80
+saved 4 saved -mwExample YES
+saved-empty 2 saved
+list 2 list -mwExample YES
+passport 4 passport -mwExample YES
+settings 4 settings
+ways 4 ways -mwPart Denver/Kansas_City
+ways-far 3 ways -mwPart Seattle/Miami
+crossing 3 crossing -mwPart COKS
+town 4 town -mwPart St._Louis
+layers 2 layers
+search 3 search -mwPart denver
+search-odd 1 search -mwPart zzzz
+search-5 2 search -mwPart 5
