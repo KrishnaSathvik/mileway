@@ -102,3 +102,21 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         #expect(c.count == 2 && c[0].says.contains("I-70"))
     }
 }
+
+@Suite struct WrittenContent {
+    @Test func everyRoadInItExists() throws {
+        let c = try Content(folder: folder)
+        #expect(c.cities.count > 50 && c.collections.count > 10 && c.moments.count > 20 && c.stories.count > 55)
+        for x in c.cities { #expect(x.steps.count > 1, "\(x.id)"); for s in x.steps { #expect(atlas[s.road] != nil && s.to > s.from && s.to <= atlas[s.road]!.miles + 1, "\(x.id) \(s.road)") } }
+        for x in c.collections { for r in x.roads { #expect(atlas[r.road] != nil, "\(x.id) \(r.road)") } }
+        for m in c.moments { for r in m.roads { #expect(atlas[r] != nil, "\(m.year) \(r)") } }
+        for (id, s) in c.stories { #expect(atlas[id] != nil && !s.sources.isEmpty, "\(id)") }
+        #expect(c.moments.map(\.year) == c.moments.map(\.year).sorted())
+    }
+    /// Words people should never have to read in the app.
+    @Test func plainWords() throws {
+        let c = try Content(folder: folder)
+        let all = c.cities.flatMap { x in [x.intro] + x.steps.flatMap { [$0.role, $0.text] } } + c.collections.flatMap { x in [x.title, x.text] + x.roads.map(\.note) } + c.moments.flatMap { [$0.title, $0.text] } + c.stories.values.flatMap { [$0.lead] + $0.text + $0.dates.map(\.text) }
+        for t in all { for w in ["concurren", "auxiliary", "terminus", "corridor", "decommission", "designat", "controlled-access", "segment", "—", "–"] { #expect(!t.lowercased().contains(w), "\(w) in: \(t)") } }
+    }
+}

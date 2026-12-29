@@ -33,7 +33,8 @@ jobs:
         if: inputs.what == 'tests' && !contains(github.event.head_commit.message, '[only ')
         run: set -o pipefail; swift test --package-path Packages/MilewayKit 2>&1 | grep -vE '^\[|◇' | tail -90
       - name: Build
-        if: inputs.what != 'release'
+        id: build
+        if: inputs.what != 'release' && !cancelled()
         run: |
           xcodebuild build-for-testing -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
             -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary \
@@ -83,7 +84,7 @@ jobs:
         if: inputs.what == 'pictures'
         with: { name: "shots-${{ inputs.mac }}", path: shots }
       - name: Walk through the app as a new user
-        if: inputs.what == 'tests'
+        if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
         run: |
           set -o pipefail
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
