@@ -40,9 +40,11 @@ enum MapStyle {
     static func file(_ shows: MapShows, isDark: Bool, online: Bool) -> URL {
         guard var style = templates[isDark], var layers = style["layers"] as? [[String: Any]], var sources = style["sources"] as? [String: Any] else { return empty }
         // Roads that are switched off are left out of every layer that draws or names them.
+        // A plain set of names: Xcode 26 on macOS 15 turned a shorter way of writing this into code that crashed.
+        let wanted = Set(shows.kinds.map { $0.rawValue })
         for i in layers.indices {
             guard let filter = layers[i]["filter"] as? [Any], filter.count == 3, let literal = filter[2] as? [Any], let kinds = literal.last as? [String], filter[0] as? String == "in" else { continue }
-            layers[i]["filter"] = ["in", ["get", "k"], ["literal", kinds.filter { k in RoadKind(rawValue: k).map(shows.kinds.contains) ?? false }]] as [Any]
+            layers[i]["filter"] = ["in", ["get", "k"], ["literal", kinds.filter { wanted.contains($0) }]] as [Any]
         }
         func set(_ id: String, _ group: String, _ key: String, _ value: Any) {
             guard let i = layers.firstIndex(where: { $0["id"] as? String == id }) else { return }

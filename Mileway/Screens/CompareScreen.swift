@@ -206,7 +206,7 @@ private struct CompareResult: View {
 
     /// States they have in common, and where they meet.
     @ViewBuilder private func together(_ u: Units) -> some View {
-        let common = roads.dropFirst().reduce(roads[0].states) { a, r in a.filter(r.states.contains) }
+        let common = roads.dropFirst().reduce(roads[0].states) { a, r in a.filter { s in r.states.contains(s) } }
         Heading("Together").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 6)
         VStack(alignment: .leading, spacing: 0) {
             Fact("States in common", common.isEmpty ? "None" : common.count > 5 ? "\(common.count)" : common.map(States.name).joined(separator: ", "))
