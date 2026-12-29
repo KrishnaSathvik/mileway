@@ -200,7 +200,7 @@ struct OverviewPart: View {
         var f: [(String, String)] = []
         if road.states.count > 1 { f.append(("\(road.states.count)", "states")) } else { f.append((u.number(road.miles), u.word(for: road.miles))) }
         if let n = Describe.rank(road, by: .longest, in: app.atlas), [.main, .us, .city].contains(road.kind) { f.append((Words.place(n), "longest \(road.kind.label)")) }
-        if let y = road.year { f.append(("\(y)", "number first used")) } else { f.append((u.upNumber(Describe.round10(road.highestFeet)), "\(u.upWord) at its highest")) }
+        if let y = road.year { f.append(("\(y)", "got its number")) } else { f.append((u.upNumber(Describe.round10(road.highestFeet)), "\(u.upWord) at its highest")) }
         return f
     }
 

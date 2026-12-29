@@ -159,7 +159,7 @@ struct ConnectionsPart: View {
             let shared = sharedStretches
             if !shared.isEmpty {
                 Heading("Two signs, one road").padding(.top, 32).padding(.bottom, 4)
-                Text("On these stretches the same pavement carries another road number too.").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
+                Text("On these stretches the road carries another number too.").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
                 ForEach(shared.prefix(showsAll ? 99 : 6), id: \.road.id) { s in
                     link(s.road, note: "Together for \(u.text(s.miles))")
                 }
