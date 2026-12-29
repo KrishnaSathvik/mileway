@@ -21,7 +21,7 @@ State highways are included only when they are freeways or expressways for a lar
 
 ## Heights
 
-Terrain Tiles on AWS, sampled along each line and smoothed. For nine roads the app shows a surveyed height that is documented elsewhere, such as 11,158 feet for I-70 (`official.py`). Tunnels and bridges can still differ from the ground by a few dozen feet.
+Terrain Tiles on AWS, sampled along each line and smoothed. For twelve roads the app shows a surveyed height that is documented elsewhere, such as 11,158 feet for I-70 (`official.py`). Tunnels and bridges can still differ from the ground by a few dozen feet.
 
 ## Directions
 
