@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 concurrency:
   # New pictures don't stop tests that are still running, and the other way around.
-  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[pictures]') && 'pictures' || 'tests' }}
+  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only intel]') && github.sha || contains(github.event.head_commit.message, '[pictures]') && 'pictures' || 'tests' }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -16,6 +16,7 @@ permissions:
 # [pictures], [tests] or [release] in the commit message does only that. [only name|name] takes just the pictures whose names fit.
 jobs:
   plan:
+    if: "!contains(github.event.head_commit.message, '[only intel]')"
     runs-on: ubuntu-latest
     outputs: { list: "${{ steps.list.outputs.list }}" }
     steps:

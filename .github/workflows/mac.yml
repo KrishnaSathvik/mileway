@@ -29,7 +29,7 @@ jobs:
           echo "SIM=$sim" >> "$GITHUB_ENV"
           xcrun simctl boot "$sim"
       - name: Test the data and the maths
-        if: inputs.what == 'tests' && !contains(github.event.head_commit.message, '[only ')
+        if: inputs.what == 'tests' && (contains(github.event.head_commit.message, '[only intel]') || !contains(github.event.head_commit.message, '[only '))
         run: |
           # What fails is also written as a note on the run, which can be read before the job ends.
           swift test --package-path Packages/MilewayKit > test.log 2>&1 && ok=1 || ok=0
@@ -74,7 +74,7 @@ jobs:
       - name: Pictures of every screen
         if: inputs.what == 'pictures'
         run: |
-          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | grep -v '^intel$' | head -1)
           app=build/Build/Products/Debug-iphonesimulator/Mileway.app
           other=$(xcrun simctl create MilewayDark com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')")
           xcrun simctl bootstatus "$other" -b > /dev/null
@@ -101,7 +101,7 @@ jobs:
       - name: Walk through the app as a new user
         if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
         run: |
-          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | grep -v '^intel$' | head -1)
           xcodebuild test-without-building -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
             ${only:+-only-testing:MilewayUITests/WalkTests/$only -test-iterations 4} -derivedDataPath build > walk.log 2>&1 && ok=1 || ok=0
           grep -E "Test Case|error|XCTAssert|Executed|Typed" walk.log | tail -60
