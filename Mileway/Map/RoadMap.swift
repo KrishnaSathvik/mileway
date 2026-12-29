@@ -161,7 +161,10 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
         let first = aimed == nil
         aimed = (now.view, bounds.size, now.covered)
         let animated = !first && !still && window != nil
-        let e = now.covered
+        var e = now.covered
+        // Very large letters on a small iPhone leave almost no map. Then the map runs on under the buttons a little.
+        let lack = min(130, bounds.height * 0.5) - (bounds.height - e.top - e.bottom)
+        if lack > 0 { e.top -= lack / 2; e.bottom -= lack / 2 }
         switch now.view.aim {
         case .spot(let c, let zoom):
             let mpp = 40_075_016.7 * cos(c.lat * .pi / 180) / (512 * pow(2, zoom))
@@ -172,7 +175,7 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
             func lat(_ y: Double) -> Double { atan(sinh(.pi * (1 - 2 * y))) * 180 / .pi }
             let w = Double(bounds.width - e.left - e.right), h = Double(bounds.height - e.top - e.bottom)
             let spanX = max((b[2] - b[0]) / 360, 1e-6), y0 = y(b[3]), y1 = y(b[1]), spanY = max(y1 - y0, 1e-6)
-            let zoom = min(log2(max(w, 40) / (512 * spanX)), log2(max(h, 40) / (512 * spanY)), most)
+            let zoom = max(min(log2(max(w, 40) / (512 * spanX)), log2(max(h, 40) / (512 * spanY)), most), map.minimumZoomLevel)
             let world = 512 * pow(2, zoom)
             let cx = (b[0] + b[2]) / 2 - Double(e.left - e.right) / 2 / world * 360, cy = (y0 + y1) / 2 - Double(e.top - e.bottom) / 2 / world
             map.setCenter(CLLocationCoordinate2D(latitude: lat(cy), longitude: cx), zoomLevel: zoom, animated: animated)
