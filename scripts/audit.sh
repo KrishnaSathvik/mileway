@@ -28,8 +28,13 @@ fi
 export TEST_RUNNER_AUDIT_PACE=yes
 echo "How long it takes to open:"; walk "$big" testOpeningTime build
 echo "Memory during a long visit, in MB:"
-( while sleep 5; do p=$(pgrep -f "Mileway.app/Mileway$" | head -1); [ -n "$p" ] && ps -o rss= -p "$p" | awk '{printf "%d ", $1/1024}'; done ) & watch=$!
-walk "$big" testLongVisit build; kill $watch; echo
+memory() { while sleep 5; do p=$(pgrep -f "Mileway.app/Mileway( |$)" | head -1); [ -n "$p" ] && ps -o rss= -p "$p" | awk '{printf "%d ", $1/1024}'; done; }
+memory > "$out/memory.txt" & watch=$!
+walk "$big" testLongVisit build; kill $watch; echo "MEMORY visit $(cat "$out/memory.txt")"
+python3 "$here/scripts/crash.py" 8
+memory > "$out/memory.txt" & watch=$!
+walk "$big" testLongDrive build; kill $watch; echo "MEMORY drive $(cat "$out/memory.txt")"; rm -f "$out/memory.txt"
+python3 "$here/scripts/crash.py" 8
 echo "Saved things, over an update:"; walk "$big" testLeaveThings build
 plist="$app/Info.plist"; /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" -c "Set :CFBundleShortVersionString 1.0.1" "$plist"
 xcrun simctl install "$big" "$app"; xcrun simctl listapps "$big" | plutil -convert json -o - - | jq -r '.["com.krishnasathvik.mileway"].CFBundleVersion'

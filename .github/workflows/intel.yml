@@ -25,3 +25,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { part: [audit-big, audit-small, audit-pace] } }
     uses: ./.github/workflows/mac.yml
     with: { mac: macos-15-intel, what: "${{ matrix.part }}" }
+  pace:
+    if: contains(github.event.head_commit.message, '[intel pace]')
+    uses: ./.github/workflows/mac.yml
+    with: { mac: macos-15-intel, what: audit-pace }

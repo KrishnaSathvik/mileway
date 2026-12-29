@@ -48,7 +48,8 @@ import XCTest
         app.launch()
         XCTAssert(app.buttons["tab-discover"].waitForExistence(timeout: 30))
         app.buttons["tab-discover"].tap()
-        for _ in 0..<24 {
+        for n in 0..<24 {
+            if n % 6 == 0 { print("Typed: visit \(n)") }
             app.buttons["another"].firstMatch.tap()
             app.buttons["open-surprise"].firstMatch.tap()
             for part in ["part-geography", "part-connections"] {
@@ -68,12 +69,27 @@ import XCTest
         XCTAssertEqual(app.state, .runningForeground)
     }
 
+    /// The drive alone, fast, from a fresh start. Tells a fault of the drive from one of a long visit.
+    func testLongDrive() throws {
+        guard given["AUDIT_PACE"] != nil else { throw XCTSkip("Only on request") }
+        let app = XCUIApplication()
+        app.launchArguments = ["-mwReset", "YES"]
+        app.launch()
+        XCTAssert(app.buttons["follow"].firstMatch.waitForExistence(timeout: 30))
+        app.buttons["follow"].firstMatch.tap()
+        XCTAssert(app.buttons["speed"].waitForExistence(timeout: 30))
+        for _ in 0..<3 { app.buttons["speed"].tap() }
+        for n in 1...6 { sleep(15); print("Typed: drive \(n * 15) s, \(app.state == .runningForeground ? "open" : "CLOSED")") }
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
     /// Leaves things behind, for the next test to find after an update of the app.
     func testLeaveThings() throws {
         guard given["AUDIT_PACE"] != nil else { throw XCTSkip("Only on request") }
         let app = XCUIApplication()
         app.launchArguments = ["-mwReset", "YES"]
         app.launch()
+        if app.buttons["close-hint"].waitForExistence(timeout: 30) { app.buttons["close-hint"].tap() }
         app.buttons["details"].firstMatch.tap()
         XCTAssert(app.buttons["save"].firstMatch.waitForExistence(timeout: 20))
         app.buttons["save"].firstMatch.tap()
