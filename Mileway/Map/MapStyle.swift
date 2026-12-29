@@ -87,10 +87,13 @@ enum MapStyle {
             ["id": "own-paint", "type": "line", "source": "own", "filter": ["==", ["get", "paint"], true] as [Any], "paint": ["line-color": "#FFFFFF", "line-width": ["*", ["get", "width"], 0.22] as [Any], "line-dasharray": [6, 7]] as [String: Any]],
         ]
         for l in own.reversed() { insert(l, after: "picked") }
-        layers.append(["id": "marks", "type": "symbol", "source": "marks", "layout": [
-            "icon-image": ["get", "image"], "icon-size": ["get", "size"], "icon-allow-overlap": true, "icon-ignore-placement": false,
-            "text-field": ["get", "text"], "text-font": ["OverpassExtraBold"], "text-size": 14, "text-optional": true, "text-variable-anchor": ["bottom", "top", "left", "right"], "text-radial-offset": 0.9, "text-justify": "auto", "text-max-width": 9,
-        ] as [String: Any], "paint": ["text-color": isDark ? "#F2F6F4" : "#17191A", "text-halo-color": isDark ? "#0B1713" : "#FFFFFF", "text-halo-width": 2] as [String: Any]])
+        // Names go above their mark, or below it for the southern end of a road, so they don't hide the road.
+        for isUnder in [false, true] {
+            layers.append(["id": isUnder ? "marks-under" : "marks", "type": "symbol", "source": "marks", "filter": ["==", ["get", "under"], isUnder] as [Any], "layout": [
+                "icon-image": ["get", "image"], "icon-size": ["get", "size"], "icon-allow-overlap": true, "icon-ignore-placement": false,
+                "text-field": ["get", "text"], "text-font": ["OverpassExtraBold"], "text-size": 14, "text-optional": true, "text-variable-anchor": isUnder ? ["top", "bottom", "left", "right"] : ["bottom", "top", "left", "right"], "text-radial-offset": 0.9, "text-justify": "auto", "text-max-width": 9,
+            ] as [String: Any], "paint": ["text-color": isDark ? "#F2F6F4" : "#17191A", "text-halo-color": isDark ? "#0B1713" : "#FFFFFF", "text-halo-width": 2] as [String: Any]])
+        }
         #if DEBUG
         // For finding what in the look upsets the map: leaves out layers by a part of their name.
         if let out = UserDefaults.standard.string(forKey: "mwWithout")?.split(separator: ",") {

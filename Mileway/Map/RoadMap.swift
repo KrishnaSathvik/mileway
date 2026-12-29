@@ -190,10 +190,12 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
 
     private func putMarks() {
         guard let source = map.style?.source(withIdentifier: "marks") as? MLNShapeSource, let now else { return }
+        let south = now.marks.filter { $0.kind == .end }.map(\.at.lat)
         source.shape = MLNShapeCollectionFeature(shapes: now.marks.map { mark in
             let f = MLNPointFeature()
             f.coordinate = CLLocationCoordinate2D(latitude: mark.at.lat, longitude: mark.at.lon)
-            f.attributes = ["image": mark.sign?.id ?? "mark-" + mark.kind.rawValue, "text": mark.text, "size": mark.sign == nil ? 1 : mark.kind == .big ? 1.3 : 0.95]
+            f.attributes = ["image": mark.sign?.id ?? "mark-" + mark.kind.rawValue, "text": mark.text, "size": mark.sign == nil ? 1 : mark.kind == .big ? 1.3 : 0.95,
+                            "under": mark.kind == .end && south.count > 1 && mark.at.lat == south.min()]
             return f
         })
     }
