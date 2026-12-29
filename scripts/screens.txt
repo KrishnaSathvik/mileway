@@ -48,4 +48,5 @@
 47-settings 6 settings
 48-offline 10 map -mwAt W104.95,39.74,10.3 -mwOffline YES
 49-town 9 town -mwPart St._Louis
+# The hint of the first launch. The other pictures are taken as if it was closed.
 50-atlas-hint 10 atlas -mwAt hint
