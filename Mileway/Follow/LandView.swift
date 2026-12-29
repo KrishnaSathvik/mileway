@@ -52,6 +52,7 @@ final class LandMetalView: MTKView, MTKViewDelegate {
 
     private var ribbon: (buffer: MTLBuffer, count: Int, origin: SIMD2<Double>, from: Double, to: Double, version: Int, isBack: Bool)?
     private var eye = SIMD3<Double>(), look = SIMD3<Double>(), hasEye = false
+    private var heading = SIMD2(1.0, 0.0)
     private var lastTime = CACurrentMediaTime(), lastWant = 0.0, lastReport = 0.0
 
     init(line: RoadLine, total: Double, relief: Double, report: LandReport) {
@@ -144,7 +145,10 @@ final class LandMetalView: MTKView, MTKViewDelegate {
             land.want(near: stride(from: 0, through: reach, by: 4).map { spot(mile + way * $0) }, around: 9_500 * k)
         }
         // Camera: behind and above, looking down the road.
-        let a = calm(mile - way * 2.2 * up, 0.8 * up), b = calm(mile + way * 5 * up, 1.4 * up), d = simd_normalize(b - a)
+        let a = calm(mile - way * 2.2 * up, 0.8 * up), b = calm(mile + way * 5 * up, 1.4 * up)
+        // On a very small loop both spots can be the same. Then it keeps looking the way it did.
+        if simd_length(b - a) > 1 { heading = simd_normalize(b - a) }
+        let d = heading
         let ground = land.height(here) ?? land.height(calm(mile, 1)) ?? 0
         let back = calm(mile, 0.5) - d * 4_200 * k * up
         let under = land.height(back) ?? ground
