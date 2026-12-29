@@ -19,9 +19,8 @@ jobs:
       - name: Libraries that were built before
         uses: actions/cache/restore@v4
         with:
-          path: build
-          key: build-${{ inputs.mac }}-${{ github.sha }}
-          restore-keys: build-${{ inputs.mac }}-
+          path: build/SourcePackages # Only the libraries. A half finished build kept from last time confuses Xcode.
+          key: libraries-${{ inputs.mac }}-${{ hashFiles('Mileway.xcodeproj/project.pbxproj') }}
       - name: Use Xcode 26 and start an iPhone 16 simulator
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
@@ -58,8 +57,8 @@ jobs:
       - uses: actions/cache/save@v4
         if: always() && inputs.what != 'release'
         with:
-          path: build
-          key: build-${{ inputs.mac }}-${{ github.sha }}
+          path: build/SourcePackages
+          key: libraries-${{ inputs.mac }}-${{ hashFiles('Mileway.xcodeproj/project.pbxproj') }}
       - name: Pictures of every screen
         if: inputs.what == 'pictures'
         run: |
