@@ -253,7 +253,7 @@ struct CityPage: View {
     }
 
     private func marks(_ now: Int?) -> [MapMark] {
-        city.steps.indices.sorted { a, _ in a == now }.compactMap { i in
+        (city.steps.indices.filter { $0 == now } + city.steps.indices.filter { $0 != now }).compactMap { i in
             let s = city.steps[i]
             guard let r = app.road(s.road) else { return nil }
             // Signs sit at different places along each road, so they don't pile up downtown.
@@ -502,7 +502,7 @@ struct WaysPage: View {
     }
     private var lines: [MapLine] {
         guard let ways else { return [] }
-        let order = ways.indices.sorted { a, _ in a != picked }
+        let order = ways.indices.filter { $0 != picked } + ways.indices.filter { $0 == picked }
         return order.flatMap { i in ways[i].legs.map { l in
             MapLine(id: "\(i)-\(l.id)-\(i == picked)", points: app.atlas.line(l.road).piece(from: l.from, to: l.to), color: i == picked ? UIColor(Color(light: 0x006747, dark: 0x3FB98A)) : UIColor(Color(light: 0x7E8D86, dark: 0x6F8078)), width: i == picked ? 6 : 3.5)
         } }
