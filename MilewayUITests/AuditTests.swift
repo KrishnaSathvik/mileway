@@ -9,7 +9,10 @@ import XCTest
         guard let list = given["AUDIT_LIST"], let out = given["AUDIT_OUT"], let text = try? String(contentsOfFile: list, encoding: .utf8) else { throw XCTSkip("No list of pages") }
         continueAfterFailure = true
         let more = (given["AUDIT_MORE"] ?? "").split(separator: " ").map(String.init), mark = given["AUDIT_MARK"] ?? ""
+        // Slow Macs run into GitHub's time limit, and then nothing is left of the whole look.
+        let end = Date.now.addingTimeInterval(60 * (Double(given["AUDIT_MINUTES"] ?? "") ?? 70))
         for line in text.split(separator: "\n") where !line.hasPrefix("#") {
+            guard Date.now < end else { print("Typed: no time left for \(line)"); continue }
             let w = line.split(separator: " ").map(String.init)
             guard w.count > 2, let most = Int(w[1]) else { continue }
             let app = XCUIApplication()

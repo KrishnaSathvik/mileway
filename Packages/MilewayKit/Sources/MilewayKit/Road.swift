@@ -122,7 +122,7 @@ public struct Road: Identifiable, Hashable, Sendable {
     public var route: String {
         if isLoop { return place.map { "A full circle around \($0.name)" } ?? "A full circle" }
         guard let start, let end else { return stateNames }
-        if start == end { return "Around \(start.full)" }
+        if start == end { return "In and around \(start.full)" }
         if start.state == end.state { return "\(start.name) to \(end.name), \(States.name(end.state))" }
         return "\(start.full) to \(end.full)"
     }

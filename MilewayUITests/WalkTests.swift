@@ -96,12 +96,19 @@ import XCTest
         XCTAssert(app.buttons["follow"].waitForExistence(timeout: 10))
     }
 
+    /// A button can be tapped. A slow Mac needs a moment before the first screen has settled.
+    private func reach(_ id: String, _ app: XCUIApplication, line: UInt = #line) {
+        let b = app.buttons[id].firstMatch, end = Date.now.addingTimeInterval(20)
+        while !(b.exists && b.isHittable), Date.now < end { usleep(500_000) }
+        XCTAssert(b.exists && b.isHittable, "\(id) \(b.exists ? "\(b.frame)" : "is missing") in \(app.frame)", line: line)
+    }
+
     /// The hint about the road shows on the first launch, and never again once the road was used or the hint closed.
     func testHintShowsOnce() {
         var app = start()
         let hint = app.staticTexts["band-hint"], band = app.descendants(matching: .any)["band"]
         XCTAssert(hint.waitForExistence(timeout: 30))
-        XCTAssert(app.buttons["follow"].isHittable && app.buttons["details"].isHittable && app.buttons["layers"].isHittable)
+        for id in ["follow", "details", "layers", "here", "search", "credit"] { reach(id, app) }
         XCTAssert(hint.frame.maxY <= band.frame.minY + 4, "The hint must not lie on the road")
         let before = band.value as? String
         band.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.4)).press(forDuration: 0.05, thenDragTo: band.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.4)))
@@ -249,7 +256,8 @@ import XCTest
     func testLargeText() {
         let app = start(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
         XCTAssert(app.buttons["close-hint"].waitForExistence(timeout: 30))
-        XCTAssert(app.buttons["close-hint"].isHittable && app.buttons["layers"].isHittable, "The hint has room at the largest letters too")
+        // The hint has room at the largest letters too.
+        for id in ["close-hint", "layers"] { reach(id, app) }
         button("details", app)
         button("part-history", app)
         button("back", app)
