@@ -29,6 +29,11 @@ extension Color {
     }
 }
 
+extension CGColor {
+    /// Made on its own rather than taken out of a UIColor that is gone a moment later.
+    static func hex(_ hex: UInt32) -> CGColor { CGColor(srgbRed: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1) }
+}
+
 /// Overpass, the open lettering based on American highway signs. Grows with the person's text size.
 extension Font {
     enum Weight2: String { case regular = "Regular", medium = "Medium", semibold = "SemiBold", bold = "Bold", heavy = "ExtraBold" }

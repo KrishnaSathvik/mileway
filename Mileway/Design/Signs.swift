@@ -4,9 +4,9 @@ import SwiftUI
 /// Draws the sign of any road. The same drawing is used in the app, on the map and on posters.
 /// Outlines come from the OpenStreetMap Americana project (public domain dedication).
 enum SignArt {
-    private static let blue = UIColor(Color(hex: 0x003F87)).cgColor, red = UIColor(Color(hex: 0xAF1E2D)).cgColor
-    private static let black = UIColor(Color(hex: 0x17191A)).cgColor, white = UIColor.white.cgColor
-    private static let brown = UIColor(Color(hex: 0x6A3B1C)).cgColor, green = UIColor(Color(hex: 0x006747)).cgColor
+    private static let blue = CGColor.hex(0x003F87), red = CGColor.hex(0xAF1E2D)
+    private static let black = CGColor.hex(0x17191A), white = CGColor.hex(0xFFFFFF)
+    private static let brown = CGColor.hex(0x6A3B1C), green = CGColor.hex(0x006747)
 
     private struct Shield { let width: CGFloat; let body: CGPath; let top: CGPath?; let line: CGPath }
     private static let interstate2 = Shield(
@@ -78,7 +78,7 @@ enum SignArt {
             fill(CGPath(rect: CGRect(x: 0, y: 0, width: 20, height: 3.4), transform: nil), blue)
             fill(CGPath(rect: CGRect(x: 0, y: 6, width: 20, height: 2.9), transform: nil), blue)
             c.restoreGState()
-            fill(CGPath(ellipseIn: CGRect(x: 6.3, y: 3.3, width: 3, height: 3), transform: nil), UIColor(Look.yellow).cgColor)
+            fill(CGPath(ellipseIn: CGRect(x: 6.3, y: 3.3, width: 3, height: 3), transform: nil), CGColor.hex(0xFFCD00))
             stroke(Drawn.path("M10.2 6.5A3 3 0 1 1 10.2 3.1"), red, 1.7)
             stroke(plate(0.5, 1.8), black, 1)
             number(sign.text, x: 10, base: 17.3, size: 9.2, most: 15, UIColor(cgColor: black), c)

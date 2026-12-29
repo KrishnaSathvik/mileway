@@ -360,7 +360,7 @@ private final class JourneyArt: UIView {
         func box(_ r: CGRect, _ radius: CGFloat, _ color: UIColor) { c.addPath(CGPath(roundedRect: r, cornerWidth: radius, cornerHeight: radius, transform: nil)); c.setFillColor(color.cgColor); c.fillPath() }
 
         for (p, name, miles) in borders where p.y > -60 && p.y < bounds.height + 60 {
-            c.setStrokeColor(UIColor(Color(hex: isDark ? 0x5CC79D : 0x006747)).cgColor)
+            c.setStrokeColor(CGColor.hex(isDark ? 0x5CC79D : 0x006747))
             c.setLineWidth(2)
             c.setLineDash(phase: 0, lengths: [6, 5])
             c.move(to: CGPoint(x: 0, y: p.y)); c.addLine(to: CGPoint(x: bounds.width, y: p.y)); c.strokePath()
@@ -369,7 +369,7 @@ private final class JourneyArt: UIView {
             let w1 = (name as NSString).size(withAttributes: [.font: a]).width, w2 = (miles as NSString).size(withAttributes: [.font: b]).width
             let r = CGRect(x: bounds.width - w1 - w2 - 48, y: p.y - 44, width: w1 + w2 + 36, height: 36)
             box(r, 6, green)
-            c.addPath(CGPath(roundedRect: r.insetBy(dx: 2, dy: 2), cornerWidth: 4.5, cornerHeight: 4.5, transform: nil)); c.setStrokeColor(UIColor.white.cgColor); c.setLineWidth(1.4); c.strokePath()
+            c.addPath(CGPath(roundedRect: r.insetBy(dx: 2, dy: 2), cornerWidth: 4.5, cornerHeight: 4.5, transform: nil)); c.setStrokeColor(CGColor.hex(0xFFFFFF)); c.setLineWidth(1.4); c.strokePath()
             write(name, a, .white, at: CGPoint(x: r.minX + 13, y: r.midY - a.lineHeight / 2))
             write(miles, b, .white, at: CGPoint(x: r.minX + 23 + w1, y: r.midY - b.lineHeight / 2 + 1.5))
         }
@@ -377,16 +377,16 @@ private final class JourneyArt: UIView {
             let rank: Int = if case .town(let r) = i.stop.kind { r } else { 2 }
             let numbers = UIFont.sign(i.isPicked ? 18 : 15, .bold), w = max((i.number as NSString).size(withAttributes: [.font: numbers]).width + 16, 46), high: CGFloat = i.isPicked ? 34 : 26
             let sign = CGRect(x: 12, y: i.at.y - high / 2, width: w, height: high)
-            c.setStrokeColor((i.isPicked ? UIColor(Color(hex: isDark ? 0x5CC79D : 0x006747)) : quiet.withAlphaComponent(0.55)).cgColor)
+            c.setStrokeColor(i.isPicked ? CGColor.hex(isDark ? 0x5CC79D : 0x006747) : quiet.cgColor.copy(alpha: 0.55)!)
             c.setLineWidth(i.isPicked ? 2.5 : 1)
             c.move(to: CGPoint(x: sign.maxX, y: i.at.y)); c.addLine(to: CGPoint(x: i.at.x - 8, y: i.at.y)); c.strokePath()
             box(sign, 5, green)
-            c.addPath(CGPath(roundedRect: sign.insetBy(dx: 1.6, dy: 1.6), cornerWidth: 3.8, cornerHeight: 3.8, transform: nil)); c.setStrokeColor(UIColor.white.cgColor); c.setLineWidth(1); c.strokePath()
+            c.addPath(CGPath(roundedRect: sign.insetBy(dx: 1.6, dy: 1.6), cornerWidth: 3.8, cornerHeight: 3.8, transform: nil)); c.setStrokeColor(CGColor.hex(0xFFFFFF)); c.setLineWidth(1); c.strokePath()
             let nw = (i.number as NSString).size(withAttributes: [.font: numbers]).width
             write(i.number, numbers, .white, at: CGPoint(x: sign.midX - nw / 2, y: sign.midY - numbers.lineHeight / 2))
             let d: CGFloat = i.isPicked ? 19 : rank == 1 ? 14 : 11, dot = CGRect(x: i.at.x - d / 2, y: i.at.y - d / 2, width: d, height: d)
             c.setFillColor(halo.cgColor); c.fillEllipse(in: dot)
-            c.setStrokeColor((i.isPicked ? UIColor(Color(hex: isDark ? 0x5CC79D : 0x006747)) : ink).cgColor); c.setLineWidth(i.isPicked ? 4 : 2); c.strokeEllipse(in: dot)
+            c.setStrokeColor(i.isPicked ? CGColor.hex(isDark ? 0x5CC79D : 0x006747) : ink.cgColor); c.setLineWidth(i.isPicked ? 4 : 2); c.strokeEllipse(in: dot)
             let font = UIFont.sign(rank == 1 || i.isPicked ? 19 : 16, rank == 3 ? .semibold : .bold)
             var name = i.stop.name
             if case .exit = i.stop.kind, !i.stop.more.isEmpty { name += "  " + i.stop.more }

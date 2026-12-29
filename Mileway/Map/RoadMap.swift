@@ -270,7 +270,7 @@ enum MarkArt {
     static func town(isDark: Bool) -> UIImage { ring(9, paper(isDark), ink(isDark), 1.7) }
     static let exit: UIImage = image(12) { c in
         c.addPath(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 12, height: 12), cornerWidth: 3, cornerHeight: 3, transform: nil))
-        c.setFillColor(UIColor(Color(hex: 0x006747)).cgColor)
+        c.setFillColor(CGColor.hex(0x006747))
         c.fillPath()
     }.resizableImage(withCapInsets: UIEdgeInsets(top: 4, left: 4, bottom: 4, right: 4), resizingMode: .stretch)
     static let here: UIImage = image(34) { c in
@@ -278,12 +278,12 @@ enum MarkArt {
         c.rotate(by: .pi / 4)
         let r = CGRect(x: -11.5, y: -11.5, width: 23, height: 23)
         c.addPath(CGPath(roundedRect: r, cornerWidth: 4, cornerHeight: 4, transform: nil))
-        c.setFillColor(UIColor(Color(hex: 0x17191A)).cgColor)
+        c.setFillColor(CGColor.hex(0x17191A))
         c.fillPath()
         c.addPath(CGPath(roundedRect: r.insetBy(dx: 1.6, dy: 1.6), cornerWidth: 3, cornerHeight: 3, transform: nil))
-        c.setFillColor(UIColor(Color(hex: 0xFFCD00)).cgColor)
+        c.setFillColor(CGColor.hex(0xFFCD00))
         c.fillPath()
-        c.setFillColor(UIColor(Color(hex: 0x17191A)).cgColor)
+        c.setFillColor(CGColor.hex(0x17191A))
         c.fillEllipse(in: CGRect(x: -4, y: -4, width: 8, height: 8))
     }
     static func pictures(isDark: Bool) -> [(String, UIImage)] {
