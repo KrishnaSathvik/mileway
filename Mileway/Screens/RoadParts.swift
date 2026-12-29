@@ -360,7 +360,10 @@ struct HistoryPart: View {
             }
             Heading("Where this comes from").padding(.top, 32).padding(.bottom, 4)
             ForEach(story?.sources ?? [], id: \.url) { s in source(s.title, s.url) }
-            if road.isOfficialLength { source(road.kind == .us ? "Length: AASHTO highway log" : "Length: Federal Highway Administration log", road.kind == .us ? "https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways" : "https://en.wikipedia.org/wiki/List_of_Interstate_Highways") }
+            // A road with a history names its article already.
+            if let page = road.source { if story?.sources.contains(where: { $0.url == page.absoluteString }) != true { source("Length, ends and tolls: \(road.title), Wikipedia", page.absoluteString) } } else if road.kind == .us {
+                source("Length: list of US highways, Wikipedia", "https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways")
+            }
             source("The road’s line, towns and exits: OpenStreetMap contributors, through Overture Maps", "https://www.openstreetmap.org/copyright")
             Text("Checked in December 2026.").font(.small).foregroundStyle(Look.quiet).padding(.top, 12)
         }

@@ -18,6 +18,7 @@ def names(r,L):
         if OLD.search(n) and m<(25 if r['mi']>120 else r['mi']*.3): continue
         k=re.sub(r'[^a-z0-9]','',n.lower()); k=k.replace('presidential',''); v=o.get(k); o[k]=(v[0] if v else n,(v[1] if v else 0)+m)
     return [[n,min(m,round(r['mi'])) if r['mi']>=1 else m] for n,m in sorted(o.values(),key=lambda x:-x[1])[:6]]
+URLS=json.load(open('/home/user/mileway/scripts/data/urls.json'))
 big=0
 for r in R:
     i=r['id']; f=f'detail_json/{i}.json'; d=json.load(open(f)); n,prof,hi,lo=AG[i]
@@ -50,6 +51,7 @@ for r in R:
         r['toll']=TOLL[i]
         if not TOLL[i]: d['toll']=[]
         elif i in('I-490-IL','I-169-TX'): d['toll']=[[0,r['mi']]]
+    if i in URLS: r['url']=URLS[i][30:]
     if i in GAPS: r['gaps']=GAPS[i]
     if r['kind'] in('city',) and r['dir']=='loop' and i=='I-695-MD': r['place']=['Baltimore','MD']
     json.dump(d,open(f,'w'),separators=(',',':'),ensure_ascii=False)
