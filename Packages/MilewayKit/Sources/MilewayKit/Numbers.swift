@@ -44,7 +44,7 @@ public enum Numbers {
 
     private static func splitLetter(_ road: Road) -> String {
         if road.digits == 69 { return "I-69 splits in three in the south of Texas. This is the \(["E": "eastern", "W": "western"][String(road.number.suffix(1))] ?? "middle") one." }
-        switch road.number.last {
+        return switch road.number.last {
         case "E": "The E marks the eastern half of a road that splits in two."
         case "W": "The W marks the western half of a road that splits in two."
         default: "The letter tells it apart from its other half."

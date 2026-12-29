@@ -200,7 +200,7 @@ struct OverviewPart: View {
         var f: [(String, String)] = []
         if road.states.count > 1 { f.append(("\(road.states.count)", "states")) } else { f.append((u.number(road.miles), u.word(for: road.miles))) }
         if let n = Describe.rank(road, by: .longest, in: app.atlas), [.main, .us, .city].contains(road.kind) { f.append((Words.place(n), "longest \(road.kind.label)")) }
-        if let y = road.year { f.append(("\(y)", "got its number")) } else { f.append((u.upNumber(road.topFeet), "\(u.upWord) at its highest")) }
+        if let y = road.year { f.append(("\(y)", road.isOpeningYear ? "first opened" : "got its number")) } else { f.append((u.upNumber(road.topFeet), "\(u.upWord) at its highest")) }
         return f
     }
 
@@ -211,11 +211,11 @@ struct OverviewPart: View {
             if !road.isLoop { Fact(road.isEastWest ? "West end" : "South end", road.start?.full ?? ""); Fact(road.isEastWest ? "East end" : "North end", road.end?.full ?? "") }
             Fact("Kind of road", road.kind.label)
             Fact("Driving time, no stops", Describe.hours(road.miles, road.kind))
-            if road.kind.isInterstate || road.kind == .toll { Fact("Where you pay", road.tollMiles < 1 ? "No tolls along the way" : road.tollMiles > road.miles * 0.95 ? "The whole way" : "About \(u.text(road.tollMiles.rounded())) of it") }
+            if road.kind.isInterstate || road.kind == .toll || road.tollMiles >= 1 { Fact("Where you pay", road.tollWords) }
             let names = detail.names.prefix(3).filter { $0.name != road.title }.map(\.name)
             if !names.isEmpty { Fact("Also called", names.joined(separator: "\n")) }
-            if road.gaps > 0 { Fact("In pieces", road.gaps == 1 ? "There is one gap where the road stops and starts again" : "There are \(road.gaps) gaps where the road stops and starts again") }
-            Text(road.isOfficialLength ? "Length from the official highway log. Other distances are measured along the road." : "Length and distances are measured along the road.").font(.small).foregroundStyle(Look.quiet).padding(.top, 10)
+            if road.gaps > 0 { Fact("In pieces", road.gaps == 1 ? "There is a gap where the road stops and starts again" : "There are gaps where the road stops and starts again") }
+            Text(road.isOfficialLength ? "The length is the published one. Other distances are measured along the road." : "Length and distances are measured along the road.").font(.small).foregroundStyle(Look.quiet).padding(.top, 10)
         }
         .padding(.horizontal, Look.side)
     }
@@ -309,5 +309,20 @@ struct StateRibbon: View {
         .frame(height: 42)
         .accessibilityElement()
         .accessibilityLabel(detail.states.map { "\($0.name), \(Settings.shared.units.text($0.miles))" }.joined(separator: ". "))
+    }
+}
+
+extension Road {
+    /// Where people pay on this road, in a few words.
+    @MainActor var tollWords: String {
+        if tollMiles > miles * 0.97 { return "The whole way" }
+        if tollMiles > miles * 0.85 { return "Most of the way" }
+        if tollMiles >= 1 { return "On about \(Settings.shared.units.text(tollMiles.rounded())) of it" }
+        return switch pay {
+        case "bridge": "At a bridge or a tunnel"
+        case "lanes": "Only in the fast lanes"
+        case "part": "On a part of it"
+        default: "Nowhere that we know of"
+        }
     }
 }

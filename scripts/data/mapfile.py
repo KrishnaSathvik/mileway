@@ -57,27 +57,42 @@ dry,ocean,abroad,US,lakes,lines,land=pickle.load(open('base.pkl','rb'))
 print({k:int(shapely.get_num_coordinates(v)) for k,v in dict(ocean=ocean,abroad=abroad,US=US).items()},flush=True)
 def icon(i): s=IX[ID[i]]['sign']; return s[0]+'/'+s[1]
 KZ=dict(main=0,us=3,city=5,state=6,toll=5,scenic=4,historic=4)
-roads=[]
+from turnlib import dec
+from chain import G,MI
+LB=open(D+'/lines.bin','rb').read(); DT={}
+def drawn(r):
+    """The lines of a road as they ship, each with the mile of every point."""
+    o,n,cnt=r['line']; b=LB[o:o+n]; k=0; d=DT[r['id']]=json.load(open(f"detail_json/{r['id']}.json")); out=[]
+    for j,c in enumerate(cnt):
+        p,u=dec(b[k:],c); k+=u; l=np.array(p)/1e5; m=np.r_[0,np.cumsum(G.inv(l[:-1,0],l[:-1,1],l[1:,0],l[1:,1])[2])]/MI; a,z=d['parts'][j],d['parts'][j+1]; out.append((l,a+m/(m[-1] or 1)*(z-a)))
+    return out
+def piece(l,m,a,b):
+    a,b=max(a,m[0]),min(b,m[-1])
+    if b-a<.02: return None
+    q=(m>a)&(m<b); f=lambda x:[np.interp(x,m,l[:,0]),np.interp(x,m,l[:,1])]; return shapely.linestrings(np.vstack([f(a),l[q],f(b)]))
+# Where a US or state highway shares its way with a bigger road, only the bigger road's sign is shown. Those pieces have no "q".
+RANK=dict(main=0,city=0,toll=1,us=2,state=3)
+roads=[]; tolls=[]
 for i in order:
-    r=IX[ID[i]]; k=r['kind']; p=dict(id=r['id'],k=k,i=icon(i),d=r['dir'],n=(0 if r['n'].isdigit() and int(r['n'])%5==0 and r['mi']>400 else 1 if r['mi']>900 else 2 if r['mi']>300 else 3))
-    for l in A[i]['parts']: roads.append((merc(shapely.linestrings(l)),p,KZ[k]))
-from roads3 import cum
-import roads3
-tolls=[]
-Q={q['ix']:q for q in pickle.load(open('roads3.pkl','rb'))}
-for i in order:
-    r=IX[ID[i]]
-    if not r['toll']: continue
-    q=Q[i]; m0=0
-    det=json.load(open(f"detail_json/{r['id']}.json"))['toll']
-    for l,a0,a1 in zip(A[i]['parts'],q['pm'][:-1],q['pm'][1:]):
-        g=shapely.linestrings(l); L=g.length
-        c=cum(l); c=a0+c/c[-1]*(a1-a0)
-        for x,y in det:
-            x,y=max(x,a0),min(y,a1)
-            if y-x<.2: continue
-            m=(c>=x)&(c<=y)
-            if m.sum()>1: tolls.append((merc(shapely.linestrings(l[m])),dict(id=r['id'],k=r['kind']),4))
+    r=IX.get(ID[i])
+    if not r: continue
+    k=r['kind']; p=dict(id=r['id'],k=k,i=icon(i),d=r['dir'],n=(0 if r['n'].isdigit() and int(r['n'])%5==0 and r['mi']>400 else 1 if r['mi']>900 else 2 if r['mi']>300 else 3)); L_=drawn(r); d=DT[r['id']]
+    sh=[(a-.6,b+.6) for o,a,b in d['shares'] if o in IX and RANK.get(IX[o]['kind'],9)<RANK.get(k,0)] if k in('us','state') else []
+    sh.sort(); jo=[]
+    for a,b in sh:
+        if jo and a<jo[-1][1]+1.5: jo[-1][1]=max(jo[-1][1],b)
+        else: jo.append([a,b])
+    for l,m in L_:
+        if not jo: roads.append((merc(shapely.linestrings(l)),dict(p,q=k),KZ[k])); continue
+        e=[m[0]]+[x for v in jo for x in v if m[0]<x<m[-1]]+[m[-1]]
+        for a,b in zip(e[:-1],e[1:]):
+            g=piece(l,m,a,b); c=(a+b)/2
+            if g is not None: roads.append((merc(g),p if any(x<=c<=y for x,y in jo) else dict(p,q=k),KZ[k]))
+    if r['toll']:
+        for l,m in L_:
+            for x,y in d['toll']:
+                g=piece(l,m,x,y)
+                if g is not None and y-x>.2: tolls.append((merc(g),dict(id=r['id'],k=k),4))
 T=pickle.load(open('towns.pkl','rb')); T=sorted([x for x in T if x[2]>0],key=lambda x:-x[2]); CL=dict(city=1,town=.8,village=.5)
 from scipy.spatial import cKDTree
 pt=np.array([shapely.get_coordinates(merc(shapely.points(x[3],x[4])))[0] for x in T]); pz=np.full(len(T),99); GAP={3:150,4:120,5:104,6:96,7:88,8:80,9:66,10:44}; LIM={3:600000,4:250000,5:90000,6:30000,7:10000,8:3000,9:800,10:0}
@@ -98,8 +113,8 @@ P=pickle.load(open('parks.pkl','rb')); parks=[(merc(shapely.centroid(g)),dict(na
 ex=[]; seen=collections.defaultdict(list)
 for i in order:
     if IX[ID[i]]['kind'] not in('main','city','toll'): continue
-    d=json.load(open(f"detail_json/{ID[i]}.json")); q=Q[i]
-    cs=[(a0+cum(l)/cum(l)[-1]*(a1-a0),l) for l,a0,a1 in zip(A[i]['parts'],q['pm'][:-1],q['pm'][1:])]
+    d=json.load(open(f"detail_json/{ID[i]}.json"))
+    cs=[(m,l) for l,m in drawn(IX[ID[i]])]
     for e in d['exits']:
         for c,l in cs:
             if c[0]<=e[1]<=c[-1]:

@@ -1,0 +1,479 @@
+# What each highway does in each metro area, written by hand. {} is the length of the road in miles. A road that is not listed here is not shown.
+@denver | Three Interstates meet in Denver. Shorter roads link them, and three roads that meet end to end carry traffic around most of the outside.
+I-70 | I-70 runs east and west | It comes in from the Rockies, crosses the north side of the city and heads out onto the plains toward Kansas.
+I-25 | I-25 runs north and south | It passes right by downtown. South is Colorado Springs, north is Fort Collins and then Wyoming.
+I-76-CO | I-76 heads northeast | It starts on the northwest side and leaves for Nebraska, where it meets I-80.
+I-225 | I-225 is a shortcut on the southeast side | It goes through Aurora and joins I-25 to I-70, so you can skip downtown. Its number comes from I-25.
+I-270-CO | I-270 is a shortcut on the northeast side | It joins I-70 to I-25 and I-76 in about {} miles. Its number comes from I-70.
+CO-470 | C-470 curves around the southwest side | It follows the foothills from I-70 to I-25. It has no toll, apart from its express lanes.
+e470 | E-470 curves around the east side | It starts where C-470 ends and swings around the east side, past the airport. All {} miles are a toll road.
+nw-parkway | Northwest Parkway carries on to the northwest | It picks up where E-470 ends and stops at US 36 in Broomfield. From there to I-70 the circle is still open. It is a toll road too.
+US-36 | US 36 goes to Boulder | It leaves I-25 north of downtown and heads northwest to Boulder.
+US-6 | US 6 goes west to Golden | It leaves downtown as a freeway and heads for the foothills.
+US-285 | US 285 goes southwest into the mountains | It crosses the south side of the city and climbs toward Fairplay.
+@kansas-city | Four Interstates meet in Kansas City, on both sides of the line between Missouri and Kansas. I-435 circles the whole area.
+I-70 | I-70 runs east and west | It crosses the whole area through both downtowns. West is Topeka, east is St. Louis.
+I-35 | I-35 runs north and south | It comes up from Wichita, crosses downtown and goes on to Des Moines.
+I-29 | I-29 starts here and heads north | It passes the airport and follows the Missouri River toward Omaha.
+I-49 | I-49 starts here and heads south | It leaves from the south side for Joplin and Arkansas.
+I-435 | I-435 is the ring around Kansas City | It goes all the way around, {} miles in two states, so you can get past the city without driving through the middle. Its number comes from I-35.
+I-470-MO | I-470 serves the southeast side | It leaves I-435 and passes through Lee’s Summit on its way to I-70. Its number comes from I-70.
+I-635-KS | I-635 is a link on the Kansas side | It joins I-35 to I-70 and then crosses the Missouri River to reach I-29. Its number comes from I-35.
+I-670-KS | I-670 cuts across downtown | It runs just south of I-70, straight across the state line, and joins it again on the other side.
+US-71 | US 71 heads south from downtown | It runs from downtown to the south side, where I-49 takes over.
+@chicago | Seven long Interstates meet in and around Chicago. Shorter roads with three-digit numbers link them and lead around the city.
+I-90 | I-90 runs right past downtown | It comes in from Rockford and O’Hare Airport and leaves along the lake toward Indiana. Much of it is a toll road.
+I-94 | I-94 runs north and south past downtown | North is Milwaukee. In the south it bends around Lake Michigan toward Detroit.
+I-55 | I-55 starts near the lake and heads southwest | It goes to Springfield and on to St. Louis.
+I-57 | I-57 starts on the South Side and heads south | It goes to Kankakee and Champaign.
+I-80 | I-80 passes on the south side | It stays well south of the city, through Joliet. It is the way past Chicago for people going across the country.
+I-88-IL | I-88 heads west | It starts in the western suburbs and goes to DeKalb and on to the Quad Cities. Most of it is a toll road.
+I-65 | I-65 starts in Gary and heads south | It leaves from the Indiana side for Indianapolis.
+I-290-IL | I-290 leads from downtown to the west | People call the part near the city the Eisenhower. It passes Oak Park and bends north to I-90. Its number comes from I-90.
+I-190-IL | I-190 goes to O’Hare Airport | It is only {} miles long and leaves I-90 for the airport. Its number comes from I-90.
+I-294 | I-294 goes around the west side | It lets you pass the city from north to south without driving through it. It is a toll road. Its number comes from I-94.
+I-355 | I-355 runs north and south in the western suburbs | It joins I-55, I-88 and I-290, and is farther out than I-294. Most of it is a toll road. Its number comes from I-55.
+I-490-IL | I-490 is a new road beside O’Hare Airport | Only the first {} miles are open. When it is finished it will join I-294 to I-90. It is a toll road.
+IL-390 | IL 390 runs east and west near O’Hare Airport | It leads from the northwest suburbs toward the airport. It is a toll road.
+IN-912 | IN 912 runs north and south on the Indiana side | It goes from I-80 to the lakefront in East Chicago.
+@new-york | New York sits where I-95, I-87, I-80 and I-78 come together. Rivers and the harbor cut the city apart, so many of its highways lead to a bridge or a tunnel, and most of those have a toll.
+I-95 | I-95 crosses the north of the city | It comes up through New Jersey, crosses the George Washington Bridge and the Bronx, and goes on to Connecticut.
+I-87-NY | I-87 starts here and heads north | It leaves through the Bronx, past Yankee Stadium, for Albany. Beyond the city most of it is a toll road.
+I-80 | I-80 ends just west of the city | Its last miles are in New Jersey, where it meets I-95. The other end is in San Francisco.
+I-78 | I-78 comes in from the west | It passes Newark and goes under the Hudson River through the Holland Tunnel into Manhattan.
+I-278 | I-278 links the parts of the city | It goes from New Jersey to Staten Island, Brooklyn, Queens and the Bronx. Several of its bridges have a toll. Its number comes from I-78.
+I-495-NY | I-495 runs the length of Long Island | It starts at the Queens-Midtown Tunnel and is better known as the Long Island Expressway. Its number comes from I-95.
+I-678 | I-678 runs north and south through Queens | It goes from Kennedy Airport to the Bronx over the Whitestone Bridge, which has a toll.
+I-295-NY | I-295 runs north and south on the east side of Queens | It crosses the Throgs Neck Bridge to the Bronx and joins I-95 there. The bridge has a toll. Its number comes from I-95.
+I-287 | I-287 goes around the outside | It makes a wide half circle through New Jersey and Westchester, and crosses the Hudson River north of the city. The bridge has a toll. Its number comes from I-87.
+I-280-NJ | I-280 leads to Newark from the west | It leaves I-80 and passes through Newark. Its number comes from I-80.
+nj-turnpike | The New Jersey Turnpike runs north and south on the west side | Here it carries I-95. South is Trenton and the way to Philadelphia. It is a toll road.
+garden-state | The Garden State Parkway runs north and south in New Jersey | South is the Jersey Shore, all the way to Cape May. It is a toll road.
+NY-27 | NY 27 runs east along the south of Long Island | It starts in Brooklyn and goes all the way out to Montauk.
+NY-9A | NY 9A follows the west side of Manhattan | It runs beside the Hudson River and goes on north into Westchester.
+@los-angeles | I-5 and I-10 are the two long Interstates in Los Angeles. Many shorter freeways make a net between them, and locals often use their names instead of the numbers.
+I-5 | I-5 runs north and south | It comes up from San Diego, passes just east of downtown and climbs over the mountains toward Sacramento.
+I-10 | I-10 starts at the beach and heads east | It goes from Santa Monica past downtown to San Bernardino and on to Phoenix.
+US-101 | US 101 heads northwest from downtown | It passes Hollywood, crosses the San Fernando Valley and goes on to Ventura.
+I-405-CA | I-405 goes around the west side | It leaves I-5 in Irvine, passes Long Beach and the airport, and meets I-5 again in the north. Its number comes from I-5.
+I-110-CA | I-110 runs from downtown south to the harbor | It is {} miles long. Some of its lanes cost extra. Its number comes from I-10.
+I-105-CA | I-105 runs east and west across the south side | It starts at the airport and is {} miles long. Its number comes from I-5.
+I-710 | I-710 runs north and south on the southeast side | It carries trucks from the port of Long Beach to I-5 and I-10. Its number comes from I-10.
+I-605 | I-605 runs north and south on the east side | It goes from Seal Beach to the foot of the mountains, {} miles. Its number comes from I-5.
+I-210-CA | I-210 runs along the foot of the mountains | It passes Pasadena on the north side. Its number comes from I-10.
+CA-60 | CA 60 starts here and heads east | It runs south of I-10 through Ontario to Riverside.
+CA-91 | CA 91 runs east and west on the south side | It goes from Gardena through Anaheim to Riverside. Some of its lanes cost extra.
+CA-134 | CA 134 links Glendale and Pasadena | It joins US 101 in the San Fernando Valley to I-210.
+CA-118 | CA 118 crosses the north of the San Fernando Valley | It goes west through Simi Valley.
+CA-57 | CA 57 runs north and south on the east side | It goes from Anaheim to I-210, {} miles.
+@atlanta | I-75, I-85 and I-20 cross in the middle of Atlanta. I-285 makes a ring, and shorter roads branch off to the suburbs.
+I-75 | I-75 runs north and south through the middle | South is Macon, north is Chattanooga. Through downtown it shares the road with I-85.
+I-85 | I-85 runs from southwest to northeast through the middle | Southwest is Montgomery, northeast is Charlotte. Through downtown it shares the road with I-75.
+I-20 | I-20 runs east and west just south of downtown | West is Birmingham, east is Augusta.
+I-285-GA | I-285 is the ring around Atlanta | It goes all the way around, {} miles in all. People call it the Perimeter. Its number comes from I-85.
+I-675-GA | I-675 is a shortcut on the southeast side | It joins I-75 to I-285 in {} miles. Its number comes from I-75.
+I-575 | I-575 branches off to the north | It leaves I-75 near Marietta and goes to Canton and the edge of the mountains. Its number comes from I-75.
+I-985 | I-985 branches off to the northeast | It leaves I-85 and goes to Gainesville. Its number comes from I-85.
+GA-400 | GA 400 goes north from the city | It leaves I-85, crosses I-285 and goes on to Cumming.
+@houston | I-10, I-45 and I-69 cross in the middle of Houston. Three rings go around it, each wider than the last.
+I-10 | I-10 runs east and west through the middle | West is San Antonio, east is Beaumont. Its west side is one of the widest freeways anywhere.
+I-45 | I-45 runs north and south through the middle | South is Galveston, north is Dallas.
+I-69 | I-69 runs from southwest to northeast through the middle | It is still growing here. Beyond its ends the same road is US 59.
+I-610-TX | I-610 is the inner ring | It goes all the way around, {} miles in all. People call it the Loop. Its number comes from I-10.
+sam-houston | The Sam Houston Tollway is the middle ring | Together with its free parts, called Beltway 8, it goes all the way around. Most of it is a toll road.
+TX-99 | TX 99 is the outer ring | People call it the Grand Parkway. It is not closed yet. Most of it is a toll road.
+hardy | The Hardy Toll Road runs north from I-610 | It runs beside I-45 for {} miles and is a way around its traffic.
+US-290 | US 290 heads northwest | It leaves I-610 and goes on to Brenham and Austin.
+TX-288 | TX 288 heads south | It goes from downtown past the medical center toward the coast at Freeport.
+TX-225 | TX 225 heads east from I-610 | It passes the refineries in Pasadena and Deer Park.
+TX-249 | TX 249 heads northwest | It passes Tomball. Part of it is a toll road.
+@washington | I-95 is the one long Interstate here, and it goes around Washington instead of through it. I-495 is the famous Beltway, and other roads lead out from it.
+I-495-MD | I-495 is the ring around Washington | It goes all the way around, {} miles in all. When people say the Beltway, they mean this road. Its number comes from I-95.
+I-95 | I-95 goes around the east side | It uses the Beltway to get past the city. South is Richmond, north is Baltimore.
+I-66 | I-66 starts in the city and heads west | It goes to Front Royal, Virginia. The part inside the Beltway has a rush hour toll.
+I-395-VA | I-395 leads into the city from the south | It leaves the Beltway in Springfield and crosses the Potomac River past the Pentagon. Its number comes from I-95.
+I-695-DC | I-695 is a short link south of the Capitol | It joins I-395 to I-295 and is only {} miles long. Its number comes from I-95.
+I-295-MD | I-295 runs along the east bank | It goes from the Beltway in Maryland up to the Anacostia River. Its number comes from I-95.
+I-270-MD | I-270 heads northwest | It leaves the Beltway in Bethesda and goes to Frederick, Maryland. Its number comes from I-70.
+US-50 | US 50 runs straight through the middle | East of the city it is a freeway to Annapolis and the way to the beaches.
+MD-295 | MD 295 leads to Baltimore | It runs beside I-95 and is known as the Baltimore-Washington Parkway.
+VA-267 | VA 267 goes out to Dulles Airport | It carries on to Leesburg, Virginia. You pay a toll, except on the lanes that only lead to the airport.
+MD-200 | MD 200 links two suburbs north of the city | It goes from Gaithersburg to I-95 near Laurel. It is a toll road.
+@st-louis | I-55, I-64, I-70 and I-44 come together near the river in St. Louis. I-255 and I-270 make a ring around the city.
+I-64 | I-64 runs east and west through the middle | West are the suburbs in St. Charles County, east is Louisville.
+I-44 | I-44 starts here and heads southwest | It goes to Springfield, Missouri, and on to Tulsa. It took over the way of Route 66.
+I-70 | I-70 comes in on the north side | West are the airport and Columbia, Missouri. East it crosses the river and goes on to Indianapolis.
+I-55 | I-55 comes up from the south | It runs along the river to downtown, crosses into Illinois and goes on to Springfield and Chicago. South is Memphis.
+I-270-MO | I-270 goes around the west and north side | It joins I-55, I-44, I-64 and I-70. With I-255 it makes a full ring. Its number comes from I-70.
+I-255 | I-255 goes around the south and east side | It crosses the river and closes the ring with I-270, mostly in Illinois. Its number comes from I-55.
+I-170 | I-170 is a link inside the ring | It goes from I-64 past the airport to I-270, {} miles. Its number comes from I-70.
+MO-364 | MO 364 heads west across the Missouri River | It leads from the suburbs near I-270 to St. Charles County.
+MO-370 | MO 370 crosses the river on the northwest side | It joins I-270 to I-70 in St. Peters.
+IL-255 | IL 255 carries on from I-255 in Illinois | It goes north toward Alton and Godfrey.
+@dallas | I-35E, I-30 and I-45 meet at downtown Dallas, and I-20 passes to the south. I-635 and several toll roads carry traffic around the outside.
+I-35E-TX | I-35E runs north and south through the middle | South is Waxahachie, north is Denton, where it joins I-35W from Fort Worth again.
+I-30 | I-30 runs east and west through the middle | West is Fort Worth, east is Texarkana.
+I-45 | I-45 starts here and heads south | It goes to Houston.
+I-20 | I-20 passes on the south side | West is Fort Worth, east is Shreveport.
+I-635-TX | I-635 goes around the north and east side | It starts at the DFW Airport and ends at I-20. Its number comes from I-35.
+US-75 | US 75 starts downtown and heads north | It goes to Plano, McKinney and on into Oklahoma. People call it Central Expressway.
+dallas-tollway | The Dallas North Tollway runs north from downtown | It goes to Plano and Frisco, {} miles. It is a toll road.
+bush-turnpike | The President George Bush Turnpike goes around the west and north side | It is farther out than I-635. It is a toll road.
+rayburn | The Sam Rayburn Tollway crosses the northern suburbs | It goes from Lewisville to McKinney. It is a toll road.
+TX-183 | TX 183 heads west to the DFW Airport | It goes through Irving and on to Fort Worth.
+TX-114 | TX 114 heads northwest | It passes the north entrance of the DFW Airport.
+@fort-worth | I-35W and I-30 cross near downtown Fort Worth. I-20 passes to the south and I-820 closes the ring around the city.
+I-35W-TX | I-35W runs north and south through the middle | North is Denton, where it joins I-35E from Dallas again.
+I-30 | I-30 runs east and west through the middle | East is Dallas. West of the city it ends at I-20.
+I-20 | I-20 passes on the south side | West is Abilene, east is the south of Dallas.
+I-820 | I-820 curves around the west, north and east side | It is {} miles long. Together with I-20 it makes a full ring. Its number comes from I-20.
+chisholm | The Chisholm Trail Parkway starts near downtown and heads south | It goes to Cleburne. It is a toll road.
+TX-121 | TX 121 heads northeast from downtown | It goes to the DFW Airport.
+TX-183 | TX 183 crosses the city from southwest to northeast | East is Irving and Dallas.
+US-287 | US 287 crosses the city from southeast to northwest | Northwest is Wichita Falls.
+@boston | I-90 and I-93 cross in downtown Boston, partly in tunnels. I-95 goes around the city, and I-495 makes a second, much wider half circle.
+I-90 | I-90 starts at the airport and heads west | It goes under the harbor and downtown, and on to Worcester. People call it the Mass Pike. It is a toll road.
+I-93 | I-93 runs north and south under downtown | It starts south of the city, goes through a tunnel under the middle and on to New Hampshire.
+I-95 | I-95 goes around the west and north side | South is Providence, north is the coast of New Hampshire.
+MA-128 | MA 128 is the old name of the inner ring | For most of its way it is the same road as I-95. On its own it goes out to Gloucester.
+I-495-MA | I-495 makes a wide half circle | It stays about 30 miles outside the city, from Cape Cod to the New Hampshire line. Its number comes from I-95.
+US-1 | US 1 runs north and south | It is the old main road up the coast. North of the city it is lined with shops and restaurants.
+MA-3 | MA 3 heads south to Cape Cod | It leaves I-93 in Braintree and passes Plymouth.
+MA-24 | MA 24 heads south to Fall River | It leaves I-93 on the south side and passes Brockton and Taunton.
+@philadelphia | I-95 and I-76 are the two long Interstates in Philadelphia. The rest link the city with its suburbs and with New Jersey across the river.
+I-95 | I-95 follows the Delaware River | It passes the airport and the east side of downtown. South is Baltimore, north is New York.
+I-76-OH | I-76 follows the Schuylkill River | It comes in from Valley Forge and crosses to New Jersey at the south end of the city.
+I-676 | I-676 crosses downtown | It joins I-76 to I-95 and goes over the Benjamin Franklin Bridge to Camden, New Jersey. The bridge has a toll toward the city.
+I-476 | I-476 runs north and south on the west side | People call it the Blue Route. North of the city it is a toll road to Allentown and the Poconos. Its number comes from I-76.
+I-276 | I-276 crosses the northern suburbs | It is part of the Pennsylvania Turnpike, {} miles long. It is a toll road. Its number comes from I-76.
+I-295-DE | I-295 goes around the New Jersey side | It runs from Delaware past Camden to Trenton and into Pennsylvania. Its number comes from I-95.
+I-495-DE | I-495 goes around Wilmington | It leaves I-95 in Delaware and joins it again, {} miles later. Its number comes from I-95.
+nj-turnpike | The New Jersey Turnpike passes on the New Jersey side | It is the quick way past Philadelphia toward New York. It is a toll road.
+US-1 | US 1 crosses the city from southwest to northeast | Part of it is the Roosevelt Boulevard, a very wide city street.
+PA-309 | PA 309 heads north | It goes from the edge of the city toward Allentown.
+NJ-42 | NJ 42 leads south from Camden | It carries traffic from I-76 and I-295 toward Atlantic City.
+NJ-55 | NJ 55 heads south | It leaves NJ 42 and goes to Vineland and Millville.
+@baltimore | I-95 goes through Baltimore, I-83 and I-70 end here, and I-695 is the ring. Tunnels carry the traffic under the harbor.
+I-95 | I-95 runs through the south and east side | It goes under the harbor in the Fort McHenry Tunnel, which has a toll. South is Washington, north is Philadelphia.
+I-695-MD | I-695 is the ring around Baltimore | It has been open at one spot in the southeast since the Key Bridge fell in 2024. Its number comes from I-95.
+I-83 | I-83 starts downtown and heads north | It goes to York and Harrisburg in Pennsylvania.
+I-70 | I-70 starts at the ring and heads west | It goes to Frederick and on across the country. It never reached downtown.
+I-97 | I-97 heads south to Annapolis | It is only {} miles long and never leaves one county.
+I-895 | I-895 is the other way under the harbor | It goes through the Harbor Tunnel, which has a toll. Its number comes from I-95.
+I-795-MD | I-795 heads northwest from the ring | It goes to Owings Mills and Reisterstown. Its number comes from I-95.
+I-195-MD | I-195 goes to the airport | It leaves I-95 on the southwest side. Its number comes from I-95.
+I-395-MD | I-395 leads from I-95 into downtown | It ends near the ballpark and the Inner Harbor. Its number comes from I-95.
+MD-295 | MD 295 leads to Washington | It runs beside I-95 and is known as the Baltimore-Washington Parkway.
+MD-100 | MD 100 runs east and west south of the airport | It joins Ellicott City to I-95 and I-97, {} miles.
+MD-32 | MD 32 passes farther out on the southwest side | It goes from Annapolis past Columbia toward Westminster.
+@detroit | I-75, I-94 and I-96 meet in Detroit. Many people here use the names of the freeways, such as the Lodge or the Southfield.
+I-75 | I-75 runs north and south past downtown | South is Toledo, north is Flint.
+I-94 | I-94 runs east and west through the city | West are the airport and Ann Arbor, northeast is Port Huron at the Canadian border.
+I-96 | I-96 starts downtown and heads west | It goes to Lansing and Grand Rapids.
+I-696 | I-696 runs east and west across the north side | It is {} miles long and joins I-275, I-75 and I-94. Its number comes from I-96.
+I-275-MI | I-275 runs north and south on the west side | It leaves I-75 south of the city and passes the airport. Its number comes from I-75.
+MI-10 | M-10 runs from downtown to the northwest | People call it the Lodge. It goes to Southfield.
+MI-39 | M-39 runs north and south on the west side | People call it the Southfield Freeway. It is {} miles long.
+MI-53 | M-53 heads north on the northeast side | It starts in the city and goes on toward the tip of the state’s thumb.
+MI-59 | M-59 crosses the northern suburbs | It passes Pontiac and Utica.
+@cleveland | I-71 and I-77 end in downtown Cleveland and I-90 runs along the lake. I-480 and I-271 lead around the city.
+I-90 | I-90 runs east and west along the lake | West is Toledo, east is Erie and then Buffalo. Near downtown it makes a sharp bend called Dead Man’s Curve.
+I-71 | I-71 starts here and heads southwest | It passes the airport and goes to Columbus.
+I-77 | I-77 starts here and heads south | It goes to Akron and Canton.
+I-80 | I-80 passes well south of the city | It is the Ohio Turnpike here. It is a toll road.
+I-480-OH | I-480 runs east and west across the south side | It joins I-80, I-71, I-77 and I-271, and passes the airport. Its number comes from I-80.
+I-271 | I-271 goes around the southeast side | It leaves I-71 in the south, crosses I-77 and I-480 and meets I-90 in the east. Its number comes from I-71.
+I-490-OH | I-490 is a short link south of downtown | It joins I-71 and I-90 to I-77 and is only {} miles long. Its number comes from I-90.
+OH-8 | OH 8 runs between Cleveland and Akron | It is a freeway from I-271 to Akron.
+OH-21 | OH 21 is an old road to the south | It runs beside I-77 toward Massillon.
+@columbus | I-70 and I-71 cross in downtown Columbus. I-270 makes a ring around the city.
+I-71 | I-71 runs from southwest to northeast through the middle | Southwest is Cincinnati, northeast is Cleveland.
+I-70 | I-70 runs east and west through the middle | West is Dayton, east is Wheeling, West Virginia.
+I-270-OH | I-270 is the ring around Columbus | It goes all the way around, {} miles in all, so you can get past the city without driving through the middle. Its number comes from I-70.
+I-670-OH | I-670 leads from downtown to the airport | It joins I-70 on the west side to I-270 in the east. Its number comes from I-70.
+OH-315 | OH 315 runs north from downtown | It follows the Olentangy River past the university.
+OH-161 | OH 161 crosses the north side | East of I-270 it is a freeway toward Newark.
+OH-16 | OH 16 heads east | It goes from the city to Newark, Ohio.
+@cincinnati | I-71 and I-75 cross in downtown Cincinnati, and I-74 ends here. I-275 is the ring, and it goes through three states.
+I-71 | I-71 runs through the middle | Southwest is Louisville, northeast is Columbus. Across the river it shares the road with I-75.
+I-75 | I-75 runs north and south through the middle | South is Lexington, north is Dayton.
+I-74 | I-74 ends here and heads west | It leaves I-75 north of downtown and goes to Indianapolis.
+I-275-IN | I-275 is the ring around Cincinnati | It goes all the way around, {} miles through Ohio, Indiana and Kentucky. Its number comes from I-75.
+I-471 | I-471 leads into downtown from Kentucky | It crosses the river on a yellow arch bridge and is {} miles long. Its number comes from I-71.
+OH-126 | OH 126 crosses the north side | It is a freeway between I-275 in the west and I-71.
+OH-129 | OH 129 runs from Hamilton to I-75 | It is well north of the city.
+@pittsburgh | I-79 passes to the west and the Pennsylvania Turnpike to the northeast. I-376 and I-279 lead into the city, through tunnels and over bridges.
+I-376 | I-376 runs through the middle | It comes from the airport, goes through the Fort Pitt Tunnel to downtown and leaves for the east through the Squirrel Hill Tunnel. Its number comes from I-76.
+I-279 | I-279 leads north from downtown | It joins I-79 after {} miles. Its number comes from I-79.
+I-79 | I-79 passes on the west side | South is Morgantown, West Virginia, north is Erie.
+I-76-OH | I-76 passes on the northeast side | It is the Pennsylvania Turnpike here. West is Ohio, east is Harrisburg. It is a toll road.
+I-70 | I-70 passes far to the south | It goes through Washington, Pennsylvania, and joins the Turnpike in New Stanton.
+I-579 | I-579 is a short link beside downtown | It is less than {} miles long. Its number comes from I-79.
+PA-28 | PA 28 heads northeast | It follows the Allegheny River and goes on to Kittanning.
+@indianapolis | More Interstates meet in Indianapolis than in most cities. I-65 and I-70 cross downtown, I-69 and I-74 use the ring, I-465.
+I-65 | I-65 runs from southeast to northwest through the middle | South is Louisville, northwest is Gary, near Chicago.
+I-70 | I-70 runs east and west through the middle | West is St. Louis, east is Columbus, Ohio.
+I-69 | I-69 comes in from the southwest and leaves to the northeast | It uses the ring to get past the city. South is Evansville, north is Fort Wayne.
+I-74 | I-74 follows the ring around the south side | West is Peoria, southeast is Cincinnati.
+I-465 | I-465 is the ring around Indianapolis | It goes all the way around, {} miles in all, so you can get past the city without driving through the middle. Its number comes from I-65.
+I-865 | I-865 is a short link on the northwest side | It joins I-65 to I-465 and is {} miles long. Its number comes from I-65.
+@milwaukee | I-94 and I-43 meet at downtown Milwaukee, and I-41 passes to the west.
+I-94 | I-94 comes in from the west and leaves to the south | West is Madison, south is Chicago.
+I-43 | I-43 comes in from the southwest and leaves to the north | North is Green Bay.
+I-41 | I-41 passes on the west side | North is Fond du Lac and Green Bay. South it shares the road with I-94 to the Illinois line.
+I-794 | I-794 leads from downtown to the lake | It goes over the harbor on the Hoan Bridge. Its number comes from I-94.
+I-894 | I-894 goes around the southwest side | It leaves I-94 and joins it again, so you can skip downtown. Its number comes from I-94.
+@minneapolis | I-35 splits in two here, with one half for each city, and I-94 joins them. I-494 and I-694 make a ring around both.
+I-94 | I-94 runs through both downtowns | Northwest is St. Cloud, east is Wisconsin.
+I-35W-MN | I-35W goes through Minneapolis | It leaves I-35 in the south, passes downtown and joins I-35 again in the north. The W is for west.
+I-35E-MN | I-35E goes through St. Paul | It is the other half of I-35. The E is for east.
+I-494 | I-494 is the south and west half of the ring | It passes the airport and the Mall of America. Its number comes from I-94.
+I-694 | I-694 is the north and east half of the ring | It meets I-494 at both ends. Its number comes from I-94.
+I-394 | I-394 leads west from downtown Minneapolis | It is {} miles long. Some of its lanes cost extra at rush hour. Its number comes from I-94.
+MN-36 | MN 36 heads east from I-35W | It goes to Stillwater on the Wisconsin line.
+MN-62 | MN 62 crosses the south side | It runs between I-494 and the airport.
+MN-100 | MN 100 runs north and south on the west side | It is inside the ring, {} miles long.
+MN-610 | MN 610 crosses the northern suburbs | It joins I-94 to US 10 over the Mississippi River.
+US-169 | US 169 runs north and south on the west side | It lies between MN 100 and I-494. South is Mankato.
+@louisville | I-64, I-65 and I-71 meet beside the Ohio River in Louisville. I-264 and I-265 make two half circles around the city.
+I-64 | I-64 runs east and west through the middle | West is St. Louis, east is Lexington.
+I-65 | I-65 runs north and south through the middle | South is Nashville, north is Indianapolis. The bridge over the river has a toll.
+I-71 | I-71 starts here and heads northeast | It goes to Cincinnati.
+I-264-KY | I-264 is the inner half circle | It goes around the west, south and east side, {} miles. People call it the Watterson. Its number comes from I-64.
+I-265 | I-265 is the outer half circle | It goes around the south and east side and crosses the river into Indiana. The bridge has a toll. Its number comes from I-65.
+KY-841 | KY 841 is mostly the same road as I-265 | On its own it only covers the southwest end.
+@nashville | I-24, I-40 and I-65 come together around downtown Nashville. Two half circles go around the south, a small one and a very wide one.
+I-40 | I-40 runs east and west through the middle | West is Memphis, east are the airport and Knoxville.
+I-65 | I-65 runs north and south through the middle | South is Birmingham, north is Louisville.
+I-24 | I-24 runs from northwest to southeast through the middle | Northwest is Clarksville, southeast is Chattanooga.
+I-440-TN | I-440 is a shortcut south of downtown | It joins I-40, I-65 and I-24 in {} miles. Its number comes from I-40.
+I-840-TN | I-840 makes a wide half circle in the south | It passes Franklin and Murfreesboro and lets trucks stay away from the city. Its number comes from I-40.
+TN-155 | TN 155 goes most of the way around the city | People call it Briley Parkway. It passes the Grand Ole Opry.
+TN-386 | TN 386 heads northeast from I-65 | It goes to Hendersonville and Gallatin.
+@memphis | I-40 and I-55 cross the Mississippi River in Memphis. I-240 and I-269 lead around the city.
+I-40 | I-40 goes around the north side | West it crosses the river to Little Rock, east is Nashville.
+I-55 | I-55 runs along the southwest side | North it crosses the river to St. Louis, south is Jackson, Mississippi.
+I-240-TN | I-240 goes around the south and east side | Together with I-40 it makes a ring around the city. Its number comes from I-40.
+I-69 | I-69 passes on the south side | Here it is only one piece of a road that is still being built.
+I-22 | I-22 starts southeast of the city | It goes to Tupelo and Birmingham.
+I-269 | I-269 makes a wide half circle in the southeast | It goes from Mississippi to I-40 in the east. Its number comes from I-69.
+TN-385 | TN 385 leads through the eastern suburbs | It goes from I-240 to Collierville.
+@charlotte | I-77 and I-85 cross just north of downtown Charlotte. I-485 makes a ring around the city.
+I-77 | I-77 runs north and south through the middle | South is Columbia, north is Statesville.
+I-85 | I-85 passes on the north side | Southwest is Atlanta, northeast is Greensboro.
+I-485 | I-485 is the ring around Charlotte | It goes all the way around, {} miles in all, so you can get past the city without driving through the middle. Its number comes from I-85.
+I-277-NC | I-277 makes a small half circle around downtown | It leaves I-77 and joins it again. Its number comes from I-77.
+US-74 | US 74 runs east and west | East is Monroe, where a toll road goes around the town, and then the coast at Wilmington.
+@raleigh | I-40 links Raleigh and Durham. I-440 goes around the middle of Raleigh, and 540 is a second, wider ring that is almost closed.
+I-40 | I-40 runs through the middle of the area | West is Greensboro, southeast is Wilmington.
+I-85 | I-85 passes through Durham | West is Greensboro, northeast is Petersburg, Virginia.
+I-87-NC | I-87 heads east from Raleigh | It ends in Wendell for now, after {} miles. It is meant to reach the coast of Virginia one day.
+I-42-NC | I-42 heads southeast | It starts near Garner and goes toward Goldsboro.
+I-440-NC | I-440 goes around Raleigh | It is open only in the south, where I-40 closes the ring. People call it the Beltline. Its number comes from I-40.
+I-540-NC | I-540 goes around the north side of Raleigh | It passes the airport. Its number comes from I-40.
+NC-540 | NC 540 carries on around the west and south side | Together with I-540 it is the outer ring. It is a toll road.
+I-885 | I-885 runs north and south through Durham | It joins I-85 to I-40 and is {} miles long. Its number comes from I-85.
+US-1 | US 1 runs from southwest to northeast | It passes Raleigh on the ring. Southwest is Sanford.
+@richmond | I-95 and I-64 cross at downtown Richmond. I-295 and VA 288 make a wide circle around the city.
+I-95 | I-95 runs north and south through the middle | South is Petersburg, north is Washington.
+I-64 | I-64 runs east and west through the middle | West is Charlottesville, east is Norfolk.
+I-295-VA | I-295 goes around the north and east side | It leaves I-64 in the west and meets I-95 again south of Petersburg. It is the way past Richmond. Its number comes from I-95.
+VA-288 | VA 288 goes around the southwest side | It joins I-64 to I-95 and completes the circle with I-295.
+I-195-VA | I-195 is a short link on the west side | It leads from I-64 and I-95 to the toll road into downtown. Its number comes from I-95.
+VA-76 | VA 76 heads southwest | It crosses the James River to the suburbs. Most of it is a toll road.
+VA-895 | VA 895 crosses the river south of the city | It joins I-95 to I-295 near the airport. It is a toll road.
+@norfolk | I-64 is the main way into Norfolk and Virginia Beach. Water is everywhere here, so the roads go through tunnels and over long bridges.
+I-64 | I-64 bends through the whole area | It comes from Richmond, goes under the water to Norfolk and ends in Chesapeake.
+I-264-VA | I-264 leads to the beach | It goes from Portsmouth through a tunnel with a toll to downtown Norfolk, and on to Virginia Beach. Its number comes from I-64.
+I-664 | I-664 is the other way across the water | It leaves I-64 in Hampton and goes by bridge and tunnel to Chesapeake. Its number comes from I-64.
+I-464 | I-464 runs south from downtown Norfolk | It joins I-264 to I-64 in {} miles. Its number comes from I-64.
+I-564 | I-564 leads to the Navy base | It is {} miles long. Its number comes from I-64.
+VA-168 | VA 168 heads south | It goes on toward the Outer Banks of North Carolina. Part of it is a toll road.
+VA-164 | VA 164 leads to the ports in Portsmouth | It joins I-664 to the Midtown Tunnel.
+@jacksonville | I-95 and I-10 meet in Jacksonville. I-295 makes a ring around the city.
+I-95 | I-95 runs north and south through the middle | South is Daytona Beach, north is Savannah, Georgia.
+I-10 | I-10 starts here and heads west | It goes to Tallahassee, and all the way to California.
+I-295-FL | I-295 is the ring around Jacksonville | It goes all the way around, {} miles in all, and crosses the St. Johns River twice. Its number comes from I-95.
+FL-23 | FL 23 is a wider half circle in the west | It goes from I-10 to Clay County. Most of it is a toll road.
+@orlando | I-4 is the only Interstate in Orlando. Toll roads do most of the rest.
+I-4 | I-4 runs through the middle, past the theme parks | Southwest is Tampa, northeast is Daytona Beach.
+florida-turnpike | Florida’s Turnpike passes on the southwest side | Northwest is Wildwood and I-75, southeast is Miami. It is a toll road.
+FL-408 | FL 408 runs east and west through downtown | It is {} miles long. It is a toll road.
+FL-528 | FL 528 runs east past the airport | It goes to the coast near Cape Canaveral. It is a toll road.
+FL-417 | FL 417 goes around the east side | It leaves I-4 in the south and meets it again near Sanford. It is a toll road.
+FL-429 | FL 429 goes around the west side | It leaves I-4 near the theme parks and runs north toward Sanford. It is a toll road.
+@tampa | I-75 passes to the east, I-4 starts in Tampa, and I-275 crosses the bay to St. Petersburg.
+I-275-FL | I-275 goes through Tampa and St. Petersburg | It leaves I-75 in the south, crosses the Sunshine Skyway Bridge, which has a toll, and joins I-75 again in the north. Its number comes from I-75.
+I-4 | I-4 starts here and heads east | It goes to Lakeland and Orlando.
+I-75 | I-75 passes on the east side | South is Fort Myers, north is Ocala.
+FL-618 | FL 618 runs from the south of Tampa to Brandon | It is {} miles long and passes downtown. It is a toll road.
+FL-589 | FL 589 heads north | It goes from the airport toward Spring Hill. It is a toll road.
+US-19 | US 19 runs north and south near the Gulf | It is the main road through Clearwater and St. Petersburg.
+@miami | I-95 ends in Miami. The Turnpike and shorter freeways run beside it and across it, from the Everglades to the beach.
+I-95 | I-95 ends just south of downtown | It comes down the whole East Coast, from Maine. North are Fort Lauderdale and Palm Beach.
+I-75 | I-75 starts in the northwest suburbs | It crosses the Everglades to Naples and turns north there.
+florida-turnpike | Florida’s Turnpike runs north and south | It is farther from the coast than I-95 and goes to Orlando. It is a toll road.
+FL-826 | FL 826 goes around the west and north side | People call it the Palmetto. It ends near the beach in the north.
+FL-836 | FL 836 runs east and west past the airport | People call it the Dolphin. It is a toll road.
+I-195-FL | I-195 leads to Miami Beach | It crosses the bay north of downtown. Its number comes from I-95.
+I-395-FL | I-395 leads to South Beach | It carries on from FL 836 and passes downtown. It is only {} miles long. Its number comes from I-95.
+I-595 | I-595 runs east and west in Fort Lauderdale | It joins I-75 to the airport and the port. Its number comes from I-95.
+US-1 | US 1 follows the coast | South it goes to Homestead and over the sea to Key West.
+@new-orleans | I-10 goes through New Orleans, with water on almost every side. Long bridges lead out of the city.
+I-10 | I-10 runs east and west through the middle | West is Baton Rouge, east it crosses Lake Pontchartrain toward Mississippi.
+I-610-LA | I-610 is a shortcut past downtown | It leaves I-10 and joins it again after {} miles. Its number comes from I-10.
+I-310 | I-310 runs north and south on the west side | It crosses the Mississippi River and joins I-10 to US 90. Its number comes from I-10.
+I-510 | I-510 is a short link on the east side | It leaves I-10 and is {} miles long. Its number comes from I-10.
+US-90 | US 90 runs east and west | It is the old road through the city. West it goes to Houma and Lafayette.
+@birmingham | I-65, I-20 and I-59 cross in downtown Birmingham. I-22 ends just to the north, and I-459 goes around the south.
+I-65 | I-65 runs north and south through the middle | South is Montgomery, north is Nashville.
+I-20 | I-20 runs east and west through the middle | West is Tuscaloosa, east is Atlanta. Through the city it shares the road with I-59.
+I-59 | I-59 runs from southwest to northeast | It leaves I-20 east of downtown and goes to Gadsden and Chattanooga.
+I-22 | I-22 starts here and heads northwest | It goes to Tupelo and Memphis.
+I-459 | I-459 goes around the south side | It leaves I-20 and I-59 in the southwest and meets both again in the east, {} miles later. Its number comes from I-59.
+US-280 | US 280 heads southeast | It goes over the mountain to the suburbs and on to Auburn.
+@oklahoma-city | I-40, I-35 and I-44 meet in Oklahoma City, close to the middle of the country. Shorter roads and toll roads go around it.
+I-40 | I-40 runs east and west just south of downtown | West is Amarillo, east is Fort Smith, Arkansas.
+I-35 | I-35 runs north and south | South is Dallas, north is Wichita.
+I-44 | I-44 goes around the west and north side | Southwest is Lawton, northeast is Tulsa. Outside the city it is a toll road.
+I-235-OK | I-235 leads north from downtown | It joins I-35 and I-40 to I-44 in {} miles. Its number comes from I-35.
+I-240-OK | I-240 goes around the south side | It joins I-44, I-35 and I-40. Its number comes from I-40.
+I-344 | I-344 goes around the west and north side | It is farther out than I-44. It is a toll road. Its number comes from I-44.
+I-335-OK | I-335 passes far to the east | It joins I-40 to I-44. It is a toll road. Its number comes from I-35.
+@tulsa | I-44 crosses Tulsa, and I-244 and other freeways make a ring around downtown.
+I-44 | I-44 runs across the south side | Southwest is Oklahoma City, northeast is Joplin. Outside the city it is a toll road.
+I-244 | I-244 leads past downtown | It leaves I-44 in the west and joins it again in the east. Its number comes from I-44.
+US-75 | US 75 runs north and south past downtown | South is Okmulgee, north is Bartlesville.
+US-169 | US 169 runs north and south on the east side | It passes the airport and goes on to Kansas.
+OK-51 | OK 51 leads southeast to Broken Arrow | It leaves downtown and people call it the Broken Arrow Expressway.
+US-412 | US 412 crosses the city from west to east | Outside the city it is a toll road on both sides.
+OK-364 | OK 364 goes around the south side | People call it the Creek Turnpike. It joins I-44 at both ends. It is a toll road.
+@san-antonio | I-10, I-35 and I-37 meet at downtown San Antonio. Two rings go around the city.
+I-10 | I-10 runs through the middle | Northwest is El Paso, a long way off, east is Houston.
+I-35 | I-35 runs from southwest to northeast through the middle | South is Laredo at the Mexican border, north is Austin.
+I-37 | I-37 starts here and heads south | It goes to Corpus Christi on the Gulf.
+I-410 | I-410 is the inner ring | It goes all the way around, {} miles in all. Its number comes from I-10.
+TX-L1604 | Loop 1604 is the outer ring | It goes all the way around too, and is about twice as long.
+US-281 | US 281 runs north and south through the middle | North is the airport and then the Hill Country.
+@austin | I-35 is the only Interstate in Austin, and it is often full. Toll roads in the east were built to take some of its traffic.
+I-35 | I-35 runs north and south past downtown | South is San Antonio, north is Waco.
+TX-130 | TX 130 passes on the east side | It is a way around the city from Georgetown to Seguin. It is a toll road. On part of it you may drive 85 miles an hour, faster than anywhere else in the country.
+TX-45 | TX 45 comes in two pieces | One crosses the northern suburbs and one the southern. It is a toll road.
+US-183 | US 183 runs from northwest to southeast | It passes the airport. Part of it is a toll road.
+US-290 | US 290 runs east and west | East is Houston, west is the Hill Country.
+TX-71 | TX 71 runs east and west on the south side | It passes the airport. East is Bastrop.
+@el-paso | I-10 is the main Interstate in El Paso. The city sits between a mountain and the border with Mexico, so all the big roads squeeze past downtown.
+I-10 | I-10 comes in from the northwest and leaves to the southeast | It passes downtown, close to the border. Northwest is Las Cruces, New Mexico, east is San Antonio.
+I-110-TX | I-110 leads to a bridge to Mexico | It is less than a mile long, and most people never see its number on a sign.
+US-54 | US 54 starts at the border and heads north | It passes the Army’s Fort Bliss and goes to Alamogordo, New Mexico.
+TX-L375 | Loop 375 goes most of the way around the city | It even climbs over the Franklin Mountains. It is {} miles long.
+@albuquerque | I-40 and I-25 cross in the middle of Albuquerque. People call the place the Big I.
+I-40 | I-40 runs east and west through the middle | West is Gallup, east is Amarillo. It follows the way of Route 66.
+I-25 | I-25 runs north and south through the middle | South is Las Cruces, north is Santa Fe.
+@phoenix | I-10 and I-17 meet in Phoenix. Three wide loops, numbered 101, 202 and 303, tie the suburbs together.
+I-10 | I-10 runs through the middle | West is Los Angeles, southeast is Tucson.
+I-17 | I-17 starts here and heads north | It climbs to Flagstaff.
+AZ-L101 | Loop 101 goes around the west, north and east side | It passes Glendale and Scottsdale.
+AZ-L202 | Loop 202 goes around the east and south side | It passes Tempe, Mesa and Chandler.
+AZ-L303 | Loop 303 is the outer loop in the west | It joins I-10 to I-17 in {} miles.
+US-60 | US 60 crosses the area from northwest to east | In Tempe and Mesa it is a freeway called the Superstition.
+AZ-51 | AZ 51 runs north from downtown | It goes to Loop 101 in {} miles.
+@las-vegas | I-15 runs beside the Strip in Las Vegas, and I-11 crosses the valley. I-215 is the start of a road around the city.
+I-15 | I-15 runs along the Strip | Southwest is Los Angeles, northeast is St. George, Utah.
+I-11 | I-11 crosses the valley from southeast to northwest | Southeast is Boulder City, near Hoover Dam.
+I-215-NV | I-215 runs east and west on the south side | It passes the airport and joins I-15 to I-11 in {} miles. Its number comes from I-15.
+US-95 | US 95 shares most of its way here with I-11 | Northwest it goes on across the desert toward Reno.
+@salt-lake-city | I-15 and I-80 cross in Salt Lake City, between the mountains and the Great Salt Lake. I-215 goes most of the way around.
+I-15 | I-15 runs north and south through the middle | South is Provo, north is Ogden.
+I-80 | I-80 runs east and west | West it crosses the salt flats to Nevada, east it climbs a canyon to Park City.
+I-215-UT | I-215 goes three quarters of the way around | It is {} miles long, and I-80 and I-15 close the circle. Its number comes from I-15.
+UT-154 | UT 154 runs north and south on the west side | People call it Bangerter Highway. It goes from the airport to Draper.
+UT-201 | UT 201 heads west | It leaves I-15 and I-80 and goes toward Magna.
+UT-67 | UT 67 runs north beside I-15 | People call it Legacy Parkway. It goes from I-215 to Farmington, {} miles.
+@boise | I-84 passes south of downtown Boise, and I-184 leads into it.
+I-84-OR | I-84 runs east and west | West is Oregon, southeast is Twin Falls.
+I-184 | I-184 leads into downtown | It leaves I-84 and is {} miles long. People call it the Connector. Its number comes from I-84.
+@portland | I-5 and I-84 meet beside the river in Portland. I-405 goes around downtown and I-205 around the whole city.
+I-5 | I-5 runs north and south through the middle | South is Salem, north is Seattle.
+I-84-OR | I-84 starts here and heads east | It goes up the Columbia River Gorge.
+I-405-OR | I-405 goes around the west side of downtown | It leaves I-5 and joins it again after {} miles. Its number comes from I-5.
+I-205-OR | I-205 goes around the east side | It passes the airport and crosses into Washington. Its number comes from I-5.
+US-26 | US 26 runs east and west | West is the coast near Seaside, east is Mount Hood.
+OR-217 | OR 217 links the western suburbs | It joins US 26 in Beaverton to I-5 in Tigard, {} miles.
+@seattle | I-5 runs the length of Seattle and I-90 starts here. Two floating bridges cross Lake Washington, and I-405 goes around it.
+I-5 | I-5 runs north and south past downtown | South are Tacoma and Portland, north is the Canadian border.
+I-90 | I-90 starts here and heads east | It crosses the lake on a floating bridge and climbs over Snoqualmie Pass.
+I-405-WA | I-405 goes around the east side of the lake | It passes Bellevue. Some of its lanes cost extra. Its number comes from I-5.
+WA-520 | WA 520 is the other bridge across the lake | It joins Seattle to Redmond on the longest floating bridge in the world. The bridge has a toll.
+WA-99 | WA 99 runs beside I-5 | It goes under downtown in a tunnel, which has a toll.
+WA-167 | WA 167 runs south from I-405 | It goes through Kent and Auburn toward Puyallup.
+WA-16 | WA 16 goes from Tacoma to the west | It crosses the Tacoma Narrows Bridge and goes to Bremerton.
+WA-3 | WA 3 runs north and south across the Sound | It passes Bremerton and Poulsbo.
+@san-francisco | I-80 is the only long Interstate that gets here. Shorter roads do the rest, on both sides of the water and across it. The big bridges have a toll, each in one direction.
+I-80 | I-80 starts here and heads east across the Bay Bridge | It turns north through Berkeley and goes on to Sacramento.
+US-101 | US 101 runs north and south through the city | It crosses the Golden Gate Bridge. South is San Jose, north is Santa Rosa.
+I-280-CA | I-280 runs through the hills south of the city | It is the quieter way to San Jose. Its number comes from I-80.
+I-380-CA | I-380 is a short link to the airport | It joins I-280 to US 101. Its number comes from I-80.
+I-880-CA | I-880 runs down the east side of the bay | It goes from Oakland past the airport there to San Jose. Its number comes from I-80.
+I-580-CA | I-580 crosses the north of the bay and heads east | It goes from San Rafael through Oakland and over the hills to Livermore. Its number comes from I-80.
+I-680-CA | I-680 runs north and south behind the hills | It passes Concord and Walnut Creek on the way to San Jose. Its number comes from I-80.
+I-980 | I-980 is a short link in downtown Oakland | It joins I-880 to I-580. Its number comes from I-80.
+I-238 | I-238 is a short link south of Oakland | It joins I-880 to I-580. There is no I-38: its number breaks the rule.
+I-780 | I-780 runs through Benicia | It joins I-80 to I-680 in the north. Its number comes from I-80.
+CA-24 | CA 24 goes through the hills east of Oakland | It uses the Caldecott Tunnel to reach Walnut Creek, {} miles.
+CA-92 | CA 92 crosses the bay in the middle | It goes over the San Mateo Bridge from Hayward to the coast at Half Moon Bay.
+CA-84 | CA 84 crosses the south of the bay | It uses the Dumbarton Bridge, between Fremont and Palo Alto.
+CA-237 | CA 237 runs along the south end of the bay | It joins US 101 to I-880.
+@san-jose | Three Interstates meet in San Jose: I-280, I-680 and I-880. US 101 and the state freeways do the rest.
+I-280-CA | I-280 starts here and heads northwest | It passes Cupertino and goes to San Francisco. Its number comes from I-80.
+I-680-CA | I-680 starts here and heads north | It carries on from I-280 on the east side and goes to Pleasanton. Its number comes from I-80.
+I-880-CA | I-880 starts here and heads north | It passes the airport and goes to Oakland. Its number comes from I-80.
+US-101 | US 101 runs from northwest to southeast | Northwest is San Francisco, southeast is Gilroy.
+CA-17 | CA 17 heads southwest | It winds over the mountains to Santa Cruz.
+CA-85 | CA 85 goes around the southwest side | It leaves US 101 in Mountain View and joins it again in the south of San Jose, {} miles later.
+CA-87 | CA 87 runs north and south through downtown | It joins CA 85 to US 101 near the airport.
+CA-237 | CA 237 runs along the south end of the bay | It goes from Mountain View to Milpitas.
+@sacramento | I-5 and I-80 cross just north of downtown Sacramento. US 50 and CA 99 start here.
+I-5 | I-5 runs north and south past downtown | South is Stockton, north is Redding.
+I-80 | I-80 goes around the north side | West is San Francisco, east is Reno.
+US-50 | US 50 starts here and heads east | It goes to Lake Tahoe, and all the way to the Atlantic.
+CA-99 | CA 99 heads south | It goes down the valley to Stockton and Fresno.
+@san-diego | I-5 and I-8 cross near the bay in San Diego, and I-15 starts here. Many shorter freeways fill the space between them.
+I-5 | I-5 follows the coast | It starts at the Mexican border and goes north to Los Angeles.
+I-8 | I-8 starts near the beach and heads east | It climbs the mountains toward El Centro and Arizona.
+I-15 | I-15 heads north | It passes Escondido and goes on to Las Vegas.
+I-805 | I-805 runs beside I-5, farther from the coast | It leaves I-5 near the border and joins it again in the north, {} miles later. Its number comes from I-5.
+CA-163 | CA 163 runs north from downtown | It goes through Balboa Park and joins I-15.
+CA-52 | CA 52 runs east and west across the north side | It goes from La Jolla to Santee.
+CA-94 | CA 94 heads east from downtown | It goes to Spring Valley and on into the hills.
+CA-125 | CA 125 runs north and south on the east side | It goes from the border area to Santee. The southern part is a toll road.
+CA-78 | CA 78 runs east and west in the north | It joins I-5 in Oceanside to I-15 in Escondido.
+CA-905 | CA 905 runs along the border | It leads to the Otay Mesa crossing.
+@omaha | I-80 crosses Omaha, and I-29 passes just across the Missouri River in Iowa. I-480 and I-680 link the two.
+I-80 | I-80 runs east and west | West is Lincoln, east is Des Moines.
+I-29 | I-29 passes on the Iowa side | It follows the river. South is Kansas City, north is Sioux City.
+I-480-NE | I-480 leads through downtown | It leaves I-80 and crosses the river to I-29. Its number comes from I-80.
+I-680-NE | I-680 goes around the west and north side | It leaves I-80 and crosses the river to I-29. Its number comes from I-80.
+@des-moines | I-80 and I-35 share the road around the west and north side of Des Moines. I-235 goes through the middle.
+I-80 | I-80 runs east and west across the north side | West is Omaha, east is Iowa City.
+I-35 | I-35 comes in on the west side and leaves to the north | South is Kansas City, north is Minneapolis.
+I-235-IA | I-235 runs through the middle, past downtown | It leaves I-80 and I-35 in the west and joins them again in the northeast. Its number comes from I-35.
+IA-5 | IA 5 goes around the south side | It passes the airport and goes on to Knoxville, Iowa.
+@buffalo | I-90 passes east of Buffalo, and I-190 leads downtown and on to Niagara Falls.
+I-90 | I-90 passes on the east side | West is Erie, east is Rochester. It has no toll around Buffalo, but it does farther out.
+I-190-NY | I-190 goes through downtown to Niagara Falls | It crosses Grand Island. The bridges there have a toll. Its number comes from I-90.
+I-290-NY | I-290 goes around the northeast side | It joins I-90 to I-190 in {} miles. Its number comes from I-90.
+I-990 | I-990 is a short road to the northeast suburbs | It leaves I-290 near the university and is {} miles long. Its number comes from I-90.
+@hartford | I-84 and I-91 cross in downtown Hartford. Shorter freeways branch off on the east side of the river.
+I-84-PA | I-84 runs east and west through the middle | Southwest is Waterbury, northeast is the Massachusetts Turnpike.
+I-91 | I-91 runs north and south through the middle | It follows the Connecticut River. South is New Haven, north is Springfield, Massachusetts.
+I-291-CT | I-291 is a shortcut on the northeast side | It joins I-91 to I-84 in {} miles. Its number comes from I-91.
+I-384 | I-384 branches off to the east | It leaves I-84 and goes through Manchester, {} miles. Its number comes from I-84.
+CT-2 | CT 2 heads southeast | It goes to Norwich and the casinos.
+CT-15 | CT 15 heads south | It goes to New Haven, where it becomes the Wilbur Cross Parkway.
+CT-9 | CT 9 heads south to the shore | It leaves I-84, crosses I-91 and goes to Old Saybrook.
+@providence | I-95 goes through the middle of Providence, I-195 starts here, and I-295 goes around the city.
+I-95 | I-95 runs north and south through the middle | Southwest is New London, Connecticut, northeast is Boston.
+I-195-RI | I-195 starts here and heads east | It goes to Fall River and New Bedford, and is the way to Cape Cod. Its number comes from I-95.
+I-295-RI | I-295 goes around the west side | It leaves I-95 in Warwick and joins it again in Attleboro, Massachusetts. Its number comes from I-95.
+RI-146 | RI 146 starts here and heads northwest | It goes to Woonsocket and on to Worcester, Massachusetts.

@@ -23,11 +23,11 @@ public struct Search: Sendable {
 
     /// Names people use that are not on the map under that name.
     static let nicknames: [(String, [String])] = [
-        ("pacific coast highway", ["pch"]), ("pch", ["pch"]), ("highway 1", ["pch"]), ("route 66", ["route-66"]), ("mother road", ["route-66"]),
+        ("pacific coast highway", ["pch"]), ("pch", ["pch"]), ("route 66", ["route-66"]), ("mother road", ["route-66"]),
         ("lincoln highway", ["US-30"]), ("loneliest road", ["US-50"]), ("great river road", ["US-61"]), ("overseas highway", ["US-1"]), ("national road", ["US-40"]),
         ("mass pike", ["mass-pike"]), ("the pike", ["mass-pike"]), ("jersey turnpike", ["nj-turnpike"]), ("thruway", ["ny-thruway"]), ("lbj", ["I-635-TX"]), ("lbj freeway", ["I-635-TX"]),
-        ("capital beltway", ["I-495-DC", "I-495-MD", "I-495-VA"]), ("beltway", ["I-495-DC", "I-495-MD", "I-495-VA", "I-695-MD"]), ("blue star", ["blue-ridge"]),
-        ("alligator alley", ["I-75"]), ("grapevine", ["I-5"]), ("million dollar highway", ["US-550"]), ("alaska highway", ["ak1"]), ("dan ryan", ["I-90", "I-94"]),
+        ("capital beltway", ["I-495-DC", "I-495-MD", "I-495-VA"]), ("beltway", ["I-495-DC", "I-495-MD", "I-495-VA", "I-695-MD"]),
+        ("alligator alley", ["I-75"]), ("grapevine", ["I-5"]), ("million dollar highway", ["US-550"]), ("dan ryan", ["I-90", "I-94"]),
     ]
 
     let atlas: Atlas
@@ -66,12 +66,12 @@ public struct Search: Sendable {
             t = rest.trimmingCharacters(in: .whitespaces)
             break
         }
-        // A state in front: "CO 470", "colorado 470", "C-470", "E-470".
+        // A state in front: "CO 470", "colorado 470", "C-470", "E-470", "M-10".
         if family == nil, let space = t.lastIndex(of: " "), let code = States.code(for: String(t[..<space])), t[t.index(after: space)...].first?.isNumber == true {
             family = code
             t = String(t[t.index(after: space)...])
-        } else if family == nil, let first = t.first, "ce".contains(first), t.dropFirst().drop(while: { $0 == " " }).first?.isNumber == true {
-            family = first == "c" ? "CO" : "e"
+        } else if family == nil, let first = t.first, "cem".contains(first), t.dropFirst().drop(while: { $0 == " " }).first?.isNumber == true {
+            family = ["c": "CO", "m": "MI"][first] ?? "e"
             t = String(t.dropFirst()).trimmingCharacters(in: .whitespaces)
         }
         let digits = t.prefix(while: \.isNumber)

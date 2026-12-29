@@ -101,7 +101,13 @@ struct FollowRequest: Identifiable, Hashable { let road: String; var mile = 0.0;
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         file = folder.appending(path: "keepsakes.json")
         if Launch.resets { try? FileManager.default.removeItem(at: file) }
-        all = (try? JSONDecoder().decode(Keepsakes.self, from: Data(contentsOf: file))) ?? Keepsakes()
+        if let data = try? Data(contentsOf: file) {
+            if let saved = try? JSONDecoder().decode(Keepsakes.self, from: data) { all = saved } else {
+                // Never write over a file that can't be read. It is put aside, so that a later version may still save it.
+                try? FileManager.default.moveItem(at: file, to: folder.appending(path: "keepsakes-\(Int(Date.now.timeIntervalSince1970)).json"))
+                all = Keepsakes()
+            }
+        } else { all = Keepsakes() }
         if Launch.isExample { all = Self.example }
     }
 

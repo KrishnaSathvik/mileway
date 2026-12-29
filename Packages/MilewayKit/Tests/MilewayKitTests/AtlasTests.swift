@@ -62,6 +62,16 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         k.setDriven("I-70", false); k.toggle(.init(kind: .road, ref: "I-70"))
         #expect(k.stamps["I-70"] == nil && k.items.isEmpty)
     }
+    /// What an older or a newer version wrote still opens, and one broken entry doesn't take the rest with it.
+    @Test func savedDataSurvivesAnUpdate() throws {
+        let day = "749000000"
+        let old = #"{"items":[{"kind":"road","ref":"I-70","added":DAY},{"kind":"sight","ref":"Royal Gorge","road":"US-50","mile":300,"added":DAY},{"kind":"something new","ref":"x","added":DAY}],"stamps":{"I-70":{"explored":DAY},"I-80":{"driven":DAY,"followed":12,"later":true}},"later":[1,2]}"#.replacingOccurrences(of: "DAY", with: day)
+        let k = try JSONDecoder().decode(Keepsakes.self, from: Data(old.utf8))
+        #expect(k.items.count == 2 && k.has(.road, "I-70") && k.has(.sight, "Royal Gorge", on: "US-50") && !k.has(.sight, "Royal Gorge", on: "I-70"))
+        #expect(k.exploredRoads == ["I-70"] && k.drivenRoads == ["I-80"] && k.stamps["I-80"]?.followed == 12)
+        let again = try JSONDecoder().decode(Keepsakes.self, from: JSONEncoder().encode(k))
+        #expect(again.items.count == 2 && again.stamps.count == 2)
+    }
 }
 
 @Suite struct Searching {
@@ -72,6 +82,9 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         #expect(first("C-470").first == "CO-470" && first("e470").first == "e470", "\(first("C-470")) \(first("e470"))")
         #expect(first("US 50").first == "US-50" && first("us50").first == "US-50")
         #expect(first("35W").allSatisfy { $0.hasPrefix("I-35W") }, "\(first("35W"))")
+    }
+    @Test func michigan() {
+        for q in ["M-10", "M 10", "MI 10", "Michigan 10"] { #expect(first(q).contains("MI-10"), "\(q): \(first(q))") }
     }
     @Test func names() {
         #expect(first("route 66").contains("route-66"), "\(first("route 66"))")

@@ -44,7 +44,9 @@ enum MapStyle {
         let wanted = Set(shows.kinds.map { $0.rawValue })
         for i in layers.indices {
             guard let filter = layers[i]["filter"] as? [Any], filter.count == 3, let literal = filter[2] as? [Any], let kinds = literal.last as? [String], filter[0] as? String == "in" else { continue }
-            layers[i]["filter"] = ["in", ["get", "k"], ["literal", kinds.filter { wanted.contains($0) }]] as [Any]
+            // "q" leaves a highway's sign out where a bigger road shares its way. With the Interstates switched off, it shows all along.
+            let key: Any = wanted.contains("main") ? filter[1] : (["get", "k"] as Any)
+            layers[i]["filter"] = ["in", key, ["literal", kinds.filter { wanted.contains($0) }]] as [Any]
         }
         func set(_ id: String, _ group: String, _ key: String, _ value: Any) {
             guard let i = layers.firstIndex(where: { $0["id"] as? String == id }) else { return }

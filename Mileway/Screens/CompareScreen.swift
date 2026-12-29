@@ -118,7 +118,7 @@ private struct CompareResult: View {
                 row("States") { "\($0.states.count)" }
                 row("Big cities") { "\($0.bigCities)" }
                 row("Highest point") { u.up($0.topFeet) }
-                row("Tolls") { $0.tollMiles < 0.5 ? "None" : u.text($0.tollMiles.rounded()) }
+                row("Tolls") { $0.tollMiles >= 1 ? u.text($0.tollMiles.rounded()) : $0.pay == "bridge" ? "On a bridge" : $0.pay == "lanes" ? "Fast lanes" : $0.pay == "part" ? "A part" : "None known" }
                 row("Without a stop") { Describe.hours($0.miles, $0.kind) }
             }
             .padding(.horizontal, Look.side)

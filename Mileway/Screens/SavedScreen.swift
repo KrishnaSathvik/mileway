@@ -50,7 +50,7 @@ struct SavedScreen: View {
                     section("Sights", sights.count)
                     ForEach(sights) { s in
                         let r = s.road.flatMap(app.road)
-                        row { if let r { SignView(r, height: r.sign.family == "name" ? 22 : 36).frame(width: 50) } } title: { s.ref } under: { r.map { "On \($0.short), mile \(Settings.shared.units.number((s.mile ?? 0).rounded()))" } ?? "" } open: { if let r { app.open(.road(r.id, .sights)) } }
+                        row { if let r { SignView(r, height: r.sign.family == "name" ? 22 : 36).frame(width: 50) } } title: { s.ref } under: { r.map { "On \($0.short), \(Settings.shared.units.text((s.mile ?? 0).rounded())) from its start" } ?? "" } open: { if let r { app.open(.road(r.id, .sights)) } }
                     }
                 }
 

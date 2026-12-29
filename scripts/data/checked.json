@@ -1,0 +1,3842 @@
+{
+"I-105-CA": {
+"mi": 17.64,
+"a": [
+"El Segundo",
+"CA"
+],
+"b": [
+"Norwalk",
+"CA"
+],
+"dir": "ew",
+"year": 1993,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_105_(California)"
+},
+"I-105-OR": {
+"mi": 3.5,
+"a": [
+"Eugene",
+"OR"
+],
+"b": [
+"Springfield",
+"OR"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_105_(Oregon)"
+},
+"I-110-CA": {
+"mi": 20.34,
+"a": [
+"San Pedro",
+"CA"
+],
+"b": [
+"Los Angeles",
+"CA"
+],
+"dir": "ns",
+"year": 1981,
+"means": "numbered",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_110_and_State_Route_110_(California)"
+},
+"I-110-FL": {
+"mi": 6.341,
+"a": [
+"Pensacola",
+"FL"
+],
+"b": [
+"Ensley",
+"FL"
+],
+"dir": "ns",
+"year": 1965,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_110_(Florida)"
+},
+"I-110-LA": {
+"mi": 9.056,
+"a": [
+"Baton Rouge",
+"LA"
+],
+"b": [
+"Baton Rouge",
+"LA"
+],
+"dir": "ns",
+"year": 1965,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_110_(Louisiana)"
+},
+"I-110-MS": {
+"mi": 4.1,
+"a": [
+"Biloxi",
+"MS"
+],
+"b": [
+"D'Iberville",
+"MS"
+],
+"dir": "ns",
+"year": 1988,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_110_(Mississippi)"
+},
+"I-110-TX": {
+"mi": 0.92,
+"a": [
+"El Paso",
+"TX"
+],
+"b": [
+"El Paso",
+"TX"
+],
+"dir": "ns",
+"year": 1967,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_110_(Texas)"
+},
+"I-115": {
+"mi": 1.194,
+"a": [
+"Butte",
+"MT"
+],
+"b": [
+"Butte",
+"MT"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_115"
+},
+"I-126": {
+"mi": 3.68,
+"a": [
+"Columbia",
+"SC"
+],
+"b": [
+"Columbia",
+"SC"
+],
+"dir": "ew",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_126"
+},
+"I-129": {
+"mi": 3.5,
+"a": [
+"South Sioux City",
+"NE"
+],
+"b": [
+"Sioux City",
+"IA"
+],
+"dir": "ew",
+"year": 1976,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_129"
+},
+"I-135": {
+"mi": 95.738,
+"a": [
+"Wichita",
+"KS"
+],
+"b": [
+"Salina",
+"KS"
+],
+"dir": "ns",
+"year": 1976,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_135"
+},
+"I-140-NC": {
+"mi": 19.7,
+"a": [
+"Winnabow",
+"NC"
+],
+"b": [
+"Murraysville",
+"NC"
+],
+"dir": "ew",
+"year": 2005,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_140_(North_Carolina)"
+},
+"I-140-TN": {
+"mi": 11.17,
+"a": [
+"Knoxville",
+"TN"
+],
+"b": [
+"Alcoa",
+"TN"
+],
+"dir": "ew",
+"year": 1992,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_140_(Tennessee)"
+},
+"I-155-IL": {
+"mi": 32.13,
+"a": [
+"Lincoln",
+"IL"
+],
+"b": [
+"Morton",
+"IL"
+],
+"dir": "ns",
+"year": 1989,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_155_(Illinois)"
+},
+"I-155-MO": {
+"mi": 26.66,
+"a": [
+"Hayti",
+"MO"
+],
+"b": [
+"Dyersburg",
+"TN"
+],
+"dir": "ew",
+"year": 1976,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_155_(Missouri–Tennessee)"
+},
+"I-165-AL": {
+"mi": 5.07,
+"a": [
+"Mobile",
+"AL"
+],
+"b": [
+"Prichard",
+"AL"
+],
+"dir": "ns",
+"year": 1994,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_165_(Alabama)"
+},
+"I-165-KY": {
+"mi": 70.2,
+"a": [
+"Bowling Green",
+"KY"
+],
+"b": [
+"Owensboro",
+"KY"
+],
+"dir": "ns",
+"year": 2019,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_165_(Kentucky)"
+},
+"I-169-KY": {
+"mi": 34.271,
+"a": [
+"Hopkinsville",
+"KY"
+],
+"b": [
+"Nortonville",
+"KY"
+],
+"dir": "ns",
+"year": 2024,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_169_(Kentucky)"
+},
+"I-169-TX": {
+"mi": 2.52,
+"a": [
+"Brownsville",
+"TX"
+],
+"b": [
+"Brownsville",
+"TX"
+],
+"dir": "ns",
+"year": 2015,
+"means": "numbered",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_169_(Texas)"
+},
+"I-170": {
+"mi": 11.17,
+"a": [
+"Richmond Heights",
+"MO"
+],
+"b": [
+"Hazelwood",
+"MO"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_170"
+},
+"I-172": {
+"mi": 19.69,
+"a": [
+"Hull",
+"IL"
+],
+"b": [
+"Quincy",
+"IL"
+],
+"dir": "ns",
+"year": 1995,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_172"
+},
+"I-175": {
+"mi": 1.372,
+"a": [
+"St. Petersburg",
+"FL"
+],
+"b": [
+"St. Petersburg",
+"FL"
+],
+"dir": "ew",
+"year": 1980,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_175"
+},
+"I-176": {
+"mi": 11.345,
+"a": [
+"Morgantown",
+"PA"
+],
+"b": [
+"Reading",
+"PA"
+],
+"dir": "ns",
+"year": 1964,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_176"
+},
+"I-180-IL": {
+"mi": 13.19,
+"a": [
+"Hennepin",
+"IL"
+],
+"b": [
+"Princeton",
+"IL"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_180_(Illinois)"
+},
+"I-180-NE": {
+"mi": 3.47,
+"a": [
+"Lincoln",
+"NE"
+],
+"b": [
+"Lincoln",
+"NE"
+],
+"dir": "ns",
+"year": 1963,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_180_(Nebraska)"
+},
+"I-180-PA": {
+"mi": 28.84,
+"a": [
+"Milton",
+"PA"
+],
+"b": [
+"Williamsport",
+"PA"
+],
+"dir": "ew",
+"year": 1984,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_180_(Pennsylvania)"
+},
+"I-180-WY": {
+"mi": 1.12,
+"a": [
+"Cheyenne",
+"WY"
+],
+"b": [
+"Cheyenne",
+"WY"
+],
+"dir": "ns",
+"year": 1984,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_180_(Wyoming)"
+},
+"I-182": {
+"mi": 15.19,
+"a": [
+"Richland",
+"WA"
+],
+"b": [
+"Pasco",
+"WA"
+],
+"dir": "ew",
+"year": 1983,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_182"
+},
+"I-184": {
+"mi": 3.62,
+"a": [
+"Boise",
+"ID"
+],
+"b": [
+"Boise",
+"ID"
+],
+"dir": "ew",
+"year": 1968,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_184"
+},
+"I-185-GA": {
+"mi": 49.3,
+"a": [
+"Fort Benning",
+"GA"
+],
+"b": [
+"LaGrange",
+"GA"
+],
+"dir": "ns",
+"year": 1975,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_185_(Georgia)"
+},
+"I-185-SC": {
+"mi": 17.7,
+"a": [
+"Greenville",
+"SC"
+],
+"b": [
+"Mauldin",
+"SC"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_185_(South_Carolina)"
+},
+"I-189": {
+"mi": 1.49,
+"a": [
+"Burlington",
+"VT"
+],
+"b": [
+"South Burlington",
+"VT"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_189"
+},
+"I-190-IL": {
+"mi": 3.07,
+"a": [
+"Chicago",
+"IL"
+],
+"b": [
+"Chicago",
+"IL"
+],
+"dir": "ew",
+"year": 1978,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_190_(Illinois)"
+},
+"I-190-MA": {
+"mi": 19.26,
+"a": [
+"Worcester",
+"MA"
+],
+"b": [
+"Leominster",
+"MA"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_190_(Massachusetts)"
+},
+"I-190-NY": {
+"mi": 28.34,
+"a": [
+"Cheektowaga",
+"NY"
+],
+"b": [
+"Lewiston",
+"NY"
+],
+"dir": "ns",
+"year": 1959,
+"means": "opened",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_190_(New_York)"
+},
+"I-190-SD": {
+"mi": 1.72,
+"a": [
+"Rapid City",
+"SD"
+],
+"b": [
+"Rapid City",
+"SD"
+],
+"dir": "ns",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_190_(South_Dakota)"
+},
+"I-194": {
+"mi": 3.374,
+"a": [
+"Battle Creek",
+"MI"
+],
+"b": [
+"Battle Creek",
+"MI"
+],
+"dir": "ns",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_194_(Michigan)"
+},
+"I-195-FL": {
+"mi": 4.42,
+"a": [
+"Miami",
+"FL"
+],
+"b": [
+"Miami Beach",
+"FL"
+],
+"dir": "ew",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(Florida)"
+},
+"I-195-MD": {
+"mi": 4.17,
+"a": [
+"Arbutus",
+"MD"
+],
+"b": [
+"Linthicum",
+"MD"
+],
+"dir": "ew",
+"year": 1990,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(Maryland)"
+},
+"I-195-ME": {
+"mi": 1.55,
+"a": [
+"Saco",
+"ME"
+],
+"b": [
+"Saco",
+"ME"
+],
+"dir": "ew",
+"year": 1982,
+"means": "opened",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(Maine)"
+},
+"I-195-NJ": {
+"mi": 34.17,
+"a": [
+"Hamilton",
+"NJ"
+],
+"b": [
+"Wall",
+"NJ"
+],
+"dir": "ew",
+"year": 1973,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(New_Jersey)"
+},
+"I-195-RI": {
+"mi": 44.55,
+"a": [
+"Providence",
+"RI"
+],
+"b": [
+"Wareham",
+"MA"
+],
+"dir": "ew",
+"year": 1958,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(Rhode_Island–Massachusetts)"
+},
+"I-195-VA": {
+"mi": 3.24,
+"a": [
+"Richmond",
+"VA"
+],
+"b": [
+"Richmond",
+"VA"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_195_(Virginia)"
+},
+"I-196": {
+"mi": 80.594,
+"a": [
+"Benton Harbor",
+"MI"
+],
+"b": [
+"Grand Rapids",
+"MI"
+],
+"dir": "ns",
+"year": 1963,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_196"
+},
+"I-H201": {
+"mi": 4.1,
+"a": [
+"Aiea",
+"HI"
+],
+"b": [
+"Honolulu",
+"HI"
+],
+"dir": "ew",
+"year": 1990,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_H-201"
+},
+"I-205-CA": {
+"mi": 12.97,
+"a": [
+"Mountain House",
+"CA"
+],
+"b": [
+"Lathrop",
+"CA"
+],
+"dir": "ew",
+"year": 1970,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_205_(California)"
+},
+"I-205-OR": {
+"mi": 37.13,
+"a": [
+"Tualatin",
+"OR"
+],
+"b": [
+"Salmon Creek",
+"WA"
+],
+"dir": "ns",
+"year": 1970,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_205_(Oregon–Washington)"
+},
+"I-210-CA": {
+"mi": 44.1,
+"a": [
+"Sylmar",
+"CA"
+],
+"b": [
+"Glendora",
+"CA"
+],
+"dir": "ew",
+"year": 1964,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_210_and_State_Route_210_(California)"
+},
+"I-210-LA": {
+"mi": 12.4,
+"a": [
+"Lake Charles",
+"LA"
+],
+"b": [
+"Lake Charles",
+"LA"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_210_(Louisiana)"
+},
+"I-215-CA": {
+"mi": 55.06,
+"a": [
+"Murrieta",
+"CA"
+],
+"b": [
+"San Bernardino",
+"CA"
+],
+"dir": "ns",
+"year": 1982,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_215_(California)"
+},
+"I-215-NV": {
+"mi": 11.173,
+"a": [
+"Enterprise",
+"NV"
+],
+"b": [
+"Henderson",
+"NV"
+],
+"dir": "ew",
+"year": 1996,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_215_(Nevada)"
+},
+"I-215-UT": {
+"mi": 28.946,
+"a": [
+"Millcreek",
+"UT"
+],
+"b": [
+"North Salt Lake",
+"UT"
+],
+"dir": "ns",
+"year": 1963,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_215_(Utah)"
+},
+"I-220-LA": {
+"mi": 17.62,
+"a": [
+"Shreveport",
+"LA"
+],
+"b": [
+"Bossier City",
+"LA"
+],
+"dir": "ew",
+"year": 1971,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_220_(Louisiana)"
+},
+"I-220-MS": {
+"mi": 12.0,
+"a": [
+"Jackson",
+"MS"
+],
+"b": [
+"Ridgeland",
+"MS"
+],
+"dir": "ns",
+"year": 1981,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_220_(Mississippi)"
+},
+"I-225": {
+"mi": 11.959,
+"a": [
+"Denver",
+"CO"
+],
+"b": [
+"Aurora",
+"CO"
+],
+"dir": "ns",
+"year": 1966,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_225"
+},
+"I-229-MO": {
+"mi": 15.027,
+"a": [
+"St. Joseph",
+"MO"
+],
+"b": [
+"St. Joseph",
+"MO"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_229_(Missouri)"
+},
+"I-229-SD": {
+"mi": 10.84,
+"a": [
+"Sioux Falls",
+"SD"
+],
+"b": [
+"Sioux Falls",
+"SD"
+],
+"dir": "ns",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_229_(South_Dakota)"
+},
+"I-235-IA": {
+"mi": 13.78,
+"a": [
+"West Des Moines",
+"IA"
+],
+"b": [
+"Ankeny",
+"IA"
+],
+"dir": "ew",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_235_(Iowa)"
+},
+"I-235-KS": {
+"mi": 16.52,
+"a": [
+"Wichita",
+"KS"
+],
+"b": [
+"Wichita",
+"KS"
+],
+"dir": "ns",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_235_(Kansas)"
+},
+"I-235-OK": {
+"mi": 5.38,
+"a": [
+"Oklahoma City",
+"OK"
+],
+"b": [
+"Oklahoma City",
+"OK"
+],
+"dir": "ns",
+"year": 1984,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_235_(Oklahoma)"
+},
+"I-238": {
+"mi": 2.23,
+"a": [
+"San Leandro",
+"CA"
+],
+"b": [
+"Castro Valley",
+"CA"
+],
+"dir": "ns",
+"year": 1983,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_238"
+},
+"I-240-NC": {
+"mi": 9.14,
+"a": [
+"Asheville",
+"NC"
+],
+"b": [
+"Asheville",
+"NC"
+],
+"dir": "ew",
+"year": 1980,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_240_(North_Carolina)"
+},
+"I-240-OK": {
+"mi": 26.8,
+"a": [
+"Oklahoma City",
+"OK"
+],
+"b": [
+"Oklahoma City",
+"OK"
+],
+"dir": "ew",
+"year": 1965,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_240_(Oklahoma)"
+},
+"I-240-TN": {
+"mi": 19.27,
+"a": [
+"Memphis",
+"TN"
+],
+"b": [
+"Memphis",
+"TN"
+],
+"dir": "ew",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_240_(Tennessee)"
+},
+"I-244": {
+"mi": 15.75,
+"a": [
+"Sapulpa",
+"OK"
+],
+"b": [
+"Tulsa",
+"OK"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_244"
+},
+"I-255": {
+"mi": 30.82,
+"a": [
+"Mehlville",
+"MO"
+],
+"b": [
+"Pontoon Beach",
+"IL"
+],
+"dir": "ns",
+"year": 1986,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_255"
+},
+"I-264-KY": {
+"mi": 22.93,
+"a": [
+"Louisville",
+"KY"
+],
+"b": [
+"Louisville",
+"KY"
+],
+"dir": "ew",
+"year": 1958,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_264_(Kentucky)"
+},
+"I-264-VA": {
+"mi": 25.07,
+"a": [
+"Chesapeake",
+"VA"
+],
+"b": [
+"Virginia Beach",
+"VA"
+],
+"dir": "ew",
+"year": 1960,
+"means": "opened",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_264_(Virginia)"
+},
+"I-265": {
+"mi": 41.71,
+"a": [
+"New Albany",
+"IN"
+],
+"b": [
+"Louisville",
+"KY"
+],
+"dir": "ew",
+"year": 1977,
+"means": "opened",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_265"
+},
+"I-269": {
+"mi": 45.19,
+"a": [
+"Hernando",
+"MS"
+],
+"b": [
+"Arlington",
+"TN"
+],
+"dir": "ns",
+"year": 2015,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_269"
+},
+"I-270-CO": {
+"mi": 7.107,
+"a": [
+"Welby",
+"CO"
+],
+"b": [
+"Denver",
+"CO"
+],
+"dir": "ew",
+"year": 1968,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_270_(Colorado)"
+},
+"I-270-MD": {
+"mi": 32.6,
+"a": [
+"Bethesda",
+"MD"
+],
+"b": [
+"Frederick",
+"MD"
+],
+"dir": "ns",
+"year": 1975,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_270_(Maryland)"
+},
+"I-270-MO": {
+"mi": 50.59,
+"a": [
+"Mehlville",
+"MO"
+],
+"b": [
+"Troy",
+"IL"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_270_(Missouri–Illinois)"
+},
+"I-270-OH": {
+"mi": 54.97,
+"a": [
+"Beltway around Columbus",
+"OH"
+],
+"b": [
+"Beltway around Columbus",
+"OH"
+],
+"dir": "loop",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_270_(Ohio)"
+},
+"I-271": {
+"mi": 40.22,
+"a": [
+"Medina",
+"OH"
+],
+"b": [
+"Willoughby Hills",
+"OH"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_271"
+},
+"I-275-FL": {
+"mi": 60.237,
+"a": [
+"Palmetto",
+"FL"
+],
+"b": [
+"Wesley Chapel",
+"FL"
+],
+"dir": "ns",
+"year": 1973,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_275_(Florida)"
+},
+"I-275-IN": {
+"mi": 83.71,
+"a": [
+"Beltway around Cincinnati",
+"OH"
+],
+"b": [
+"Beltway around Cincinnati",
+"OH"
+],
+"dir": "loop",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_275_(Ohio–Indiana–Kentucky)"
+},
+"I-275-MI": {
+"mi": 35.026,
+"a": [
+"Monroe",
+"MI"
+],
+"b": [
+"Farmington Hills",
+"MI"
+],
+"dir": "ns",
+"year": 1975,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_275_(Michigan)"
+},
+"I-275-TN": {
+"mi": 2.98,
+"a": [
+"Knoxville",
+"TN"
+],
+"b": [
+"Knoxville",
+"TN"
+],
+"dir": "ns",
+"year": 1980,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_275_(Tennessee)"
+},
+"I-276": {
+"mi": 29.78,
+"a": [
+"King of Prussia",
+"PA"
+],
+"b": [
+"Levittown",
+"PA"
+],
+"dir": "ew",
+"year": 1964,
+"means": "numbered",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/List_of_Interstate_Highways_in_Pennsylvania"
+},
+"I-277-NC": {
+"mi": 4.41,
+"a": [
+"Charlotte",
+"NC"
+],
+"b": [
+"Charlotte",
+"NC"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_277_(North_Carolina)"
+},
+"I-277-OH": {
+"mi": 4.14,
+"a": [
+"Akron",
+"OH"
+],
+"b": [
+"Akron",
+"OH"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_277_(Ohio)"
+},
+"I-278": {
+"mi": 35.63,
+"a": [
+"Linden",
+"NJ"
+],
+"b": [
+"The Bronx",
+"NY"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_278"
+},
+"I-279": {
+"mi": 13.32,
+"a": [
+"Pittsburgh",
+"PA"
+],
+"b": [
+"Franklin Park",
+"PA"
+],
+"dir": "ns",
+"year": 1972,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_279"
+},
+"I-280-CA": {
+"mi": 57.22,
+"a": [
+"San Francisco",
+"CA"
+],
+"b": [
+"San Jose",
+"CA"
+],
+"dir": "ns",
+"year": 1958,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_280_(California)"
+},
+"I-280-IA": {
+"mi": 26.98,
+"a": [
+"Davenport",
+"IA"
+],
+"b": [
+"Colona",
+"IL"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_280_(Iowa–Illinois)"
+},
+"I-280-NJ": {
+"mi": 17.85,
+"a": [
+"Parsippany-Troy Hills",
+"NJ"
+],
+"b": [
+"Kearny",
+"NJ"
+],
+"dir": "ew",
+"year": 1958,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_280_(New_Jersey)"
+},
+"I-280-OH": {
+"mi": 12.41,
+"a": [
+"Lake Township",
+"OH"
+],
+"b": [
+"Toledo",
+"OH"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_280_(Ohio)"
+},
+"I-283": {
+"mi": 2.907,
+"a": [
+"Highspire",
+"PA"
+],
+"b": [
+"Lawnton",
+"PA"
+],
+"dir": "ns",
+"year": 1970,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_283"
+},
+"I-285-GA": {
+"mi": 63.98,
+"a": [
+"Beltway around Atlanta",
+"GA"
+],
+"b": [
+"Beltway around Atlanta",
+"GA"
+],
+"dir": "loop",
+"year": 1968,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_285_(Georgia)"
+},
+"I-285-NC": {
+"mi": 23.49,
+"a": [
+"Lexington",
+"NC"
+],
+"b": [
+"Winston-Salem",
+"NC"
+],
+"dir": "ns",
+"year": 2018,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_285_(North_Carolina)"
+},
+"I-287": {
+"mi": 98.72,
+"a": [
+"Edison",
+"NJ"
+],
+"b": [
+"Rye",
+"NY"
+],
+"dir": "ns",
+"year": 1961,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_287"
+},
+"I-290-IL": {
+"mi": 29.84,
+"a": [
+"Rolling Meadows",
+"IL"
+],
+"b": [
+"Chicago",
+"IL"
+],
+"dir": "ew",
+"year": 1978,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_290_(Illinois)"
+},
+"I-290-MA": {
+"mi": 20.16,
+"a": [
+"Auburn",
+"MA"
+],
+"b": [
+"Marlborough",
+"MA"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_290_(Massachusetts)"
+},
+"I-290-NY": {
+"mi": 9.8,
+"a": [
+"Tonawanda",
+"NY"
+],
+"b": [
+"Amherst",
+"NY"
+],
+"dir": "ew",
+"year": 1964,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_290_(New_York)"
+},
+"I-291-CT": {
+"mi": 6.02,
+"a": [
+"Windsor",
+"CT"
+],
+"b": [
+"Manchester",
+"CT"
+],
+"dir": "ew",
+"year": 1994,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_291_(Connecticut)"
+},
+"I-291-MA": {
+"mi": 5.44,
+"a": [
+"Springfield",
+"MA"
+],
+"b": [
+"Chicopee",
+"MA"
+],
+"dir": "ew",
+"year": 1957,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_291_(Massachusetts)"
+},
+"I-293": {
+"mi": 11.18,
+"a": [
+"Manchester",
+"NH"
+],
+"b": [
+"Hooksett",
+"NH"
+],
+"dir": "ns",
+"year": 1977,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_293"
+},
+"I-294": {
+"mi": 53.45,
+"a": [
+"Lansing",
+"IL"
+],
+"b": [
+"Deerfield",
+"IL"
+],
+"dir": "ns",
+"year": 1958,
+"means": "opened",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_294"
+},
+"I-295-DE": {
+"mi": 92.3,
+"a": [
+"Newport",
+"DE"
+],
+"b": [
+"Bristol",
+"PA"
+],
+"dir": "ns",
+"year": 1958,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Delaware–Pennsylvania)"
+},
+"I-295-FL": {
+"mi": 61.04,
+"a": [
+"Beltway around Jacksonville",
+"FL"
+],
+"b": [
+"Beltway around Jacksonville",
+"FL"
+],
+"dir": "loop",
+"year": 1970,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Florida)"
+},
+"I-295-MD": {
+"mi": 6.0,
+"a": [
+"Oxon Hill",
+"MD"
+],
+"b": [
+"Washington",
+"DC"
+],
+"dir": "ns",
+"year": 1964,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Maryland–District_of_Columbia)"
+},
+"I-295-ME": {
+"mi": 52,
+"a": [
+"Scarborough",
+"ME"
+],
+"b": [
+"West Gardiner",
+"ME"
+],
+"dir": "ns",
+"year": 1960,
+"means": "opened",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Maine)"
+},
+"I-295-NC": {
+"mi": 33.3,
+"a": [
+"Parkton",
+"NC"
+],
+"b": [
+"Eastover",
+"NC"
+],
+"dir": "ns",
+"year": 2019,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(North_Carolina)"
+},
+"I-295-NY": {
+"mi": 9.79,
+"a": [
+"Queens",
+"NY"
+],
+"b": [
+"Bronx",
+"NY"
+],
+"dir": "ns",
+"year": 1970,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(New_York)"
+},
+"I-295-RI": {
+"mi": 26.58,
+"a": [
+"Warwick",
+"RI"
+],
+"b": [
+"Attleboro",
+"MA"
+],
+"dir": "ns",
+"year": 1969,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Rhode_Island–Massachusetts)"
+},
+"I-295-VA": {
+"mi": 52.56,
+"a": [
+"Petersburg",
+"VA"
+],
+"b": [
+"Short Pump",
+"VA"
+],
+"dir": "ns",
+"year": 1980,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_295_(Virginia)"
+},
+"I-310": {
+"mi": 11.709,
+"a": [
+"Boutte",
+"LA"
+],
+"b": [
+"Kenner",
+"LA"
+],
+"dir": "ns",
+"year": 1983,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_310"
+},
+"I-335-KS": {
+"mi": 50.13,
+"a": [
+"Emporia",
+"KS"
+],
+"b": [
+"Topeka",
+"KS"
+],
+"dir": "ns",
+"year": 1987,
+"means": "numbered",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_335_(Kansas)"
+},
+"I-335-OK": {
+"mi": 19.6,
+"a": [
+"Newalla",
+"OK"
+],
+"b": [
+"Luther",
+"OK"
+],
+"dir": "ns",
+"year": 2024,
+"means": "numbered",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_335_(Oklahoma)"
+},
+"I-344": {
+"mi": 31.0,
+"a": [
+"Oklahoma City",
+"OK"
+],
+"b": [
+"Oklahoma City",
+"OK"
+],
+"dir": "ew",
+"year": 2024,
+"means": "numbered",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_344"
+},
+"I-355": {
+"mi": 32.5,
+"a": [
+"New Lenox",
+"IL"
+],
+"b": [
+"Itasca",
+"IL"
+],
+"dir": "ns",
+"year": 1989,
+"means": "opened",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_355"
+},
+"I-359": {
+"mi": 2.76,
+"a": [
+"Tuscaloosa",
+"AL"
+],
+"b": [
+"Tuscaloosa",
+"AL"
+],
+"dir": "ns",
+"year": 1982,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_359"
+},
+"I-369": {
+"mi": 4.206,
+"a": [
+"Texarkana",
+"TX"
+],
+"b": [
+"Texarkana",
+"TX"
+],
+"dir": "ns",
+"year": 2013,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_369_(Texas)"
+},
+"I-370": {
+"mi": 2.54,
+"a": [
+"Gaithersburg",
+"MD"
+],
+"b": [
+"Derwood",
+"MD"
+],
+"dir": "ew",
+"year": 1988,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_370"
+},
+"I-375-FL": {
+"mi": 1.22,
+"a": [
+"St. Petersburg",
+"FL"
+],
+"b": [
+"St. Petersburg",
+"FL"
+],
+"dir": "ew",
+"year": 1979,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_375_(Florida)"
+},
+"I-375-MI": {
+"mi": 1.062,
+"a": [
+"Detroit",
+"MI"
+],
+"b": [
+"Detroit",
+"MI"
+],
+"dir": "ns",
+"year": 1964,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_375_(Michigan)"
+},
+"I-376": {
+"mi": 84.427,
+"a": [
+"Monroeville",
+"PA"
+],
+"b": [
+"Hermitage",
+"PA"
+],
+"dir": "ew",
+"year": 1972,
+"means": "numbered",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_376"
+},
+"I-380-CA": {
+"mi": 1.671,
+"a": [
+"San Bruno",
+"CA"
+],
+"b": [
+"South San Francisco",
+"CA"
+],
+"dir": "ew",
+"year": 1964,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_380_(California)"
+},
+"I-380-IA": {
+"mi": 72.969,
+"a": [
+"Coralville",
+"IA"
+],
+"b": [
+"Waterloo",
+"IA"
+],
+"dir": "ns",
+"year": 1973,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_380_(Iowa)"
+},
+"I-380-PA": {
+"mi": 28.45,
+"a": [
+"Pocono Pines",
+"PA"
+],
+"b": [
+"Dunmore",
+"PA"
+],
+"dir": "ns",
+"year": 1973,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_380_(Pennsylvania)"
+},
+"I-381": {
+"mi": 1.67,
+"a": [
+"Bristol",
+"VA"
+],
+"b": [
+"Bristol",
+"VA"
+],
+"dir": "ns",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_381"
+},
+"I-384": {
+"mi": 8.2,
+"a": [
+"East Hartford",
+"CT"
+],
+"b": [
+"Bolton",
+"CT"
+],
+"dir": "ew",
+"year": 1984,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_384"
+},
+"I-385": {
+"mi": 42.16,
+"a": [
+"Greenville",
+"SC"
+],
+"b": [
+"Clinton",
+"SC"
+],
+"dir": "ns",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_385"
+},
+"I-390": {
+"mi": 76.06,
+"a": [
+"Avoca",
+"NY"
+],
+"b": [
+"Gates",
+"NY"
+],
+"dir": "ns",
+"year": 1973,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_390"
+},
+"I-391": {
+"mi": 4.46,
+"a": [
+"Chicopee",
+"MA"
+],
+"b": [
+"Holyoke",
+"MA"
+],
+"dir": "ns",
+"year": 1970,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_391"
+},
+"I-393": {
+"mi": 4.6,
+"a": [
+"Concord",
+"NH"
+],
+"b": [
+"Pembroke",
+"NH"
+],
+"dir": "ew",
+"year": 1979,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_393"
+},
+"I-394": {
+"mi": 9.75,
+"a": [
+"Minnetonka",
+"MN"
+],
+"b": [
+"Minneapolis",
+"MN"
+],
+"dir": "ew",
+"year": 1991,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_394"
+},
+"I-395-CT": {
+"mi": 66.6,
+"a": [
+"East Lyme",
+"CT"
+],
+"b": [
+"Auburn",
+"MA"
+],
+"dir": "ns",
+"year": 1983,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_395_(Connecticut–Massachusetts)"
+},
+"I-395-FL": {
+"mi": 1.29,
+"a": [
+"Miami",
+"FL"
+],
+"b": [
+"Miami",
+"FL"
+],
+"dir": "ew",
+"year": 1971,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_395_(Florida)"
+},
+"I-395-MD": {
+"mi": 1.98,
+"a": [
+"Baltimore",
+"MD"
+],
+"b": [
+"Baltimore",
+"MD"
+],
+"dir": "ns",
+"year": 1981,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_395_(Maryland)"
+},
+"I-395-ME": {
+"mi": 4.99,
+"a": [
+"Bangor",
+"ME"
+],
+"b": [
+"Brewer",
+"ME"
+],
+"dir": "ew",
+"year": 1959,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_395_(Maine)"
+},
+"I-395-VA": {
+"mi": 13.79,
+"a": [
+"Springfield",
+"VA"
+],
+"b": [
+"Washington",
+"DC"
+],
+"dir": "ns",
+"year": 1977,
+"means": "numbered",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_395_(Virginia–District_of_Columbia)"
+},
+"I-405-CA": {
+"mi": 72.15,
+"a": [
+"Irvine",
+"CA"
+],
+"b": [
+"Sylmar",
+"CA"
+],
+"dir": "ns",
+"year": 1964,
+"means": "numbered",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_405_(California)"
+},
+"I-405-OR": {
+"mi": 4.25,
+"a": [
+"Portland",
+"OR"
+],
+"b": [
+"Portland",
+"OR"
+],
+"dir": "ns",
+"year": 1965,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_405_(Oregon)"
+},
+"I-405-WA": {
+"mi": 30.3,
+"a": [
+"Tukwila",
+"WA"
+],
+"b": [
+"Lynnwood",
+"WA"
+],
+"dir": "ns",
+"year": 1965,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_405_(Washington)"
+},
+"I-410": {
+"mi": 49.488,
+"a": [
+"Beltway around San Antonio",
+"TX"
+],
+"b": [
+"Beltway around San Antonio",
+"TX"
+],
+"dir": "loop",
+"year": 1969,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_410"
+},
+"I-430": {
+"mi": 12.93,
+"a": [
+"Little Rock",
+"AR"
+],
+"b": [
+"North Little Rock",
+"AR"
+],
+"dir": "ns",
+"year": 1969,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_430"
+},
+"I-435": {
+"mi": 83.02,
+"a": [
+"Kansas City",
+"MO"
+],
+"b": [
+"Kansas City",
+"MO"
+],
+"dir": "loop",
+"year": 1965,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_435"
+},
+"I-440-AR": {
+"mi": 14.16,
+"a": [
+"Little Rock",
+"AR"
+],
+"b": [
+"Jacksonville",
+"AR"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_440_(Arkansas)"
+},
+"I-440-NC": {
+"mi": 16.4,
+"a": [
+"Cary",
+"NC"
+],
+"b": [
+"Raleigh",
+"NC"
+],
+"dir": "ew",
+"year": 1991,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_440_(North_Carolina)"
+},
+"I-440-TN": {
+"mi": 7.64,
+"a": [
+"Nashville",
+"TN"
+],
+"b": [
+"Nashville",
+"TN"
+],
+"dir": "ew",
+"year": 1985,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_440_(Tennessee)"
+},
+"I-459": {
+"mi": 32.8,
+"a": [
+"McCalla",
+"AL"
+],
+"b": [
+"Trussville",
+"AL"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_459"
+},
+"I-464": {
+"mi": 5.67,
+"a": [
+"Chesapeake",
+"VA"
+],
+"b": [
+"Norfolk",
+"VA"
+],
+"dir": "ns",
+"year": 1967,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_464"
+},
+"I-465": {
+"mi": 52.79,
+"a": [
+"Indianapolis",
+"IN"
+],
+"b": [
+"Indianapolis",
+"IN"
+],
+"dir": "loop",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_465"
+},
+"I-469": {
+"mi": 30.83,
+"a": [
+"Aboite",
+"IN"
+],
+"b": [
+"Fort Wayne",
+"IN"
+],
+"dir": "ew",
+"year": 1989,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_469"
+},
+"I-470-KS": {
+"mi": 13.72,
+"a": [
+"Topeka",
+"KS"
+],
+"b": [
+"Tecumseh",
+"KS"
+],
+"dir": "ew",
+"year": 1960,
+"means": "opened",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_470_(Kansas)"
+},
+"I-470-MO": {
+"mi": 17.081,
+"a": [
+"Kansas City",
+"MO"
+],
+"b": [
+"Independence",
+"MO"
+],
+"dir": "ew",
+"year": 1970,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_470_(Missouri)"
+},
+"I-470-OH": {
+"mi": 10.63,
+"a": [
+"St. Clairsville",
+"OH"
+],
+"b": [
+"Wheeling",
+"WV"
+],
+"dir": "ew",
+"year": 1976,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_470_(Ohio–West_Virginia)"
+},
+"I-471": {
+"mi": 5.75,
+"a": [
+"Highland Heights",
+"KY"
+],
+"b": [
+"Cincinnati",
+"OH"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_471"
+},
+"I-474": {
+"mi": 14.88,
+"a": [
+"Peoria",
+"IL"
+],
+"b": [
+"East Peoria",
+"IL"
+],
+"dir": "ew",
+"year": 1979,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_474"
+},
+"I-475-GA": {
+"mi": 15.83,
+"a": [
+"Macon",
+"GA"
+],
+"b": [
+"Bolingbroke",
+"GA"
+],
+"dir": "ns",
+"year": 1967,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_475_(Georgia)"
+},
+"I-475-MI": {
+"mi": 16.866,
+"a": [
+"Grand Blanc",
+"MI"
+],
+"b": [
+"Mount Morris",
+"MI"
+],
+"dir": "ns",
+"year": 1973,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_475_(Michigan)"
+},
+"I-475-OH": {
+"mi": 20.37,
+"a": [
+"Perrysburg",
+"OH"
+],
+"b": [
+"Toledo",
+"OH"
+],
+"dir": "ns",
+"year": 1967,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_475_(Ohio)"
+},
+"I-476": {
+"mi": 132.1,
+"a": [
+"Woodlyn",
+"PA"
+],
+"b": [
+"Clarks Summit",
+"PA"
+],
+"dir": "ns",
+"year": 1979,
+"means": "opened",
+"toll": "part",
+"url": "https://en.wikipedia.org/wiki/Interstate_476"
+},
+"I-480-NE": {
+"mi": 4.9,
+"a": [
+"Omaha",
+"NE"
+],
+"b": [
+"Council Bluffs",
+"IA"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_480_(Nebraska–Iowa)"
+},
+"I-480-OH": {
+"mi": 41.77,
+"a": [
+"North Ridgeville",
+"OH"
+],
+"b": [
+"Streetsboro",
+"OH"
+],
+"dir": "ew",
+"year": 1971,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_480_(Ohio)"
+},
+"I-485": {
+"mi": 66.68,
+"a": [
+"Beltway around Charlotte",
+"NC"
+],
+"b": [
+"Beltway around Charlotte",
+"NC"
+],
+"dir": "loop",
+"year": 1990,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_485"
+},
+"I-490-IL": {
+"mi": 1.5,
+"a": [
+"Franklin Park",
+"IL"
+],
+"b": [
+"Franklin Park",
+"IL"
+],
+"dir": "ns",
+"year": 2026,
+"means": "opened",
+"toll": "whole",
+"url": "https://en.wikipedia.org/wiki/Interstate_490_(Illinois)"
+},
+"I-490-NY": {
+"mi": 37.4,
+"a": [
+"LeRoy",
+"NY"
+],
+"b": [
+"Victor",
+"NY"
+],
+"dir": "ew",
+"year": 1961,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_490_(New_York)"
+},
+"I-490-OH": {
+"mi": 2.43,
+"a": [
+"Cleveland",
+"OH"
+],
+"b": [
+"Cleveland",
+"OH"
+],
+"dir": "ew",
+"year": 1990,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_490_(Ohio)"
+},
+"I-494": {
+"mi": 42.94,
+"a": [
+"Maple Grove",
+"MN"
+],
+"b": [
+"Woodbury",
+"MN"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_494"
+},
+"I-495-DE": {
+"mi": 11.47,
+"a": [
+"Newport",
+"DE"
+],
+"b": [
+"Claymont",
+"DE"
+],
+"dir": "ns",
+"year": 1976,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_495_(Delaware)"
+},
+"I-495-MA": {
+"mi": 121.56,
+"a": [
+"Wareham",
+"MA"
+],
+"b": [
+"Salisbury",
+"MA"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_495_(Massachusetts)"
+},
+"I-495-MD": {
+"mi": 64.0,
+"a": [
+"Beltway around Washington",
+"DC"
+],
+"b": [
+"Beltway around Washington",
+"DC"
+],
+"dir": "loop",
+"year": 1961,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Capital_Beltway"
+},
+"I-495-NY": {
+"mi": 71.02,
+"a": [
+"New York",
+"NY"
+],
+"b": [
+"Riverhead",
+"NY"
+],
+"dir": "ew",
+"year": 1958,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_495_(New_York)"
+},
+"I-496": {
+"mi": 11.907,
+"a": [
+"Lansing",
+"MI"
+],
+"b": [
+"Lansing",
+"MI"
+],
+"dir": "ew",
+"year": 1963,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_496"
+},
+"I-505": {
+"mi": 32.99,
+"a": [
+"Vacaville",
+"CA"
+],
+"b": [
+"Dunnigan",
+"CA"
+],
+"dir": "ns",
+"year": 1977,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_505"
+},
+"I-510": {
+"mi": 3.04,
+"a": [
+"New Orleans",
+"LA"
+],
+"b": [
+"New Orleans",
+"LA"
+],
+"dir": "ns",
+"year": 1992,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_510"
+},
+"I-516": {
+"mi": 6.49,
+"a": [
+"Garden City",
+"GA"
+],
+"b": [
+"Savannah",
+"GA"
+],
+"dir": "ew",
+"year": 1985,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_516"
+},
+"I-520": {
+"mi": 23.34,
+"a": [
+"Augusta",
+"GA"
+],
+"b": [
+"North Augusta",
+"SC"
+],
+"dir": "ew",
+"year": 1977,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_520"
+},
+"I-526": {
+"mi": 19.56,
+"a": [
+"Charleston",
+"SC"
+],
+"b": [
+"Mount Pleasant",
+"SC"
+],
+"dir": "ew",
+"year": 1989,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_526"
+},
+"I-530": {
+"mi": 46.65,
+"a": [
+"Pine Bluff",
+"AR"
+],
+"b": [
+"Little Rock",
+"AR"
+],
+"dir": "ns",
+"year": 1999,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_530"
+},
+"I-535": {
+"mi": 2.78,
+"a": [
+"Superior",
+"WI"
+],
+"b": [
+"Duluth",
+"MN"
+],
+"dir": "ns",
+"year": 1971,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_535"
+},
+"I-540-AR": {
+"mi": 14.7,
+"a": [
+"Fort Smith",
+"AR"
+],
+"b": [
+"Van Buren",
+"AR"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_540_(Arkansas)"
+},
+"I-540-NC": {
+"mi": 25.84,
+"a": [
+"Durham",
+"NC"
+],
+"b": [
+"Knightdale",
+"NC"
+],
+"dir": "ew",
+"year": 1997,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_540_(North_Carolina)"
+},
+"I-555": {
+"mi": 49.57,
+"a": [
+"Turrell",
+"AR"
+],
+"b": [
+"Jonesboro",
+"AR"
+],
+"dir": "ns",
+"year": 2016,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_555"
+},
+"I-564": {
+"mi": 3.03,
+"a": [
+"Norfolk",
+"VA"
+],
+"b": [
+"Norfolk",
+"VA"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_564"
+},
+"I-565": {
+"mi": 21.688,
+"a": [
+"Decatur",
+"AL"
+],
+"b": [
+"Huntsville",
+"AL"
+],
+"dir": "ew",
+"year": 1989,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_565"
+},
+"I-575": {
+"mi": 30.97,
+"a": [
+"Kennesaw",
+"GA"
+],
+"b": [
+"Nelson",
+"GA"
+],
+"dir": "ns",
+"year": 1980,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_575"
+},
+"I-579": {
+"mi": 1.575,
+"a": [
+"Pittsburgh",
+"PA"
+],
+"b": [
+"Pittsburgh",
+"PA"
+],
+"dir": "ns",
+"year": 1972,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_579"
+},
+"I-580-CA": {
+"mi": 81.12,
+"a": [
+"San Rafael",
+"CA"
+],
+"b": [
+"Tracy",
+"CA"
+],
+"dir": "ew",
+"year": 1964,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_580_(California)"
+},
+"I-580-NV": {
+"mi": 35.05,
+"a": [
+"Carson City",
+"NV"
+],
+"b": [
+"Reno",
+"NV"
+],
+"dir": "ns",
+"year": 1978,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_580_(Nevada)"
+},
+"I-581": {
+"mi": 6.64,
+"a": [
+"Roanoke",
+"VA"
+],
+"b": [
+"Hollins",
+"VA"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_581_(Virginia)"
+},
+"I-585": {
+"mi": 2.25,
+"a": [
+"Spartanburg",
+"SC"
+],
+"b": [
+"Spartanburg",
+"SC"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_585"
+},
+"I-587-NC": {
+"mi": 37.07,
+"a": [
+"Wilson",
+"NC"
+],
+"b": [
+"Greenville",
+"NC"
+],
+"dir": "ew",
+"year": 2022,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_587_(North_Carolina)"
+},
+"I-587-NY": {
+"mi": 1.21,
+"a": [
+"Kingston",
+"NY"
+],
+"b": [
+"Kingston",
+"NY"
+],
+"dir": "ew",
+"year": 1960,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_587_(New_York)"
+},
+"I-590": {
+"mi": 5.31,
+"a": [
+"Brighton",
+"NY"
+],
+"b": [
+"Rochester",
+"NY"
+],
+"dir": "ns",
+"year": 1980,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_590"
+},
+"I-595": {
+"mi": 12.86,
+"a": [
+"Sunrise",
+"FL"
+],
+"b": [
+"Fort Lauderdale",
+"FL"
+],
+"dir": "ew",
+"year": 1990,
+"means": "numbered",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_595_(Florida)"
+},
+"I-605": {
+"mi": 27.4,
+"a": [
+"Seal Beach",
+"CA"
+],
+"b": [
+"Duarte",
+"CA"
+],
+"dir": "ns",
+"year": 1964,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_605"
+},
+"I-610-LA": {
+"mi": 4.52,
+"a": [
+"Metairie",
+"LA"
+],
+"b": [
+"New Orleans",
+"LA"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_610_(Louisiana)"
+},
+"I-610-TX": {
+"mi": 37.972,
+"a": [
+"Beltway around Houston",
+"TX"
+],
+"b": [
+"Beltway around Houston",
+"TX"
+],
+"dir": "loop",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_610_(Texas)"
+},
+"I-630": {
+"mi": 7.4,
+"a": [
+"Little Rock",
+"AR"
+],
+"b": [
+"Little Rock",
+"AR"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_630"
+},
+"I-635-KS": {
+"mi": 12.67,
+"a": [
+"Overland Park",
+"KS"
+],
+"b": [
+"Kansas City",
+"MO"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_635_(Kansas–Missouri)"
+},
+"I-635-TX": {
+"mi": 37.0,
+"a": [
+"Grapevine",
+"TX"
+],
+"b": [
+"Balch Springs",
+"TX"
+],
+"dir": "ew",
+"year": 1969,
+"means": "opened",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_635_(Texas)"
+},
+"I-640": {
+"mi": 10.8,
+"a": [
+"Knoxville",
+"TN"
+],
+"b": [
+"Knoxville",
+"TN"
+],
+"dir": "ew",
+"year": 1964,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_640"
+},
+"I-664": {
+"mi": 20.79,
+"a": [
+"Chesapeake",
+"VA"
+],
+"b": [
+"Hampton",
+"VA"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_664"
+},
+"I-670-KS": {
+"mi": 2.81,
+"a": [
+"Kansas City",
+"KS"
+],
+"b": [
+"Kansas City",
+"MO"
+],
+"dir": "ew",
+"year": 1968,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_670_(Kansas–Missouri)"
+},
+"I-670-OH": {
+"mi": 10.43,
+"a": [
+"Columbus",
+"OH"
+],
+"b": [
+"Gahanna",
+"OH"
+],
+"dir": "ew",
+"year": 1975,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_670_(Ohio)"
+},
+"I-675-GA": {
+"mi": 11.04,
+"a": [
+"Stockbridge",
+"GA"
+],
+"b": [
+"Conley",
+"GA"
+],
+"dir": "ns",
+"year": 1987,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_675_(Georgia)"
+},
+"I-675-MI": {
+"mi": 7.728,
+"a": [
+"Saginaw",
+"MI"
+],
+"b": [
+"Zilwaukee",
+"MI"
+],
+"dir": "ns",
+"year": 1971,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_675_(Michigan)"
+},
+"I-675-OH": {
+"mi": 26.53,
+"a": [
+"Miamisburg",
+"OH"
+],
+"b": [
+"Fairborn",
+"OH"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_675_(Ohio)"
+},
+"I-676": {
+"mi": 6.9,
+"a": [
+"Gloucester City",
+"NJ"
+],
+"b": [
+"Philadelphia",
+"PA"
+],
+"dir": "ns",
+"year": 1964,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_676"
+},
+"I-678": {
+"mi": 14.33,
+"a": [
+"New York",
+"NY"
+],
+"b": [
+"New York",
+"NY"
+],
+"dir": "ns",
+"year": 1965,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_678"
+},
+"I-680-CA": {
+"mi": 70.52,
+"a": [
+"San Jose",
+"CA"
+],
+"b": [
+"Fairfield",
+"CA"
+],
+"dir": "ns",
+"year": 1955,
+"means": "numbered",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_680_(California)"
+},
+"I-680-NE": {
+"mi": 16.49,
+"a": [
+"Omaha",
+"NE"
+],
+"b": [
+"Crescent",
+"IA"
+],
+"dir": "ns",
+"year": 1966,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_680_(Nebraska–Iowa)"
+},
+"I-680-OH": {
+"mi": 16.43,
+"a": [
+"North Lima",
+"OH"
+],
+"b": [
+"Austintown",
+"OH"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_680_(Ohio)"
+},
+"I-684": {
+"mi": 28.53,
+"a": [
+"White Plains",
+"NY"
+],
+"b": [
+"Southeast",
+"NY"
+],
+"dir": "ns",
+"year": 1968,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_684"
+},
+"I-690": {
+"mi": 14.19,
+"a": [
+"Van Buren",
+"NY"
+],
+"b": [
+"DeWitt",
+"NY"
+],
+"dir": "ew",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_690"
+},
+"I-691": {
+"mi": 8.38,
+"a": [
+"Southington",
+"CT"
+],
+"b": [
+"Meriden",
+"CT"
+],
+"dir": "ew",
+"year": 1966,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_691"
+},
+"I-694": {
+"mi": 30.767,
+"a": [
+"Maple Grove",
+"MN"
+],
+"b": [
+"Woodbury",
+"MN"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_694"
+},
+"I-695-DC": {
+"mi": 2.0,
+"a": [
+"Washington",
+"DC"
+],
+"b": [
+"Washington",
+"DC"
+],
+"dir": "ew",
+"year": 1958,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_695_(District_of_Columbia)"
+},
+"I-695-MD": {
+"mi": 51.46,
+"a": [
+"Baltimore",
+"MD"
+],
+"b": [
+"Dundalk",
+"MD"
+],
+"dir": "loop",
+"year": 1955,
+"means": "opened",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_695_(Maryland)"
+},
+"I-695-NY": {
+"mi": 1.77,
+"a": [
+"New York",
+"NY"
+],
+"b": [
+"New York",
+"NY"
+],
+"dir": "ns",
+"year": 1986,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_695_(New_York)"
+},
+"I-696": {
+"mi": 28.368,
+"a": [
+"Novi",
+"MI"
+],
+"b": [
+"St. Clair Shores",
+"MI"
+],
+"dir": "ew",
+"year": 1963,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_696"
+},
+"I-705": {
+"mi": 1.5,
+"a": [
+"Tacoma",
+"WA"
+],
+"b": [
+"Tacoma",
+"WA"
+],
+"dir": "ns",
+"year": 1986,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_705"
+},
+"I-710": {
+"mi": 23.0,
+"a": [
+"Long Beach",
+"CA"
+],
+"b": [
+"Los Angeles",
+"CA"
+],
+"dir": "ns",
+"year": 1983,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_710"
+},
+"I-759": {
+"mi": 4.541,
+"a": [
+"Attalla",
+"AL"
+],
+"b": [
+"Gadsden",
+"AL"
+],
+"dir": "ew",
+"year": 1986,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_759"
+},
+"I-780": {
+"mi": 6.5,
+"a": [
+"Vallejo",
+"CA"
+],
+"b": [
+"Benicia",
+"CA"
+],
+"dir": "ew",
+"year": 1973,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_780"
+},
+"I-781": {
+"mi": 4.3,
+"a": [
+"Pamelia",
+"NY"
+],
+"b": [
+"Le Ray",
+"NY"
+],
+"dir": "ew",
+"year": 2012,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_781"
+},
+"I-785": {
+"mi": 6.81,
+"a": [
+"Greensboro",
+"NC"
+],
+"b": [
+"Greensboro",
+"NC"
+],
+"dir": "ns",
+"year": 2013,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_785"
+},
+"I-787": {
+"mi": 9.55,
+"a": [
+"Albany",
+"NY"
+],
+"b": [
+"Green Island",
+"NY"
+],
+"dir": "ns",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_787"
+},
+"I-790": {
+"mi": 2.41,
+"a": [
+"Utica",
+"NY"
+],
+"b": [
+"Utica",
+"NY"
+],
+"dir": "ew",
+"year": 1961,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_790"
+},
+"I-794": {
+"mi": 3.75,
+"a": [
+"Milwaukee",
+"WI"
+],
+"b": [
+"Milwaukee",
+"WI"
+],
+"dir": "ew",
+"year": null,
+"means": "unclear",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_794"
+},
+"I-795-MD": {
+"mi": 8.99,
+"a": [
+"Pikesville",
+"MD"
+],
+"b": [
+"Reisterstown",
+"MD"
+],
+"dir": "ns",
+"year": 1985,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_795_(Maryland)"
+},
+"I-795-NC": {
+"mi": 25.46,
+"a": [
+"Goldsboro",
+"NC"
+],
+"b": [
+"Wilson",
+"NC"
+],
+"dir": "ns",
+"year": 2007,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_795_(North_Carolina)"
+},
+"I-805": {
+"mi": 28.016,
+"a": [
+"San Diego",
+"CA"
+],
+"b": [
+"San Diego",
+"CA"
+],
+"dir": "ns",
+"year": 1972,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_805"
+},
+"I-820": {
+"mi": 35.173,
+"a": [
+"Fort Worth",
+"TX"
+],
+"b": [
+"Fort Worth",
+"TX"
+],
+"dir": "loop",
+"year": null,
+"means": "unclear",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_820"
+},
+"I-840-NC": {
+"mi": 21.9,
+"a": [
+"Greensboro",
+"NC"
+],
+"b": [
+"Greensboro",
+"NC"
+],
+"dir": "ew",
+"year": 2011,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_840_(North_Carolina)"
+},
+"I-840-TN": {
+"mi": 77.28,
+"a": [
+"Dickson",
+"TN"
+],
+"b": [
+"Lebanon",
+"TN"
+],
+"dir": "ew",
+"year": 2016,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_840_(Tennessee)"
+},
+"I-865": {
+"mi": 4.72,
+"a": [
+"Zionsville",
+"IN"
+],
+"b": [
+"Zionsville",
+"IN"
+],
+"dir": "ew",
+"year": 2002,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_865"
+},
+"I-880-CA": {
+"mi": 47.22,
+"a": [
+"San Jose",
+"CA"
+],
+"b": [
+"Oakland",
+"CA"
+],
+"dir": "ns",
+"year": 1984,
+"means": "numbered",
+"toll": "fast lanes only",
+"url": "https://en.wikipedia.org/wiki/Interstate_880_(California)"
+},
+"I-880-IA": {
+"mi": 16.565,
+"a": [
+"Loveland",
+"IA"
+],
+"b": [
+"Neola",
+"IA"
+],
+"dir": "ew",
+"year": 2019,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_880_(Iowa)"
+},
+"I-885": {
+"mi": 8.4,
+"a": [
+"Durham",
+"NC"
+],
+"b": [
+"Durham",
+"NC"
+],
+"dir": "ns",
+"year": 2022,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_885"
+},
+"I-890": {
+"mi": 9.35,
+"a": [
+"Rotterdam",
+"NY"
+],
+"b": [
+"Guilderland",
+"NY"
+],
+"dir": "ew",
+"year": 1962,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_890"
+},
+"I-894": {
+"mi": 9.92,
+"a": [
+"West Allis",
+"WI"
+],
+"b": [
+"Milwaukee",
+"WI"
+],
+"dir": "ew",
+"year": 1963,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_894"
+},
+"I-895": {
+"mi": 14.87,
+"a": [
+"Elkridge",
+"MD"
+],
+"b": [
+"Baltimore",
+"MD"
+],
+"dir": "ns",
+"year": 1957,
+"means": "opened",
+"toll": "bridge or tunnel",
+"url": "https://en.wikipedia.org/wiki/Interstate_895_(Maryland)"
+},
+"I-980": {
+"mi": 2.03,
+"a": [
+"Oakland",
+"CA"
+],
+"b": [
+"Oakland",
+"CA"
+],
+"dir": "ew",
+"year": 1985,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_980"
+},
+"I-985": {
+"mi": 24.04,
+"a": [
+"Suwanee",
+"GA"
+],
+"b": [
+"Gainesville",
+"GA"
+],
+"dir": "ns",
+"year": 1985,
+"means": "numbered",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_985"
+},
+"I-990": {
+"mi": 6.53,
+"a": [
+"Amherst",
+"NY"
+],
+"b": [
+"Amherst",
+"NY"
+],
+"dir": "ns",
+"year": 1985,
+"means": "opened",
+"toll": "none",
+"url": "https://en.wikipedia.org/wiki/Interstate_990"
+}
+}

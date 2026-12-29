@@ -101,7 +101,7 @@ struct GeographyPart: View {
                         }
                     }
                     .frame(height: 18).accessibilityHidden(true)
-                    Text("\(road.tollMiles > road.miles * 0.95 ? "All of it is a toll road." : "About \(u.text(road.tollMiles.rounded())) of it are toll roads, shown in green.")").font(.reading).foregroundStyle(Look.quiet).padding(.top, 10)
+                    Text("\(road.tollMiles > road.miles * 0.85 ? "Most of it is a toll road." : "About \(u.text(road.tollMiles.rounded())) of it are toll roads, shown in green.")").font(.reading).foregroundStyle(Look.quiet).padding(.top, 10)
                 }
                 Heading("Compared with other \(road.kind.plural)").padding(.top, 32).padding(.bottom, 4)
                 ForEach(places, id: \.0) { p in
@@ -273,7 +273,7 @@ struct SightRow: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        let u = Settings.shared.units, on = app.keep.all.has(.sight, sight.name)
+        let u = Settings.shared.units, on = app.keep.all.has(.sight, sight.name, on: road.id)
         HStack(spacing: 14) {
             Icon(sight.kind.glyph, size: 24).foregroundStyle(Look.greenText).frame(width: 38)
             VStack(alignment: .leading, spacing: 2) {
@@ -335,7 +335,7 @@ struct HistoryPart: View {
                 .padding(.top, 24)
             } else if road.kind.isInterstate, let year = road.year {
                 Heading("Its story").padding(.top, 24)
-                Text("It has been an Interstate since \(String(year)).").font(.reading).padding(.top, 12)
+                Text(road.isOpeningYear ? "Its first part opened in \(String(year))." : "It got its number in \(String(year)).").font(.reading).padding(.top, 12)
             }
             let clues = Numbers.clues(for: road, parent: road.parent.flatMap(app.road))
             if !clues.isEmpty {

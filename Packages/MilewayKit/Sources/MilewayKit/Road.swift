@@ -90,8 +90,11 @@ public struct Road: Identifiable, Hashable, Sendable {
     public var topFeet: Double { isHeightSigned ? highestFeet : Describe.round10(highestFeet) }
     public let highestFeet: Double, highestMile: Double, lowestFeet: Double, lowestMile: Double
     public let bigCities: Int, exits: Int, meets: Int
-    public let year: Int?
+    /// The year it got its number, or when its first part opened.
+    public let year: Int?, isOpeningYear: Bool
     public let tollMiles: Double
+    /// Where else people pay: "bridge" for a bridge or tunnel, "lanes" for fast lanes only, "part" for a part that isn't measured.
+    public let pay: String?
     /// How many times the road stops and starts again further on.
     public let gaps: Int
     /// West, south, east, north.
@@ -139,7 +142,7 @@ public struct Road: Identifiable, Hashable, Sendable {
 }
 
 extension Road: Decodable {
-    enum Key: String, CodingKey { case id, kind, n, title, short, sign, a, b, mi, src, states, dir, hi, lo, big, exits, meets, year, toll, gaps, box, line, thumb, place, parent, at, signed }
+    enum Key: String, CodingKey { case id, kind, n, title, short, sign, a, b, mi, src, states, dir, hi, lo, big, exits, meets, year, toll, gaps, box, line, thumb, place, parent, at, signed, opened, pay }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Key.self)
@@ -169,6 +172,8 @@ extension Road: Decodable {
         exits = try c.decode(Int.self, forKey: .exits)
         meets = try c.decode(Int.self, forKey: .meets)
         year = try c.decodeIfPresent(Int.self, forKey: .year)
+        isOpeningYear = try c.decodeIfPresent(Int.self, forKey: .opened) != nil
+        pay = try c.decodeIfPresent(String.self, forKey: .pay)
         tollMiles = try c.decode(Double.self, forKey: .toll)
         gaps = try c.decode(Int.self, forKey: .gaps)
         box = try c.decode([Double].self, forKey: .box)

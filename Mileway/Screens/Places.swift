@@ -115,7 +115,7 @@ struct StatePage: View {
                         if let longest { Button { app.open(.road(longest.road.id)) } label: { Fact("Longest stretch", "\(longest.road.short), \(u.text(longest.miles))") }.buttonStyle(QuietPress()) }
                         if let top = highest(all.map(\.road)) { Button { app.open(.road(top.road.id)) } label: { Fact("Highest road", "\(top.road.short), \(u.up(top.feet == top.road.highestFeet ? top.road.topFeet : Describe.round10(top.feet)))") }.buttonStyle(QuietPress()) }
                         let only = all.filter { $0.road.states == [code] && $0.road.kind == .main }.map(\.road.short)
-                        if !only.isEmpty { Fact(only.count == 1 ? "Interstate that never leaves" : "Interstates that never leave", only.prefix(5).joined(separator: ", ")) }
+                        if !only.isEmpty { Fact(only.count == 1 ? "Interstate only in this state" : "Interstates only in this state", only.prefix(5).joined(separator: ", ")) }
                         let cities = app.content.cities.filter { $0.state == code }
                         if !cities.isEmpty {
                             ForEach(cities) { c in Button { app.open(.city(c.id)) } label: { Fact("City explained", c.name) }.buttonStyle(QuietPress()) }

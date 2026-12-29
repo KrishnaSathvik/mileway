@@ -10,7 +10,8 @@ public struct Keepsakes: Codable, Sendable, Equatable {
         /// For sights: the road they are on and the mile.
         public var road: String?, mile: Double?
         public var added: Date
-        public var id: String { kind.rawValue + ":" + ref }
+        /// Two roads can cross the same river, so a sight is known by its road too.
+        public var id: String { kind.rawValue + ":" + (kind == .sight ? (road ?? "") + "/" : "") + ref }
         public init(kind: Kind, ref: String, road: String? = nil, mile: Double? = nil, added: Date = .now) {
             (self.kind, self.ref, self.road, self.mile, self.added) = (kind, ref, road, mile, added)
         }
@@ -27,6 +28,12 @@ public struct Keepsakes: Codable, Sendable, Equatable {
         /// How far the person followed the road, in miles.
         public var followed: Double = 0
         public init() {}
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            explored = try? c.decodeIfPresent(Date.self, forKey: .explored)
+            driven = try? c.decodeIfPresent(Date.self, forKey: .driven)
+            followed = (try? c.decodeIfPresent(Double.self, forKey: .followed)) ?? 0
+        }
     }
 
     public var items: [Item] = []
@@ -36,7 +43,21 @@ public struct Keepsakes: Codable, Sendable, Equatable {
     public var searches: [String] = []
     public init() {}
 
-    public func has(_ kind: Kind, _ ref: String) -> Bool { items.contains { $0.kind == kind && $0.ref == ref } }
+    /// Reads what an older or a newer version of the app wrote. What it doesn't know is left out, and the rest is kept.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        items = (try? c.decodeIfPresent([Loose<Item>].self, forKey: .items))?.compactMap(\.value) ?? []
+        lists = (try? c.decodeIfPresent([Loose<List>].self, forKey: .lists))?.compactMap(\.value) ?? []
+        stamps = (try? c.decodeIfPresent([String: Loose<Stamp>].self, forKey: .stamps))?.compactMapValues(\.value) ?? [:]
+        recent = (try? c.decodeIfPresent([String].self, forKey: .recent)) ?? []
+        searches = (try? c.decodeIfPresent([String].self, forKey: .searches)) ?? []
+    }
+    private struct Loose<T: Decodable>: Decodable {
+        let value: T?
+        init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+    }
+
+    public func has(_ kind: Kind, _ ref: String, on road: String? = nil) -> Bool { items.contains { $0.kind == kind && $0.ref == ref && (road == nil || $0.road == road) } }
 
     public mutating func toggle(_ item: Item) {
         if let i = items.firstIndex(where: { $0.id == item.id }) {

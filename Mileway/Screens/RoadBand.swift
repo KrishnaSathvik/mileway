@@ -106,7 +106,13 @@ private struct BandArt: View, Animatable {
                     let grown: Double = (37 + 26 * big) / 63 * wide
                     let x: Double = w / 2 + middle * sin(a)
                     let y: Double = cy - middle * cos(a)
-                    SignView(roads[i], height: 63)
+                    let twin = hasTwin(i)
+                    VStack(spacing: 1) {
+                        SignView(roads[i], height: twin ? 47 : 63)
+                        // Two different roads can carry the same number. The state tells them apart.
+                        if twin { Text(roads[i].states.first ?? "").font(.sign(14, .bold, relativeTo: .caption)).foregroundStyle(.white).dynamicTypeSize(.large) }
+                    }
+                        .frame(height: 63)
                         .scaleEffect(grown)
                         .rotationEffect(.radians(a))
                         .position(x: x, y: y)
@@ -114,6 +120,10 @@ private struct BandArt: View, Animatable {
                 }
             }
         }
+    }
+
+    private func hasTwin(_ i: Int) -> Bool {
+        [i - 1, i + 1].contains { roads.indices.contains($0) && roads[$0].sign == roads[i].sign && !roads[i].isLoop }
     }
 
     private var range: Range<Int> {

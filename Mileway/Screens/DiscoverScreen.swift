@@ -54,7 +54,7 @@ struct DiscoverScreen: View {
                 title("The longest, the highest, the most states", nil) { app.open(.rankings()) }
                 ForEach([(RoadKind.main, Ranking.longest), (.main, .highest), (.main, .states), (.us, .longest), (.main, .shortest)], id: \.1.title) { kind, rank in
                     if let top = rank.order(app.atlas.roads.filter { $0.kind == kind }).first {
-                        Button { app.open(.rankings(kind, rank)) } label: { RoadRow(road: top, note: "\(rank.title) \(kind.label)", figure: rank.figure(top)) }.buttonStyle(QuietPress())
+                        Button { app.open(.rankings(kind, rank)) } label: { RoadRow(road: top, note: rank == .states ? "\(kind.label) in the most states" : "\(rank.title) \(kind.label)", figure: rank.figure(top)) }.buttonStyle(QuietPress())
                         Rule().padding(.leading, 84)
                     }
                 }

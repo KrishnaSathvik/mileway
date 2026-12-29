@@ -507,7 +507,8 @@ private struct SharedLesson: View {
         Say("It saves money and land, because one road does the work of two. Later they part, and each goes its own way. Watch the signs there, or you follow the wrong one.")
         Say("Now and then one road carries the signs for north and south at once. That happens when two roads from different directions meet for a few miles.")
         Heading("The longest shared stretches").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 4)
-        ForEach(pairs, id: \.0.id) { a, b, miles in
+        ForEach(pairs.indices, id: \.self) { i in
+            let (a, b, miles) = pairs[i]
             Button { app.open(.road(a.id, .connections)) } label: {
                 HStack(spacing: 10) {
                     SignView(a, height: 36); SignView(b, height: 36)
@@ -531,8 +532,7 @@ private struct SharedLesson: View {
                 if s.miles > (found[key]?.2 ?? 0) { found[key] = r.miles > o.miles ? (r, o, s.miles) : (o, r, s.miles) }
             }
         }
-        var seen = Set<String>()
-        return found.values.sorted { $0.2 > $1.2 }.filter { seen.insert($0.0.id).inserted }.prefix(5).map { $0 }
+        return found.values.sorted { $0.2 > $1.2 }.prefix(5).map { $0 }
     }
 }
 

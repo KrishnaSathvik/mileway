@@ -113,7 +113,7 @@ struct HereSheet: View {
     }
 
     private var ask: some View {
-        words("See which highway you’re on, where it goes and what comes next.", "Your iPhone will ask if Mileway may see your location. It stays on this phone, and is only used while you look at this page. Leave this to a passenger, or stop first.") {
+        words("See which highway you’re on, where it goes and what comes next.", "Your iPhone will ask if Mileway may see your location. Mileway doesn’t keep it or pass it on, and only uses it while you look at this page. Leave this to a passenger, or stop first.") {
             Button("Find my road") { app.here.look() }.buttonStyle(MainButton()).accessibilityIdentifier("find-my-road")
         }
     }
