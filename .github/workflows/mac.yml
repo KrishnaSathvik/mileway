@@ -30,7 +30,12 @@ jobs:
           xcrun simctl boot "$sim"
       - name: Test the data and the maths
         if: inputs.what == 'tests' && !contains(github.event.head_commit.message, '[only ')
-        run: set -o pipefail; swift test --package-path Packages/MilewayKit 2>&1 | grep -vE '^\[|◇' | tail -90
+        run: |
+          # What fails is also written as a note on the run, which can be read before the job ends.
+          swift test --package-path Packages/MilewayKit > test.log 2>&1 && ok=1 || ok=0
+          grep -vE '^\[|◇' test.log | tail -90
+          grep -E '✘|error:|Fatal' test.log | cut -c1-700 | head -9 | sed 's/^/::error::/'
+          [ $ok = 1 ]
       - name: Build
         id: build
         if: inputs.what != 'release' && !cancelled()
@@ -66,6 +71,10 @@ jobs:
           app=build/Build/Products/Debug-iphonesimulator/Mileway.app
           other=$(xcrun simctl create MilewayDark com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')")
           xcrun simctl bootstatus "$other" -b > /dev/null
+          # Does it open at all? If not, say why and stop here.
+          xcrun simctl bootstatus "$SIM" -b > /dev/null; xcrun simctl install "$SIM" $app
+          xcrun simctl launch --console-pty "$SIM" com.krishnasathvik.mileway -mwReset YES > first.log 2>&1 & sleep 40
+          xcrun simctl spawn "$SIM" launchctl list | grep -q mileway || { grep -v '^$' first.log | tail -12 | cut -c1-900 | sed 's/^/::error::/'; python3 scripts/crash.py 15; exit 1; }
           LOOK=dark scripts/screenshots.sh $app shots-dark "$other" "$only" & dark=$!
           LOOK=light scripts/screenshots.sh $app shots "$SIM" "$only"
           wait $dark
@@ -85,7 +94,10 @@ jobs:
       - name: Walk through the app as a new user
         if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
         run: |
-          set -o pipefail
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
           xcodebuild test-without-building -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
-            ${only:+-only-testing:MilewayUITests/WalkTests/$only -test-iterations 4} -derivedDataPath build 2>&1 | grep -E "Test Case|error|XCTAssert|Executed|Typed" | tail -60
+            ${only:+-only-testing:MilewayUITests/WalkTests/$only -test-iterations 4} -derivedDataPath build > walk.log 2>&1 && ok=1 || ok=0
+          grep -E "Test Case|error|XCTAssert|Executed|Typed" walk.log | tail -60
+          python3 scripts/crash.py
+          grep -E "error:" walk.log | cut -c1-500 | head -9 | sed 's/^/::error::/'
+          [ $ok = 1 ]
