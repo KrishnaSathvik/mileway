@@ -262,7 +262,9 @@ final class JourneyMapView: UIView, UIScrollViewDelegate, MLNMapViewDelegate {
             let e = now.line.point(at: along(end)), p = now.line.point(at: along(inside))
             return Coordinate(lon: 2 * e.lon - p.lon, lat: 2 * e.lat - p.lat)
         }
-        let k = (-reach...reach).map { exp(-pow(Double($0) * step, 2) / (2 * sigma * sigma)) }, sum = k.reduce(0, +)
+        let wide: Double = 2 * sigma * sigma
+        let k: [Double] = (-reach...reach).map { (i: Int) -> Double in let far = Double(i) * step; return exp(-far * far / wide) }
+        let sum: Double = k.reduce(0, +)
         let calm = (0..<n).map { i -> Coordinate in
             var x = 0.0, y = 0.0
             for j in 0..<k.count { x += raw[i + j].lon * k[j]; y += raw[i + j].lat * k[j] }

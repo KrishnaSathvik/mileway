@@ -73,8 +73,8 @@ jobs:
           xcrun simctl bootstatus "$other" -b > /dev/null
           # Does it open at all? If not, say why and stop here.
           xcrun simctl bootstatus "$SIM" -b > /dev/null; xcrun simctl install "$SIM" $app
-          xcrun simctl launch --console-pty "$SIM" com.krishnasathvik.mileway -mwReset YES > first.log 2>&1 & sleep 40
-          xcrun simctl spawn "$SIM" launchctl list | grep -q mileway || { grep -v '^$' first.log | tail -12 | cut -c1-900 | sed 's/^/::error::/'; python3 scripts/crash.py 15; exit 1; }
+          xcrun simctl launch "$SIM" com.krishnasathvik.mileway -mwReset YES; sleep 40
+          xcrun simctl spawn "$SIM" launchctl list | grep -q mileway || { scripts/why.sh "$SIM"; exit 1; }
           LOOK=dark scripts/screenshots.sh $app shots-dark "$other" "$only" & dark=$!
           LOOK=light scripts/screenshots.sh $app shots "$SIM" "$only"
           wait $dark

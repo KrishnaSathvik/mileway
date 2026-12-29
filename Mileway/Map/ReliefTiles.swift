@@ -52,7 +52,11 @@ struct HeightTile: Hashable, Sendable {
         guard y + dy >= 0, y + dy < n else { return nil }
         return HeightTile(z: z, x: ((x + dx) % n + n) % n, y: y + dy)
     }
-    var latitude: Double { atan(sinh(.pi * (1 - 2 * (Double(y) + 0.5) / Double(1 << z)))) * 180 / .pi }
+    var latitude: Double {
+        let down: Double = (Double(y) + 0.5) / Double(1 << z)
+        let turn: Double = Double.pi * (1.0 - 2.0 * down)
+        return atan(sinh(turn)) * 180.0 / Double.pi
+    }
 }
 
 /// Raw heights from the open Terrain Tiles on AWS. Each square is kept after the first time, so places you have
@@ -172,7 +176,9 @@ enum Hills {
         var shade = light(h, side: side, metersPerPixel: metersPerPixel, stretch: stretch, parts: [(0.7 * blur, 1, 0.58), (4 * blur, 1.5, 0.34), (14 * blur, 2.2, 0.22)])
         for i in shade.indices {
             let s = shade[i]
-            shade[i] = min(max(0.045 + 0.05 * min(h[i] / 3000, 1) + (s < 0 ? 1 - exp(s * 1.55) : -s * 0.35), 0), 0.86)
+            let height: Float = 0.05 * min(h[i] / 3000, 1), dark: Float = s < 0 ? 1 - exp(s * 1.55) : -s * 0.35
+            let ink: Float = 0.045 + height + dark
+            shade[i] = min(max(ink, 0), 0.86)
         }
         return shade
     }
@@ -184,11 +190,13 @@ enum Hills {
             let s = smooth(h, side: side, sigma: sigma), k = stretch * more / metersPerPixel
             s.withUnsafeBufferPointer { s in
                 for y in 0..<side {
-                    let up = max(y - 1, 0) * side, down = min(y + 1, side - 1) * side, dy = Float(min(y + 1, side - 1) - max(y - 1, 0))
+                    let above = max(y - 1, 0), below = min(y + 1, side - 1)
+                    let up = above * side, down = below * side, dy = Float(below - above)
                     for x in 0..<side {
                         let l = max(x - 1, 0), r = min(x + 1, side - 1)
-                        let gx = (s[y * side + r] - s[y * side + l]) / Float(r - l) * k, gy = (s[down + x] - s[up + x]) / dy * k
-                        shade[y * side + x] += share * ((gx * 0.5 + gy * 0.5 + 0.70711) / (gx * gx + gy * gy + 1).squareRoot() - 0.70711)
+                        let gx: Float = (s[y * side + r] - s[y * side + l]) / Float(r - l) * k, gy: Float = (s[down + x] - s[up + x]) / dy * k
+                        let steep: Float = (gx * gx + gy * gy + 1).squareRoot(), lit: Float = (gx * 0.5 + gy * 0.5 + 0.70711) / steep
+                        shade[y * side + x] += share * (lit - 0.70711)
                     }
                 }
             }
@@ -199,9 +207,10 @@ enum Hills {
     private static func smooth(_ h: [Float], side: Int, sigma: Float) -> [Float] {
         guard sigma > 0.4 else { return h }
         let reach = Int((sigma * 2.6).rounded(.up))
-        var k = (-reach...reach).map { exp(-Float($0 * $0) / (2 * sigma * sigma)) }
+        let wide: Float = 2 * sigma * sigma
+        var k: [Float] = (-reach...reach).map { (i: Int) -> Float in exp(-Float(i * i) / wide) }
         let sum = k.reduce(0, +)
-        k = k.map { $0 / sum }
+        k = k.map { (v: Float) -> Float in v / sum }
         var a = [Float](repeating: 0, count: h.count), b = a
         for y in 0..<side { for x in 0..<side {
             var v: Float = 0

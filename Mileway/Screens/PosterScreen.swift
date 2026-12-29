@@ -124,7 +124,9 @@ struct PosterArt: View {
             var b = road.box
             let grow = max(b[2] - b[0], b[3] - b[1]) * 0.04 + 0.01
             b = [b[0] - grow, b[1] - grow, b[2] + grow, b[3] + grow]
-            let k = cos((b[1] + b[3]) / 2 * .pi / 180), s = min(size.width / ((b[2] - b[0]) * k), size.height / (b[3] - b[1]))
+            let middle: Double = (b[1] + b[3]) / 2
+            let k: Double = cos(middle * Double.pi / 180)
+            let s: Double = min(size.width / ((b[2] - b[0]) * k), size.height / (b[3] - b[1]))
             let mid = Coordinate(lon: (b[0] + b[2]) / 2, lat: (b[1] + b[3]) / 2)
             func at(_ p: Coordinate) -> CGPoint { CGPoint(x: size.width / 2 + (p.lon - mid.lon) * k * s, y: size.height / 2 - (p.lat - mid.lat) * s) }
             if showsStates {

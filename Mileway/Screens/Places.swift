@@ -173,8 +173,12 @@ struct StatePage: View {
         roads.filter { $0.kind != .historic }.compactMap { r -> (road: Road, feet: Double)? in
             if r.states == [code] { return (r, r.highestFeet) }
             guard let d = app.atlas.detail(r) else { return nil }
-            let n = d.heights.count
-            let best = d.states.filter { $0.code == code }.flatMap { s in d.heights[max(0, Int(s.from / r.miles * Double(n - 1)))...min(n - 1, max(0, Int(s.to / r.miles * Double(n - 1))))] }.max()
+            let last = Double(d.heights.count - 1)
+            var best: Double?
+            for part in d.states where part.code == code {
+                let a = Int(part.from / r.miles * last), b = Int(part.to / r.miles * last)
+                for h in d.heights[max(0, min(a, b))...min(d.heights.count - 1, max(a, b, 0))] { best = max(best ?? h, h) }
+            }
             return best.map { (r, $0) }
         }.max { $0.feet < $1.feet }
     }
