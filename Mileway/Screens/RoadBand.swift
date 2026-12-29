@@ -108,9 +108,9 @@ private struct BandArt: View, Animatable {
                     let y: Double = cy - middle * cos(a)
                     let twin = hasTwin(i)
                     VStack(spacing: 1) {
-                        SignView(roads[i], height: twin ? 47 : 63)
+                        SignView(roads[i], height: twin ? 45 : 63)
                         // Two different roads can carry the same number. The state tells them apart.
-                        if twin { Text(roads[i].states.first ?? "").font(.sign(14, .bold, relativeTo: .caption)).foregroundStyle(.white).dynamicTypeSize(.large) }
+                        if twin { Text(roads[i].states.first ?? "").font(.sign(17, .bold, relativeTo: .caption)).foregroundStyle(.white).dynamicTypeSize(.large) }
                     }
                         .frame(height: 63)
                         .scaleEffect(grown)

@@ -1,0 +1,392 @@
+[
+ {
+  "id": "MN-62",
+  "checked": true,
+  "miles": 18.599,
+  "first_end": [
+   "Eden Prairie",
+   "MN"
+  ],
+  "second_end": [
+   "Inver Grove Heights",
+   "MN"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Twin Cities Crosstown only. The app has joined it to the separate Highway 62 between Fulda and Windom; remove that road and its towns (Fulda, Dundee, Windom). West end I-494, east end I-494/US 52. West of I-494 it is a county road (CR 62), not in the 18.6 miles.",
+  "url": "https://en.wikipedia.org/wiki/Minnesota_State_Highway_62_(Hennepin%E2%80%93Dakota_counties)",
+  "miles_ok": false
+ },
+ {
+  "id": "IA-100",
+  "checked": true,
+  "miles": 16.14,
+  "first_end": [
+   "Cedar Rapids",
+   "IA"
+  ],
+  "second_end": [
+   "Marion",
+   "IA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 0.8 mile; the article does not show where the app's line falls short",
+  "note": "West end US 30/US 218 in southwest Cedar Rapids, east end US 151/Iowa 13.",
+  "url": "https://en.wikipedia.org/wiki/Iowa_Highway_100",
+  "miles_ok": false
+ },
+ {
+  "id": "TN-111",
+  "checked": true,
+  "miles": 116,
+  "first_end": [
+   "Soddy-Daisy",
+   "TN"
+  ],
+  "second_end": [
+   "Static",
+   "TN"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Ends at US 127 on the Kentucky line in Static; it never enters Kentucky (US 127 goes on to Albany).",
+  "url": "https://en.wikipedia.org/wiki/Tennessee_State_Route_111",
+  "miles_ok": true
+ },
+ {
+  "id": "OH-126",
+  "checked": true,
+  "miles": 41.23,
+  "first_end": [
+   "Scipio",
+   "OH"
+  ],
+  "second_end": [
+   "Milford",
+   "OH"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "West end is at the Indiana line where it splits from SR 129 near Scipio, Butler County, not in Oxford.",
+  "url": "https://en.wikipedia.org/wiki/Ohio_State_Route_126",
+  "miles_ok": true
+ },
+ {
+  "id": "RI-138",
+  "checked": true,
+  "miles": 48.3,
+  "first_end": [
+   "Exeter",
+   "RI"
+  ],
+  "second_end": [
+   "Fall River",
+   "MA"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "bridge or tunnel",
+  "toll_ok": false,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Newport Pell Bridge is tolled and the app shows no toll; Jamestown Verrazzano Bridge has no toll. West end is the Connecticut line in Exeter, not Griswold. East end is the Massachusetts line in Tiverton; the road goes on into Fall River as MA 138, so Fall River is acceptable. Signed east-west to the Middletown-Newport line, then north-south.",
+  "url": "https://en.wikipedia.org/wiki/Rhode_Island_Route_138",
+  "miles_ok": true
+ },
+ {
+  "id": "VA-150",
+  "checked": true,
+  "miles": 15.19,
+  "first_end": [
+   "Bensley",
+   "VA"
+  ],
+  "second_end": [
+   "Tuckahoe",
+   "VA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 1.1 miles; the article does not show where the app's line falls short",
+  "note": "Chippenham Parkway, I-95/SR 895 to Parham Road/River Road.",
+  "url": "https://en.wikipedia.org/wiki/Virginia_State_Route_150",
+  "miles_ok": false
+ },
+ {
+  "id": "CA-163",
+  "checked": true,
+  "miles": 11.088,
+  "first_end": [
+   "San Diego",
+   "CA"
+  ],
+  "second_end": [
+   "San Diego",
+   "CA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 0.5 mile; the article does not show where the app's line falls short",
+  "note": "I-5 to I-15. Only just outside the tolerance (4.4 percent). Both ends are in San Diego; Chula Vista and National City in towns_on_it look wrong (not checked separately).",
+  "url": "https://en.wikipedia.org/wiki/California_State_Route_163",
+  "miles_ok": false
+ },
+ {
+  "id": "TX-170",
+  "checked": true,
+  "miles": 6.516,
+  "first_end": [
+   "Fort Worth",
+   "TX"
+  ],
+  "second_end": [
+   "Westlake",
+   "TX"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "App is about 1.1 miles too long. West end is I-35W in Fort Worth, not Keller; east end SH 114 in Westlake (Roanoke is next door). Toll is not certain: a tollway was planned, and the article does not say outright whether the main lanes opened March 18, 2024 are free. The extension west to US 287 was not built.",
+  "url": "https://en.wikipedia.org/wiki/Texas_State_Highway_170",
+  "miles_ok": false
+ },
+ {
+  "id": "TX-199",
+  "checked": true,
+  "miles": 60.8,
+  "first_end": [
+   "Jacksboro",
+   "TX"
+  ],
+  "second_end": [
+   "Fort Worth",
+   "TX"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": false,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "App length is right: the infobox says 53.254 only because the state leaves out the stretch shared with US 281; the junction table ends at 60.8. The article mentions no toll, but the app shows 3.1 toll miles.",
+  "url": "https://en.wikipedia.org/wiki/Texas_State_Highway_199",
+  "miles_ok": true
+ },
+ {
+  "id": "TX-225",
+  "checked": true,
+  "miles": 15.6,
+  "first_end": [
+   "Houston",
+   "TX"
+  ],
+  "second_end": [
+   "La Porte",
+   "TX"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 0.8 mile; the article does not show where the app's line falls short",
+  "note": "West end Broadway and Lawndale Streets, east end SH 146. Signed as La Porte Freeway and Pasadena Freeway.",
+  "url": "https://en.wikipedia.org/wiki/Texas_State_Highway_225",
+  "miles_ok": false
+ },
+ {
+  "id": "IL-255",
+  "checked": true,
+  "miles": 23.3,
+  "first_end": [
+   "Pontoon Beach",
+   "IL"
+  ],
+  "second_end": [
+   "Godfrey",
+   "IL"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 2.1 miles; the article does not show where the app's line falls short",
+  "note": "South end is I-255/I-270 in Pontoon Beach, not Glen Carbon. North end US 67.",
+  "url": "https://en.wikipedia.org/wiki/Illinois_Route_255",
+  "miles_ok": false
+ },
+ {
+  "id": "VA-288",
+  "checked": true,
+  "miles": 31.77,
+  "first_end": [
+   "Chester",
+   "VA"
+  ],
+  "second_end": [
+   "Short Pump",
+   "VA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "I-95 to I-64.",
+  "url": "https://en.wikipedia.org/wiki/Virginia_State_Route_288",
+  "miles_ok": true
+ },
+ {
+  "id": "OH-315",
+  "checked": true,
+  "miles": 22.48,
+  "first_end": [
+   "Columbus",
+   "OH"
+  ],
+  "second_end": [
+   "Delaware",
+   "OH"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "I-70/I-71 to US 23 near Delaware.",
+  "url": "https://en.wikipedia.org/wiki/Ohio_State_Route_315",
+  "miles_ok": true
+ },
+ {
+  "id": "OK-364",
+  "checked": true,
+  "miles": 33.22,
+  "first_end": [
+   "Sapulpa",
+   "OK"
+  ],
+  "second_end": [
+   "Catoosa",
+   "OK"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "part",
+  "toll_ok": false,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Creek Turnpike. Article puts the east end (I-44/US 412) in Fair Oaks; Catoosa is close and acceptable. Tolled except a brief free stretch shared with US 64/US 169 in Tulsa, whose length is not given; the app shows it as tolled nearly throughout. Number approved March 2014; the article does not say when signs went up.",
+  "url": "https://en.wikipedia.org/wiki/Creek_Turnpike",
+  "miles_ok": true
+ },
+ {
+  "id": "IL-390",
+  "checked": true,
+  "miles": 9.8,
+  "first_end": [
+   "Hanover Park",
+   "IL"
+  ],
+  "second_end": [
+   "Bensenville",
+   "IL"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "whole",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 0.7 mile; the article does not show where the app's line falls short",
+  "note": "East end is IL 83, which the article places in Bensenville; Elk Grove Village is a neighbour, so this is minor. No cash (I-Pass or E-ZPass). The stretch from IL 83 to I-490 was still being built and due in 2026 when the page was saved (Sept 2026).",
+  "url": "https://en.wikipedia.org/wiki/Illinois_Route_390",
+  "miles_ok": false
+ }
+]

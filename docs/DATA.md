@@ -1,17 +1,17 @@
 # Where the data comes from
 
-879 roads ship inside the app. They were built in December 2026 with the scripts in `scripts/data/`.
+877 roads ship inside the app. They were built in December 2026 with the scripts in `scripts/data/`.
 
 | Kind | Roads | Published length | Length measured on the map |
 |---|---|---|---|
-| Main Interstates | 82 | 73 | 9 |
+| Main Interstates | 82 | 75 | 7 |
 | City Interstates (three digits, and Hawaii's H-201) | 240 | 224 | 16 |
-| US highways | 208 | 160 | 48 |
-| State freeways and expressways | 311 | 0 | 311 |
-| Toll roads | 21 | 0 | 21 |
+| US highways | 208 | 162 | 46 |
+| State freeways and expressways | 309 | 264 | 45 |
+| Toll roads | 21 | 1 | 20 |
 | Scenic roads and old Route 66 | 17 | 0 | 17 |
 
-On December 29, 2026 the length, both ends, the direction, the tolls and the year of all 240 three-digit Interstates were compared with their own articles and corrected (`checked.json`, `shape.py`, `facts.py`). For other roads an official length is used only when the measured line agrees with it within 2 percent.
+On December 29, 2026 every Interstate, every state road and the 52 best-known US highways were compared with their own articles: length, both ends, direction, tolls, and for Interstates the year. The corrections are in `checked.json`, `checked-main.json`, `states.json` and `states-rest-*.json`, and are applied by `shape.py`, `states.py`, `states2.py` and `facts.py`. Where the article leaves out stretches shared with other roads, the measured length stays.
 
 ## Lines, exits, towns, tolls
 
@@ -31,6 +31,7 @@ Interstates with even numbers run west to east and odd ones south to north, and 
 
 - History: 128 roads have a written past: 80 of the 82 main Interstates, 22 US highways and 26 other roads, most of them with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they got their number, or the year their first part opened. Other roads show what their number says and nothing else.
 - Cities: 56 metro areas, all written by hand (`citytext.txt`, built with `citytext.py`), each statement compared with the road's article.
+- Rebuild order: `again.py`, `facts.py`, `stories.py`, `citytext.py`, `collect.py`, then `mapfile.py` for the four zoom groups and the merge.
 - Collections and the time machine: `collect.py` and `moments.py`, each moment with its source.
 - Number rules: the Interstate and US highway articles on Wikipedia, which cite AASHTO.
 

@@ -4,6 +4,7 @@ from turnlib import dec
 from chain import G,MI
 D='/home/user/mileway/Mileway/Resources/Data/'; J=lambda n:json.load(open(D+n))
 R={r['id']:r for r in J('roads.json')}; L=open(D+'lines.bin','rb').read(); C={c['id']:c for c in J('cities.json')}
+AGAIN={'TX-249','MN-62','FL-528','TX-130','TX-45'} # drawn again since
 def curve(i):
     r=R[i]; off,n,cnt=r['line']; b=L[off:off+n]; k=0; pm=json.load(open(f'detail_json/{i}.json'))['parts']; c=[];p=[]
     for j,x in enumerate(cnt):
@@ -18,7 +19,7 @@ for line in open('/home/user/mileway/scripts/data/citytext.txt'):
     i,role,text=w; r=R[i]; b=cur['box']; mi=r['mi']; text=text.replace('{}',f"{mi:.0f}" if mi>=10 or abs(mi-round(mi))<.15 else f"{mi:.1f}")
     if '{}' in w[2] and i=='I-579': text=w[2].replace('{}','2')
     if i in('I-265','I-695-MD') or r['dir']=='loop' : f,t=0,mi
-    elif i in old: f,t=old[i]['from'],old[i]['to']
+    elif i in old and i not in AGAIN: f,t=old[i]['from'],old[i]['to']
     else:
         s,x,y=curve(i); g=.12*(b[2]-b[0]),.12*(b[3]-b[1]); k=np.flatnonzero((x>b[0]-g[0])&(x<b[2]+g[0])&(y>b[1]-g[1])&(y<b[3]+g[1]))
         if not len(k): print('NOT NEAR',cur['id'],i); continue

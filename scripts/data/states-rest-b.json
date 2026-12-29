@@ -1,0 +1,366 @@
+[
+ {
+  "id": "FL-429",
+  "checked": true,
+  "miles": 53.61,
+  "first_end": [
+   "Four Corners",
+   "FL"
+  ],
+  "second_end": [
+   "Sanford",
+   "FL"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "whole",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Complete since January 26, 2024.",
+  "url": "https://en.wikipedia.org/wiki/Florida_State_Road_429",
+  "miles_ok": true
+ },
+ {
+  "id": "WA-512",
+  "checked": true,
+  "miles": 12.06,
+  "first_end": [
+   "Lakewood",
+   "WA"
+  ],
+  "second_end": [
+   "Puyallup",
+   "WA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "I-5 to SR 161/SR 167.",
+  "url": "https://en.wikipedia.org/wiki/Washington_State_Route_512",
+  "miles_ok": true
+ },
+ {
+  "id": "FL-570",
+  "checked": true,
+  "miles": 24.38,
+  "first_end": [
+   "Lakeland",
+   "FL"
+  ],
+  "second_end": [
+   "Polk City",
+   "FL"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "whole",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Polk Parkway. East end is I-4 in Polk City, not Lakeland. Only ramps to and from the west at Pace Road are free.",
+  "url": "https://en.wikipedia.org/wiki/Polk_Parkway",
+  "miles_ok": true
+ },
+ {
+  "id": "FL-826",
+  "checked": true,
+  "miles": 29.937,
+  "first_end": [
+   "Kendall",
+   "FL"
+  ],
+  "second_end": [
+   "Sunny Isles Beach",
+   "FL"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "fast lanes only",
+  "toll_ok": false,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "South end is US 1 in Pinecrest; the app's Kendall is a neighbour, acceptable but Pinecrest is better. The road is untolled; only express lanes are tolled, so 9.0 toll miles must not be shown as a toll road. The article contradicts itself on whether those lanes are finished and gives no length. Signed north-south west of Miami, east-west north of Miami.",
+  "url": "https://en.wikipedia.org/wiki/Florida_State_Road_826",
+  "miles_ok": true
+ },
+ {
+  "id": "VA-199",
+  "checked": true,
+  "miles": 14.13,
+  "first_end": [
+   "Lightfoot",
+   "VA"
+  ],
+  "second_end": [
+   "Williamsburg",
+   "VA"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": false,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Article's infobox has a west end (I-64/SR 646 in Lightfoot) and an east end (SR 641 near Williamsburg), though the text once says 'northern terminus'. The app gives Williamsburg for both ends.",
+  "url": "https://en.wikipedia.org/wiki/Virginia_State_Route_199",
+  "miles_ok": true
+ },
+ {
+  "id": "CA-237",
+  "checked": true,
+  "miles": 11,
+  "first_end": [
+   "Mountain View",
+   "CA"
+  ],
+  "second_end": [
+   "Milpitas",
+   "CA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "fast lanes only",
+  "toll_ok": false,
+  "toll_miles": 5,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Express lanes about 5 miles, Mathilda Avenue in Sunnyvale to I-880 in Milpitas, weekdays 5 am to 8 pm; the app shows no toll at all.",
+  "url": "https://en.wikipedia.org/wiki/California_State_Route_237",
+  "miles_ok": true
+ },
+ {
+  "id": "CA-261",
+  "checked": true,
+  "miles": 6.2,
+  "first_end": [
+   "Irvine",
+   "CA"
+  ],
+  "second_end": [
+   "Orange",
+   "CA"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "part",
+  "toll_ok": false,
+  "toll_miles": 5.97,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Toll road, but the app shows no toll. Only the first 0.24 mile at the south end is free. North end is SR 241 near Orange, not Santa Ana. App is about 0.5 mile too long. toll_miles worked out from mileposts 0.24 to 6.21. Garden Grove, Walnut, Santa Ana and Anaheim in towns_on_it look wrong (not checked separately).",
+  "url": "https://en.wikipedia.org/wiki/California_State_Route_261",
+  "miles_ok": false
+ },
+ {
+  "id": "TX-L289",
+  "checked": true,
+  "miles": 26.09,
+  "first_end": [
+   "Lubbock",
+   "TX"
+  ],
+  "second_end": [
+   "Lubbock",
+   "TX"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "loop",
+  "direction_ok": false,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about half of the circle",
+  "note": "A complete circle around Lubbock; show it as a loop without ends.",
+  "url": "https://en.wikipedia.org/wiki/Texas_State_Highway_Loop_289",
+  "miles_ok": false
+ },
+ {
+  "id": "TX-L322",
+  "checked": true,
+  "miles": 7.167,
+  "first_end": [
+   "Abilene",
+   "TX"
+  ],
+  "second_end": [
+   "Abilene",
+   "TX"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "US 83/US 84 to I-20. Not a full circle despite the name.",
+  "url": "https://en.wikipedia.org/wiki/Texas_State_Highway_Loop_322",
+  "miles_ok": true
+ },
+ {
+  "id": "NJ-440",
+  "checked": true,
+  "miles": 13.33,
+  "first_end": [
+   "Edison",
+   "NJ"
+  ],
+  "second_end": [
+   "Jersey City",
+   "NJ"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "bridge or tunnel",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": true,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Two New Jersey pieces: Edison to the Outerbridge Crossing (5.15) and Bayonne Bridge to Jersey City (8.18), joined by New York's own Route 440 across Staten Island (12.73). The app's 14.7 fits neither New Jersey alone (13.33) nor all three (26.06). Ends in Jersey City, not New York. Tolls are on the Outerbridge Crossing (northbound) and Bayonne Bridge (southbound). Metuchen, Elizabeth, Newark and The Ironbound in towns_on_it look wrong (not checked separately).",
+  "url": "https://en.wikipedia.org/wiki/New_Jersey_Route_440",
+  "miles_ok": false
+ },
+ {
+  "id": "WA-520",
+  "checked": true,
+  "miles": 12.82,
+  "first_end": [
+   "Seattle",
+   "WA"
+  ],
+  "second_end": [
+   "Redmond",
+   "WA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "bridge or tunnel",
+  "toll_ok": false,
+  "toll_miles": 1.46,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "Floating bridge over Lake Washington is tolled and the app shows no toll. App is about 0.6 mile too long (4.5 percent). toll_miles is the bridge's 7,710 feet.",
+  "url": "https://en.wikipedia.org/wiki/Washington_State_Route_520",
+  "miles_ok": false
+ },
+ {
+  "id": "FL-589",
+  "checked": true,
+  "miles": 67.5,
+  "first_end": [
+   "Tampa",
+   "FL"
+  ],
+  "second_end": [
+   "Lecanto",
+   "FL"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ns",
+  "direction_ok": true,
+  "toll": "part",
+  "toll_ok": false,
+  "toll_miles": 65.5,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "North end is County Road 486 near Lecanto since August 25, 2025; Beverly Hills is a minor miss. The southern 2 miles, Courtney Campbell Causeway to Hillsborough Avenue, are free apart from two ramps, but the app shows 69.6 of 69.7 miles tolled. toll_miles is 67.5 minus 2.",
+  "url": "https://en.wikipedia.org/wiki/Florida_State_Road_589",
+  "miles_ok": true
+ },
+ {
+  "id": "FL-836",
+  "checked": true,
+  "miles": 15.387,
+  "first_end": [
+   "Tamiami",
+   "FL"
+  ],
+  "second_end": [
+   "Miami",
+   "FL"
+  ],
+  "ends_ok": false,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "part",
+  "toll_ok": false,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "about 0.9 mile; the article does not show where the app's line falls short",
+  "note": "Dolphin Expressway. West end is SR 825 in Tamiami, not Hialeah. From I-95 east it is signed as I-395 (SR 836 is unsigned there) and is free; the article gives no length for that part.",
+  "url": "https://en.wikipedia.org/wiki/Dolphin_Expressway",
+  "miles_ok": false
+ },
+ {
+  "id": "LA-3132",
+  "checked": true,
+  "miles": 10.254,
+  "first_end": [
+   "Shreveport",
+   "LA"
+  ],
+  "second_end": [
+   "Shreveport",
+   "LA"
+  ],
+  "ends_ok": true,
+  "reversed": false,
+  "direction": "ew",
+  "direction_ok": true,
+  "toll": "none",
+  "toll_ok": true,
+  "toll_miles": null,
+  "gap": false,
+  "signed": true,
+  "longer_part_missing": "",
+  "note": "I-20/I-220 to LA 523. Locally the Inner Loop Expressway; officially Terry Bradshaw Passway since 2003.",
+  "url": "https://en.wikipedia.org/wiki/Louisiana_Highway_3132",
+  "miles_ok": true
+ }
+]

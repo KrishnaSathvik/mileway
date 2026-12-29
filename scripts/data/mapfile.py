@@ -112,7 +112,7 @@ stl=[(merc(shapely.points(*c)),dict(name=NAME[s],st=s),3) for s,g in land.items(
 P=pickle.load(open('parks.pkl','rb')); parks=[(merc(shapely.centroid(g)),dict(name=n.replace(' and Preserve',''),k=k),5 if k=='np' else 8) for n,k,g in P if k in('np','nat')]
 ex=[]; seen=collections.defaultdict(list)
 for i in order:
-    if IX[ID[i]]['kind'] not in('main','city','toll'): continue
+    if ID[i] not in IX or IX[ID[i]]['kind'] not in('main','city','toll'): continue
     d=json.load(open(f"detail_json/{ID[i]}.json"))
     cs=[(m,l) for l,m in drawn(IX[ID[i]])]
     for e in d['exits']:

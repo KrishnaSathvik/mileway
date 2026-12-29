@@ -4,11 +4,11 @@ D='/home/user/mileway/Mileway/Resources/Data/'; X=json.load(open('/home/user/mil
 AG=pickle.load(open('again.pkl','rb')); TURNED=json.load(open('turned.json')); R=json.load(open(D+'roads.json')); B={r['id']:r for r in R}
 # Heights that a sign, a survey or the road's own article states
 H={'I-70':11158,'US-50':11312,'US-34':12183,'trail-ridge':12183,'I-90':6329,'I-91':1856,'I-26':3760,'blue-ridge':6053,'sun-road':6646,'beartooth':10947,'dalton':4739,'US-395':8134,
-   'penn-turnpike':2603,'I-76-OH':2603,'US-40':11307,'US-6':11990,'I-82':2672,'skyline':3680,'mass-pike':1724,'kancamagus':2855,'I-86-PA':2110,'I-77':3252}
-END={'I-2':(['Palmview','TX'],None),'I-69C':(None,['Edinburg','TX']),'nj-turnpike':(None,['Fort Lee','NJ']),'hana':(None,['Kahului','HI']),'mass-pike':(['West Stockbridge','MA'],None),'maine-turnpike':(['Kittery','ME'],None),'US-41':(['Miami','FL'],None)}
+   'penn-turnpike':2603,'I-76-OH':2603,'US-40':11307,'US-6':11990,'I-82':2672,'skyline':3680,'mass-pike':1724,'kancamagus':2855,'I-86-PA':2110,'I-77':3252,'US-285':10051,'US-212':10974,'US-550':11018,'US-67':5428}
+END={'I-516':(['Garden City','GA'],['Savannah','GA']),'I-890':(['Rotterdam','NY'],['Guilderland','NY']),'MD-295':(['Odenton','MD'],None),'I-2':(['Palmview','TX'],None),'I-69C':(None,['Edinburg','TX']),'nj-turnpike':(None,['Fort Lee','NJ']),'hana':(None,['Kahului','HI']),'mass-pike':(['West Stockbridge','MA'],None),'maine-turnpike':(['Kittery','ME'],None),'US-41':(['Miami','FL'],None)}
 STATE={'penn-turnpike':['PA'],'indiana-toll':['IN'],'I-11':['NV']}
 TOLL={'I-293':0,'I-287':0,'I-35':126.9,'I-66':10,'US-3':0,'US-12':0,'US-20':0,'US-441':0,'US-59':0,'US-77':0,'US-92':0,'US-281':0,'US-85':0,'US-87':0,'US-90':0,'US-19':0,'US-9':0,'US-24':0,'US-40':0,'US-183':0,'I-490-IL':1.5,'I-169-TX':2.5,'I-185-SC':14}
-GAPS={'I-86-PA':1,'I-69C':0,'US-12':0,'US-191':1,'I-265':0}
+GAPS={'US-11':0,'US-70':0,'US-281':0,'US-285':0,'US-460':0,'US-2-W':0,'US-85':0,'I-86-PA':1,'I-69C':0,'US-12':0,'US-191':1,'I-265':0}
 OLD=re.compile(r'(Road|Street|Avenue|Drive|Lane|Boulevard|Way|Pike|Terrace|Court)$')
 def names(r,L):
     o={}
@@ -28,7 +28,8 @@ for r in R:
     x=X.get(i)
     if x and r['dir']!='loop': a,b=x['a'],x['b']; r['a'],r['b']=(b,a) if i in TURNED else (a,b)
     if i in END: r['a'],r['b']=END[i][0] or r['a'],END[i][1] or r['b']
-    r.pop('pay',None); r.pop('opened',None)
+    if r['kind']!='state': r.pop('pay',None)
+    r.pop('opened',None)
     if x:
         r['year']=x['year']; 
         if x['year'] and x['means']=='opened': r['opened']=1
@@ -37,12 +38,14 @@ for r in R:
         elif x['toll']=='part' and not r['toll']: r['pay']='part'
     m=M.get(i)
     if m:
-        r['year']=m.get('year')
+        if 'year' in m: r['year']=m['year']
+        if m.get('opened'): r['opened']=1
         if m.get('pay'): r['pay']=m['pay']
         for k in('a','b'):
             if m.get(k): r[k]=m[k]
         if 'gaps' in m: r['gaps']=m['gaps']
     if i=='US-163': r['year']=1970
+    if i=='US-301': d['toll']=[[a,b] for q,a,b in d['states'] if q=='DE']; r['toll']=round(sum(b-a for a,b in d['toll']),1)
     if i in TOLL:
         r['toll']=TOLL[i]
         if not TOLL[i]: d['toll']=[]
