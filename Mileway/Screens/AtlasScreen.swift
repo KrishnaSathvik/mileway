@@ -106,7 +106,7 @@ struct AtlasScreen: View {
         VStack(spacing: 0) {
             if isSmall { small } else {
                 RoadBand(roads: neighbors, picked: Binding(get: { road.id }, set: { id in if let r = app.road(id) { pick(r, moves: r.miles < 300 || aim != .country) } }))
-                    .padding(.bottom, -14)
+                    .padding(.bottom, -8)
                 details.background(Look.paper)
             }
         }

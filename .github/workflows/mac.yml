@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       mac: { type: string, required: true }
-      # pictures, tests or release
+      # pictures, tests, release, or crash (why doesn't the app stay open?)
       what: { type: string, required: true }
 permissions:
   contents: read
@@ -41,7 +41,7 @@ jobs:
         if: inputs.what != 'release' && !cancelled()
         run: |
           # [plain] in the message builds without speeding the code up, which is quicker to build and easier to debug.
-          fast="SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule"; [[ "$MESSAGE" = *"[plain]"* ]] && fast="SWIFT_OPTIMIZATION_LEVEL=-Onone"
+          fast="SWIFT_OPTIMIZATION_LEVEL=-O SWIFT_COMPILATION_MODE=wholemodule"; [[ "$MESSAGE" = *"[plain]"* && "${{ inputs.what }}" != crash ]] && fast="SWIFT_OPTIMIZATION_LEVEL=-Onone"
           xcodebuild build-for-testing -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
             -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary \
             OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-expression-type-checking=700 -Xfrontend -warn-long-function-bodies=1500' $fast ENABLE_DEBUG_DYLIB=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
@@ -66,6 +66,11 @@ jobs:
         with:
           path: build/SourcePackages
           key: libraries-${{ inputs.mac }}-${{ hashFiles('Mileway.xcodeproj/project.pbxproj') }}
+      - name: Why doesn't it stay open
+        if: inputs.what == 'crash'
+        run: |
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Mileway.app
+          scripts/why.sh "$SIM"
       - name: Pictures of every screen
         if: inputs.what == 'pictures'
         run: |

@@ -22,7 +22,7 @@ jobs:
       - id: list
         env: { MESSAGE: "${{ github.event.head_commit.message }}" }
         run: |
-          what=$(grep -oE '\[(pictures|tests|release)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
+          what=$(grep -oE '\[(pictures|tests|release|crash)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
           [ -n "$what" ] || what="pictures tests release"
           list=$(for w in $what; do for m in macos-15 macos-26; do [[ "$w $m" = "release macos-15" ]] || echo "{\"what\":\"$w\",\"mac\":\"$m\"}"; done; done | paste -sd,)
           echo "list=[$list]" | tee -a "$GITHUB_OUTPUT"

@@ -18,7 +18,7 @@ shot() { # name, light or dark, seconds to wait, launch arguments
   sleep "$wait"
   # A slow Mac may not have drawn the screen yet: an empty one makes a very small file.
   local tries=0
-  while xcrun simctl io "$sim" screenshot "$out/$name.png" >/dev/null 2>&1; (( tries++ < 4 && $(stat -f %z "$out/$name.png" 2>/dev/null || echo 0) < 130000 )); do sleep 4; done
+  while xcrun simctl io "$sim" screenshot "$out/$name.png" >/dev/null 2>&1; (( tries++ < 9 && $(stat -f %z "$out/$name.png" 2>/dev/null || echo 0) < 130000 )); do sleep 4; done
 }
 shot warmup "${LOOK:-light}" 25
 rm -f "$out/warmup.png"

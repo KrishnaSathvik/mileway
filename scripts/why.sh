@@ -1,6 +1,7 @@
 #!/bin/bash
 # The app doesn't stay open: asks the phone's own log, macOS's crash reports and the debugger why. Used on the test Macs.
 sim="$1"; id=com.krishnasathvik.mileway
+xcrun simctl launch "$sim" $id -mwReset YES; sleep 20
 xcrun simctl spawn "$sim" log show --last 3m --style compact --predicate 'eventMessage CONTAINS[c] "mileway" AND (eventMessage CONTAINS[c] "exit" OR eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "watchdog")' 2>/dev/null | grep -E 'RBSProcessExitStatus' | cut -c1-400 | tail -2 | sed 's/^/::error title=log::/'
 python3 "$(dirname "$0")/crash.py" 5
 ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -5
