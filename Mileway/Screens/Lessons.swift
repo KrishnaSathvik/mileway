@@ -289,7 +289,7 @@ private struct ThreeLesson: View {
     @State private var first = 4
     var body: some View {
         let even = first % 2 == 0
-        Say("Take the last two numbers off and you know the family. The first number says what the road does.", lead: true)
+        Say("On an Interstate, the last two numbers name the family. The first number says what the road does.", lead: true)
         HStack(spacing: 18) {
             SignView(RoadSign(family: "i", text: "\(first)70"), height: 92)
             VStack(alignment: .leading, spacing: 6) {
@@ -383,7 +383,7 @@ private struct SplitLesson: View {
         .padding(.top, 16)
         Choice(options: [(false, "Minnesota"), (true, "Texas")], value: $isTexas, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.horizontal, Look.side).padding(.top, 12)
         Say(isTexas ? "I-35W goes through Fort Worth and I-35E goes through Dallas. North of the two cities they meet again, near Denton." : "I-35W goes through Minneapolis and I-35E goes through St. Paul. They meet again north of the two cities.")
-        Say("The letters mean west and east. Other roads once had letters too, but almost all of them got a number of their own.")
+        Say("The letters mean west and east. I-69 has letters too, in the south of Texas. Many other roads once had them, but most got a number of their own.")
         Examples("The four halves", ["I-35W-TX", "I-35E-TX", "I-35W-MN", "I-35E-MN"])
     }
     private func lines(_ ids: [String]) -> [MapLine] {
@@ -434,7 +434,7 @@ private struct ExitLesson: View {
             Text("Slide to drive").font(.small).foregroundStyle(Look.quiet)
         }
         .padding(.horizontal, Look.side).padding(.top, 18)
-        Say("The miles start at zero at the west or south edge of each state. Going east or north the numbers grow. Going west or south they count down to zero, and then a new state begins.")
+        Say("The miles start at zero at the west or south edge of each state, or where the road begins. Going east or north the numbers grow. Going west or south they count down to zero, and then a new state begins.")
         Say("The small green posts beside the road show the same miles. They help when you call for help and have to say where you are.")
         Say("A few states in the Northeast count exits one by one instead: 1, 2, 3. There the number says nothing about the distance. On I-19 in Arizona the numbers were set in kilometers.")
         Examples("See the exits on a road", ["I-70", "I-95", "I-19"]) { $0.route }
@@ -446,7 +446,7 @@ private struct KindsLesson: View {
     var body: some View {
         Say("The shape of the sign tells you who gave the road its number.", lead: true)
         VStack(alignment: .leading, spacing: 24) {
-            row(RoadSign(family: "i", text: "70"), "Interstate", "Built since 1956 to one plan. You get exits instead of corners, and almost never a traffic light.")
+            row(RoadSign(family: "i", text: "70"), "Interstate", "Built to one plan, most of it since 1956. You get exits instead of corners, and almost never a traffic light.")
             row(RoadSign(family: "us", text: "50"), "US highway", "Numbered since 1926. It can be a freeway, a country road or a main street, all on the same day.")
             row(RoadSign(family: "CO", text: "470"), "State highway", "Each state numbers its own. The shape of the sign changes from state to state.")
             row(RoadSign(family: "name", text: "E-470"), "Toll road", "Some have only a name. You pay to use them, and the money pays for the road.")
@@ -475,7 +475,7 @@ private struct WordsLesson: View {
             word("Beltway", "A road that circles a city. People also say loop or ring.")
             word("Spur", "A short road that branches off, leads into a town and ends there.")
             word("Business route", "The old way through the middle of a town, after the main road was moved around it. On an Interstate its sign is green instead of red and blue.")
-            word("Interchange", "The place where two freeways meet and you can change from one to the other without stopping.")
+            word("Interchange", "The place where you get from one road to another by ramps, without crossing traffic. Every exit of a freeway is one.")
             word("Concurrency", "What road experts call it when two or more numbers share the same road. In Mileway we simply say that they share the road.")
         }
         .padding(.horizontal, Look.side).padding(.top, 14)

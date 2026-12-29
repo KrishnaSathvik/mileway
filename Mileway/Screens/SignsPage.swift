@@ -36,12 +36,12 @@ struct SignsPage: View {
                     row(SignView(RoadSign(family: "i", text: "80"), height: 58), "Interstate", "Red and blue. It is part of the national network of freeways.")
                     row(SignView(RoadSign(family: "us", text: "20"), height: 54), "US highway", "Black on white, shaped like a badge. These are the older national roads.")
                     row(SignView(RoadSign(family: "hist", text: "66"), height: 52), "Historic route", "Brown means history, parks and sights. The road is kept because of its past.")
-                    row(BusinessSign(text: "70"), "Business route", "Green, in the shape of an Interstate. It leaves the freeway, goes through the town and comes back.")
+                    row(BusinessSign(text: "70"), "Business route", "Green, in the shape of an Interstate. It leaves the freeway and goes through the town. Most come back to the freeway.")
                     row(TollSign(), "Toll", "You have to pay from here on. Many roads take a picture of your plate and send a bill.")
-                    row(MileSign(mile: 212), "Mile marker", "A small post beside the road. It counts the miles from the state line, so it says exactly where you are.")
+                    row(MileSign(mile: 212), "Mile marker", "A small post beside the road. It counts the miles from the state line, or from where the road begins, so it says exactly where you are.")
 
-                    Heading("Every state has its own").padding(.horizontal, Look.side).padding(.top, 34)
-                    Text("State highways use the state’s own shape. A few examples:").font(.reading).padding(.horizontal, Look.side).padding(.top, 6)
+                    Heading("Signs of the states").padding(.horizontal, Look.side).padding(.top, 34)
+                    Text("Most states picked a shape of their own for their highways. A few use a plain circle. Some examples:").font(.reading).padding(.horizontal, Look.side).padding(.top, 6)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 18) {
                         ForEach(["CA/99", "CO/470", "TX/45", "FL/528", "NY/27", "NJ/42", "OH/8", "GA/400"], id: \.self) { s in
                             let p = s.split(separator: "/").map(String.init)
