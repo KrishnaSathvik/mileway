@@ -6,6 +6,7 @@ public enum Describe {
 
     /// One or two sentences that say what is special about the road.
     public static func lead(_ r: Road, _ d: RoadDetail, _ atlas: Atlas, _ units: Units) -> String {
+        if r.id == "I-695-MD" { return "It goes around Baltimore, with a break since the Key Bridge fell in 2024." }
         if r.isLoop { return "It goes all the way around \(r.place?.name ?? r.stateNames) and ends where it began." }
         var parts: [String] = []
         let big = d.towns.filter { $0.rank == 1 }.map(\.name)
