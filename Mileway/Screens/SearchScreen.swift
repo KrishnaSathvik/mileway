@@ -31,7 +31,7 @@ struct SearchScreen: View {
         }
         .page()
         .onAppear {
-            isTyping = true
+            isTyping = !Launch.isExample
             if Launch.open == "search", let t = Launch.part { text = t.replacingOccurrences(of: "_", with: " "); isTyping = false }
         }
     }

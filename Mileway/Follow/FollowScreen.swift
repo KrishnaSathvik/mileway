@@ -200,11 +200,11 @@ private struct Dashboard: View {
         let u = Settings.shared.units
         VStack(spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(u.upNumber(drive.detail.height(at: drive.calmMile, of: drive.road.miles))).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit()
+                Text(u.upNumber(drive.detail.height(at: drive.calmMile, of: drive.road.miles))).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
                 Text("\(u.upWord) up").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75))
                 Spacer()
                 Text(u == .miles ? "Mile" : "Kilometer").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75))
-                Text(u.number(drive.done.rounded())).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit()
+                Text(u.number(drive.done.rounded())).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
             }
             HillTimeline(drive: drive).frame(height: 104)
             HStack {
@@ -216,13 +216,14 @@ private struct Dashboard: View {
                 Spacer()
                 Button { drive.next(true) } label: { Image(systemName: "forward.end.fill").font(.system(size: 22)).frame(width: 52, height: 50) }.accessibilityLabel("Next stop").accessibilityIdentifier("next-stop")
                 Spacer()
-                Button(action: jump) { Text("Jump").font(.sign(18, .bold)).frame(width: 56, height: 50) }.accessibilityIdentifier("jump")
+                Button(action: jump) { Text("Jump").font(.sign(18, .bold)).lineLimit(1).minimumScaleFactor(0.6).frame(width: 56, height: 50) }.accessibilityIdentifier("jump")
             }
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 4)
         .background { HillTop().fill(Look.night).ignoresSafeArea(edges: .bottom).overlay(alignment: .top) { HillEdge().stroke(.white.opacity(0.9), lineWidth: 2) } }
         .padding(.top, -20)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .buttonStyle(QuietPress())
     }
 }

@@ -22,6 +22,7 @@ struct AtlasScreen: View {
                     summary: "Map of the United States with \(road.title) in green",
                     tapped: { tapped($0) }, moved: { if !isSmall { withAnimation(.snappy) { isSmall = true } } })
                 .ignoresSafeArea(edges: .top)
+            // The letters grow, but not so far that the map is gone. The road's own page has no such limit.
             VStack(spacing: 10) {
                 top
                 if let away { note(away) }
@@ -29,6 +30,7 @@ struct AtlasScreen: View {
                 tools
                 panel
             }
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .page()
         .onAppear { if picked.isEmpty { picked = app.todaysRoad.id } }

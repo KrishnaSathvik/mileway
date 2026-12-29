@@ -197,7 +197,8 @@ struct HereSheet: View {
     }
     private func next(_ d: RoadDetail?, _ mile: Double, _ back: Bool, _ r: Road) -> (road: Road, away: Double)? {
         let all = (d?.meetings ?? []).filter { back ? $0.mile < mile - 0.5 : $0.mile > mile + 0.5 }.compactMap { m in app.road(m.road).map { (road: $0, away: abs(m.mile - mile)) } }
-        return all.filter { $0.road.kind.isInterstate }.min { $0.away < $1.away } ?? all.min { $0.away < $1.away }
+        // An Interstate is the one to know about, unless it is hours away.
+        return all.filter { $0.road.kind.isInterstate && $0.away < 60 }.min { $0.away < $1.away } ?? all.min { $0.away < $1.away }
     }
 
     // MARK: Not on a road

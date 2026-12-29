@@ -297,7 +297,7 @@ struct CityPage: View {
                 HStack(spacing: 10) {
                     Button { if now > 0 { step = now - 1 } } label: { Icon(.back).frame(width: 52, height: 50).foregroundStyle(now > 0 ? Look.greenText : Look.quiet).overlay { RoundedRectangle(cornerRadius: Look.corner).strokeBorder(now > 0 ? Look.greenText : Look.line, lineWidth: 2) } }.disabled(now == 0).accessibilityLabel("The road before")
                     if now + 1 < city.steps.count {
-                        Button { step = now + 1 } label: { HStack { Text("Next: \(app.road(city.steps[now + 1].road)?.short ?? "")"); Spacer(); Icon(.next, size: 20) } }.buttonStyle(MainButton()).accessibilityIdentifier("next-road")
+                        Button { step = now + 1 } label: { HStack { Text("Next: \(app.road(city.steps[now + 1].road)?.short ?? "")").lineLimit(1).minimumScaleFactor(0.7); Spacer(); Icon(.next, size: 20) } }.buttonStyle(MainButton()).accessibilityIdentifier("next-road")
                     } else if let r {
                         Button("Open \(r.short)") { app.open(.road(r.id)) }.buttonStyle(MainButton())
                     }

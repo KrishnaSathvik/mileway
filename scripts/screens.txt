@@ -46,5 +46,5 @@
 45-passport-mark 7 passport -mwExample YES -mwAt mark
 46-poster 8 poster -mwPart I-70
 47-settings 6 settings
-48-offline 10 map -mwAt W104.95,39.75,11.4 -mwOffline YES
+48-offline 10 map -mwAt W104.95,39.74,10.3 -mwOffline YES
 49-town 9 town -mwPart St._Louis

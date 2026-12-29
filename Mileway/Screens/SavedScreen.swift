@@ -137,7 +137,7 @@ private struct PassportStrip: View {
         .accessibilityElement(children: .combine)
     }
     private func figure(_ n: Int, _ word: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 7) { Text("\(n)").font(.sign(34, .heavy, relativeTo: .largeTitle)); Text(word).font(.sign(17, .medium)) }
+        HStack(alignment: .firstTextBaseline, spacing: 7) { Text("\(n)").font(.sign(34, .heavy, relativeTo: .largeTitle)); Text(word).font(.sign(17, .medium)).lineLimit(1).minimumScaleFactor(0.6) }
     }
 }
 

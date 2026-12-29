@@ -21,7 +21,7 @@ struct SettingsScreen: View {
 
                     title("What stays on this iPhone")
                     Text("Everything you save, your lists and your passport stay on this iPhone. There is no account, and nobody else can see them. If you delete the app, they are gone.").font(.reading).lineSpacing(3)
-                    Text("All the roads work without a connection. Only the smallest streets and the satellite pictures come from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
+                    Text("All the roads work without a connection. The smallest streets, the satellite pictures and the mountains in Follow the road come from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
                     Text("Your location is used only while you ask what road you are on. It is never stored or sent.").font(.reading).lineSpacing(3).padding(.top, 10)
 
                     Button { showsThanks = true } label: { HStack { Text("Where the facts and maps come from").font(.strong); Spacer(); Icon(.next, size: 18).foregroundStyle(Look.quiet) }.foregroundStyle(Look.ink).frame(minHeight: 54) }.buttonStyle(QuietPress()).padding(.top, 24).accessibilityIdentifier("thanks")
