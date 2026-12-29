@@ -68,7 +68,7 @@ private struct BandArt: View, Animatable {
 
     var body: some View {
         GeometryReader { box in
-            let w = box.size.width, middle = Self.radius - Self.width / 2, cy = Self.radius + 3
+            let w: Double = box.size.width, middle: Double = Self.radius - Self.width / 2, cy: Double = Self.radius + 3
             ZStack {
                 Canvas { c, size in
                     let ring = Path { $0.addArc(center: CGPoint(x: w / 2, y: cy), radius: middle, startAngle: .degrees(-110), endAngle: .degrees(-70), clockwise: false) }
@@ -81,19 +81,30 @@ private struct BandArt: View, Animatable {
                     c.stroke(ring, with: .color(Look.asphalt), lineWidth: Self.width)
                     // Paint between the signs.
                     for i in range where i < roads.count - 1 {
-                        let a = (Double(i) + 0.5 - position) * gap / middle, near = min(abs(a) * middle / gap, 1)
-                        let push = (1 - near) * 0.09 * (a >= 0 ? 1 : -1) * gap / middle * (abs(a) < 0.001 ? 0 : 1), t = a + push
-                        let p = CGPoint(x: w / 2 + middle * sin(t), y: cy - middle * cos(t)), d = CGPoint(x: 7 * cos(t), y: 7 * sin(t))
-                        c.stroke(Path { $0.move(to: CGPoint(x: p.x - d.x, y: p.y - d.y)); $0.addLine(to: CGPoint(x: p.x + d.x, y: p.y + d.y)) }, with: .color(.white), lineWidth: 3)
+                        let a: Double = (Double(i) + 0.5 - position) * gap / middle
+                        let near: Double = min(abs(a) * middle / gap, 1)
+                        let side: Double = abs(a) < 0.001 ? 0 : (a > 0 ? 1 : -1)
+                        let t: Double = a + (1 - near) * 0.09 * side * gap / middle
+                        let px: Double = w / 2 + middle * sin(t), py: Double = cy - middle * cos(t)
+                        let dx: Double = 7 * cos(t), dy: Double = 7 * sin(t)
+                        var dash = Path()
+                        dash.move(to: CGPoint(x: px - dx, y: py - dy))
+                        dash.addLine(to: CGPoint(x: px + dx, y: py + dy))
+                        c.stroke(dash, with: .color(.white), lineWidth: 3)
                     }
                 }
                 ForEach(range, id: \.self) { i in
-                    let away = Double(i) - position, a = away * gap / middle, big = max(0, 1 - abs(away))
-                    let size = 37 + 26 * big
+                    let away: Double = Double(i) - position
+                    let a: Double = away * gap / middle
+                    let big: Double = max(0, 1 - abs(away))
+                    let wide: Double = min(1, 1.25 / Double(SignArt.shape(roads[i].sign)))
+                    let grown: Double = (37 + 26 * big) / 63 * wide
+                    let x: Double = w / 2 + middle * sin(a)
+                    let y: Double = cy - middle * cos(a)
                     SignView(roads[i], height: 63)
-                        .scaleEffect(size / 63 * min(1, 1.25 / Double(SignArt.shape(roads[i].sign))))
+                        .scaleEffect(grown)
                         .rotationEffect(.radians(a))
-                        .position(x: w / 2 + middle * sin(a), y: cy - middle * cos(a))
+                        .position(x: x, y: y)
                         .onTapGesture { tap(i) }
                 }
             }

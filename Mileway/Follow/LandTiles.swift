@@ -50,7 +50,9 @@ final class LandTile: @unchecked Sendable {
         var ink = [UInt8](repeating: 0, count: 256 * 256)
         for y in 0..<256 { for x in 0..<256 {
             let s = light[(y + edge) * side + x + edge]
-            ink[y * 256 + x] = UInt8(min(max(0.065 + (s < 0 ? 1 - exp(1.7 * s) : -0.45 * s), 0.01), 0.9) * 255)
+            let dark: Float = s < 0 ? 1 - exp(1.7 * s) : -0.45 * s
+            let tone: Float = min(max(0.065 + dark, 0.01), 0.9)
+            ink[y * 256 + x] = UInt8(tone * 255)
         } }
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: 256, height: 256, mipmapped: true)
         d.usage = .shaderRead
@@ -61,7 +63,11 @@ final class LandTile: @unchecked Sendable {
             guard w > 1 else { break }
             let half = w / 2
             var next = [UInt8](repeating: 0, count: half * half)
-            for y in 0..<half { for x in 0..<half { next[y * half + x] = UInt8((Int(now[2 * y * w + 2 * x]) + Int(now[2 * y * w + 2 * x + 1]) + Int(now[(2 * y + 1) * w + 2 * x]) + Int(now[(2 * y + 1) * w + 2 * x + 1])) / 4) } }
+            for y in 0..<half { for x in 0..<half {
+                let one = 2 * y * w + 2 * x, two = one + w
+                let upper = Int(now[one]) + Int(now[one + 1]), lower = Int(now[two]) + Int(now[two + 1])
+                next[y * half + x] = UInt8((upper + lower) / 4)
+            } }
             (now, w, level) = (next, half, level + 1)
         }
         let p = buffer.contents().bindMemory(to: Float.self, capacity: (across + 1) * (across + 1))
