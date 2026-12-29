@@ -44,8 +44,8 @@ public final class WayFinder: @unchecked Sendable {
         var found: [Way] = []
         func add(_ w: Way?) {
             guard let w, !w.legs.isEmpty, w.miles < straight * 2.1 + 40 else { return }
-            let main = Set(w.legs.filter { $0.miles > w.miles * 0.12 }.map(\.road.id))
-            guard !found.contains(where: { Set($0.legs.filter { l in l.miles > $0.miles * 0.12 }.map(\.road.id)) == main }) else { return }
+            func main(_ w: Way) -> Set<String> { Set(w.legs.filter { $0.miles > w.miles * 0.12 }.map(\.road.id)) }
+            guard !found.contains(where: { main($0) == main(w) }) else { return }
             found.append(w)
         }
         let best = search(a, b, without: [], slow: 1.28)

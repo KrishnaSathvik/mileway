@@ -92,7 +92,7 @@ actor Heights {
         defer { loading[tile] = nil }
         let m = try await task.value
         recent.append((tile, m))
-        if recent.count > 90 { recent.removeFirst(recent.count - 90) }
+        if recent.count > 140 { recent.removeFirst(recent.count - 140) }
         return m
     }
 
@@ -143,7 +143,7 @@ enum Hills {
     }
 
     /// The square with a strip of each neighbor, so that the shading has no seams.
-    private static func withEdge(_ tile: HeightTile) async throws -> ([Float], Int) {
+    static func withEdge(_ tile: HeightTile) async throws -> ([Float], Int) {
         let size = 256, side = size + 2 * edge
         var parts: [Int: [Float]] = [:]
         try await withThrowingTaskGroup(of: (Int, [Float]?).self) { group in
@@ -167,10 +167,20 @@ enum Hills {
         return (h, side)
     }
 
-    /// How much ink goes on each spot, 0 to 1. Light comes from the northwest, at three sizes of detail.
+    /// How much ink goes on each spot, 0 to 1.
     static func ink(_ h: [Float], side: Int, metersPerPixel: Float, stretch: Float, blur: Float) -> [Float] {
+        var shade = light(h, side: side, metersPerPixel: metersPerPixel, stretch: stretch, parts: [(0.7 * blur, 1, 0.58), (4 * blur, 1.5, 0.34), (14 * blur, 2.2, 0.22)])
+        for i in shade.indices {
+            let s = shade[i]
+            shade[i] = min(max(0.045 + 0.05 * min(h[i] / 3000, 1) + (s < 0 ? 1 - exp(s * 1.55) : -s * 0.35), 0), 0.86)
+        }
+        return shade
+    }
+
+    /// Light from the northwest at several sizes of detail: how much to smooth, how much to stretch, and its share.
+    static func light(_ h: [Float], side: Int, metersPerPixel: Float, stretch: Float, parts: [(Float, Float, Float)]) -> [Float] {
         var shade = [Float](repeating: 0, count: side * side)
-        for (sigma, more, share) in [(0.7 * blur, 1, 0.58), (4 * blur, 1.5, 0.34), (14 * blur, 2.2, 0.22)] as [(Float, Float, Float)] {
+        for (sigma, more, share) in parts {
             let s = smooth(h, side: side, sigma: sigma), k = stretch * more / metersPerPixel
             s.withUnsafeBufferPointer { s in
                 for y in 0..<side {
@@ -182,10 +192,6 @@ enum Hills {
                     }
                 }
             }
-        }
-        for i in shade.indices {
-            let s = shade[i]
-            shade[i] = min(max(0.045 + 0.05 * min(h[i] / 3000, 1) + (s < 0 ? 1 - exp(s * 1.55) : -s * 0.35), 0), 0.86)
         }
         return shade
     }

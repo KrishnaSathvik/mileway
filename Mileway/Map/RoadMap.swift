@@ -21,6 +21,8 @@ struct MapMark: Hashable {
     var at: Coordinate
     var kind: Kind = .stop
     var text = ""
+    /// Shows a road sign instead of a dot.
+    var sign: RoadSign?
 }
 
 /// What the map should show. A new `turn` moves the camera again, even to the same spot.
@@ -191,7 +193,7 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
         source.shape = MLNShapeCollectionFeature(shapes: now.marks.map { mark in
             let f = MLNPointFeature()
             f.coordinate = CLLocationCoordinate2D(latitude: mark.at.lat, longitude: mark.at.lon)
-            f.attributes = ["image": "mark-" + mark.kind.rawValue, "text": mark.text, "size": 1]
+            f.attributes = ["image": mark.sign?.id ?? "mark-" + mark.kind.rawValue, "text": mark.text, "size": mark.sign == nil ? 1 : mark.kind == .big ? 1.3 : 0.95]
             return f
         })
     }
