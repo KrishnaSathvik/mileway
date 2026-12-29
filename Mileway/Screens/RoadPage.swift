@@ -210,7 +210,7 @@ struct OverviewPart: View {
             Fact("Length", u.text(road.miles))
             if !road.isLoop { Fact(road.isEastWest ? "West end" : "South end", road.start?.full ?? ""); Fact(road.isEastWest ? "East end" : "North end", road.end?.full ?? "") }
             Fact("Kind of road", road.kind.label)
-            Fact("Time at a steady speed", Describe.hours(road.miles, road.kind))
+            Fact("Driving time, no stops", Describe.hours(road.miles, road.kind))
             if road.kind.isInterstate || road.kind == .toll { Fact("Where you pay", road.tollMiles < 1 ? "No tolls along the way" : road.tollMiles > road.miles * 0.95 ? "The whole way" : "About \(u.text(road.tollMiles.rounded())) of it") }
             let names = detail.names.prefix(3).filter { $0.name != road.title }.map(\.name)
             if !names.isEmpty { Fact("Also called", names.joined(separator: "\n")) }
