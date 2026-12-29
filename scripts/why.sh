@@ -10,3 +10,12 @@ for n in $(seq 24); do sleep 5; kill -0 $d 2>/dev/null || break; done
 kill $d 2>/dev/null
 grep -vE '^$' why.log | tail -75 | cut -c1-420
 grep -E 'stop reason|frame #|Fatal|exited' why.log | cut -c1-330 | head -44 | paste -sd'~' - | sed 's/~/ %0A /g; s/^/::error title=debugger::/'
+
+# Which part of the map's look does it? Opens the app without some parts and sees whether it stays open.
+says=""
+for out in none symbol line raster fill near-hills streets signs marks own symbol,line,raster,fill,background; do
+  xcrun simctl terminate "$sim" $id 2>/dev/null
+  xcrun simctl launch "$sim" $id -mwReset YES -mwWithout $out > /dev/null; sleep 9
+  xcrun simctl spawn "$sim" launchctl list | grep -q mileway && says="$says $out:open" || says="$says $out:closed"
+done
+echo "::error title=parts::$says"
