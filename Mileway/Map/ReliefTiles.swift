@@ -22,27 +22,50 @@ final class ReliefTiles: URLProtocol, @unchecked Sendable {
     override class func canInit(with request: URLRequest) -> Bool { request.url?.host == host }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
+    /// The map may stop asking at any moment. Answers go out on the thread that asked, and not after it has stopped.
+    private var asker: Thread?
+    private var hasStopped = false
+
     override func startLoading() {
         guard let url = request.url, case let p = url.deletingPathExtension().pathComponents, p.count == 4, let z = Int(p[1]), let x = Int(p[2]), let y = Int(p[3]) else {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL))
             return
         }
+        asker = Thread.current
         work = Task.detached(priority: .userInitiated) { [self] in
+            let answer: Answer
             do {
                 let picture = try await Hills.picture(HeightTile(z: z, x: x, y: y))
-                try Task.checkCancellation()
-                let answer = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "image/jpeg", "Cache-Control": "max-age=2592000", "Content-Length": "\(picture.count)"])!
-                client?.urlProtocol(self, didReceive: answer, cacheStoragePolicy: .notAllowed)
-                client?.urlProtocol(self, didLoad: picture)
-                client?.urlProtocolDidFinishLoading(self)
-            } catch is CancellationError {
-            } catch {
-                client?.urlProtocol(self, didFailWithError: error)
-            }
+                answer = Answer(url: url, picture: picture, error: nil)
+            } catch { answer = Answer(url: url, picture: nil, error: error) }
+            guard !Task.isCancelled else { return }
+            hand(over: answer)
         }
     }
 
-    override func stopLoading() { work?.cancel() }
+    private func hand(over answer: Answer) {
+        guard let asker else { return }
+        perform(#selector(finish(_:)), on: asker, with: answer, waitUntilDone: false)
+    }
+
+    @objc private func finish(_ answer: Answer) {
+        guard !hasStopped else { return }
+        if let picture = answer.picture {
+            let reply = HTTPURLResponse(url: answer.url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "image/jpeg", "Cache-Control": "max-age=2592000", "Content-Length": "\(picture.count)"])!
+            client?.urlProtocol(self, didReceive: reply, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: picture)
+            client?.urlProtocolDidFinishLoading(self)
+        } else if !(answer.error is CancellationError) {
+            client?.urlProtocol(self, didFailWithError: answer.error ?? URLError(.unknown))
+        }
+    }
+
+    override func stopLoading() { hasStopped = true; work?.cancel() }
+
+    private final class Answer: NSObject {
+        let url: URL, picture: Data?, error: Error?
+        init(url: URL, picture: Data?, error: Error?) { (self.url, self.picture, self.error) = (url, picture, error) }
+    }
 }
 
 struct HeightTile: Hashable, Sendable {

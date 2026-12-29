@@ -9,11 +9,13 @@ permissions:
 jobs:
   look:
     if: contains(github.event.head_commit.message, '[only intel]') || contains(github.event.head_commit.message, '[intel tests]')
+    concurrency: { group: intel-look, cancel-in-progress: true }
     uses: ./.github/workflows/mac.yml
     with: { mac: macos-15-intel, what: tests }
   pictures:
     if: contains(github.event.head_commit.message, '[intel pictures]')
     strategy: { fail-fast: false, matrix: { part: [pictures-light, pictures-dark] } }
+    concurrency: { group: "intel-${{ matrix.part }}", cancel-in-progress: true }
     uses: ./.github/workflows/mac.yml
     with: { mac: macos-15-intel, what: "${{ matrix.part }}" }
   release:
@@ -27,5 +29,6 @@ jobs:
     with: { mac: macos-15-intel, what: "${{ matrix.part }}" }
   pace:
     if: contains(github.event.head_commit.message, '[intel pace]')
+    concurrency: { group: intel-pace, cancel-in-progress: true }
     uses: ./.github/workflows/mac.yml
     with: { mac: macos-15-intel, what: audit-pace }
