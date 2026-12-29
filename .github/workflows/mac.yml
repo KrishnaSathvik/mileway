@@ -1,0 +1,91 @@
+name: One Mac
+# Builds, tests and takes pictures on one kind of Mac. Called by ios.yml.
+on:
+  workflow_call:
+    inputs:
+      mac: { type: string, required: true }
+      # pictures, tests or release
+      what: { type: string, required: true }
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 100
+    env:
+      MESSAGE: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libraries that were built before
+        uses: actions/cache/restore@v4
+        with:
+          path: build
+          key: build-${{ inputs.mac }}-${{ github.sha }}
+          restore-keys: build-${{ inputs.mac }}-
+      - name: Use Xcode 26 and start an iPhone 16 simulator
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')
+          sim=$(xcrun simctl create Mileway com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$runtime")
+          echo "SIM=$sim" >> "$GITHUB_ENV"
+          xcrun simctl boot "$sim"
+      - name: Test the data and the maths
+        if: inputs.what == 'tests' && !contains(github.event.head_commit.message, '[only ')
+        run: set -o pipefail; swift test --package-path Packages/MilewayKit 2>&1 | grep -vE '^\[|◇' | tail -90
+      - name: Build
+        if: inputs.what != 'release'
+        run: |
+          xcodebuild build-for-testing -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
+            -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES -showBuildTimingSummary \
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-expression-type-checking=700 -Xfrontend -warn-long-function-bodies=1500' SWIFT_OPTIMIZATION_LEVEL=-O CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" -A3 build.log | grep -vE '^--$' | awk '!seen[$0]++' | head -400; grep -E "warning:.*(actor|isolat|Sendable)" build.log | sort -u | head -5; exit 1; }
+          sed -n '/Build Timing Summary/,$p' build.log | head -12
+          grep -E "/mileway/(Mileway|Packages).*warning:" build.log | sort -u | head -30 || true
+          xcrun simctl bootstatus "$SIM" -b > /dev/null
+      - name: Build it the way it goes to TestFlight, without signing
+        if: inputs.what == 'release'
+        run: |
+          xcodebuild archive -project Mileway.xcodeproj -scheme Mileway -configuration Release -destination "generic/platform=iOS" \
+            -archivePath release/Mileway -derivedDataPath build-release CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:" -A3 build.log | awk '!seen[$0]++' | head -100; exit 1; }
+          app=release/Mileway.xcarchive/Products/Applications/Mileway.app
+          du -sh $app; du -sh $app/* | sort -h | tail -12
+          plutil -p $app/Info.plist
+          ls $app/PrivacyInfo.xcprivacy
+          # Test switches must not be in the app people get.
+          ! strings $app/Mileway | grep -E '^mw(Reset|Open|Example|Offline|Denied|At)$'
+      - uses: actions/cache/save@v4
+        if: always() && inputs.what != 'release'
+        with:
+          path: build
+          key: build-${{ inputs.mac }}-${{ github.sha }}
+      - name: Pictures of every screen
+        if: inputs.what == 'pictures'
+        run: |
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          app=build/Build/Products/Debug-iphonesimulator/Mileway.app
+          other=$(xcrun simctl create MilewayDark com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')")
+          xcrun simctl bootstatus "$other" -b > /dev/null
+          LOOK=dark scripts/screenshots.sh $app shots-dark "$other" "$only" & dark=$!
+          LOOK=light scripts/screenshots.sh $app shots "$SIM" "$only"
+          wait $dark
+          mv shots-dark/*.png shots/ || true
+          xcrun simctl delete "$other"
+          xcrun simctl spawn "$SIM" log show --last 10m --predicate 'process == "Mileway" AND messageType >= 16' --style compact | tail -40 > shots/log.txt || true
+          cp Mileway.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved shots/
+      - name: Pictures as text, for reading them from the log
+        if: inputs.what == 'pictures'
+        run: |
+          cd shots
+          for f in *.png; do sips -s format jpeg -s formatOptions 80 "$f" --out "${f%.png}.jpg" > /dev/null; done
+          tar -cf - *.jpg log.txt Package.resolved | base64 -b 3000 | sed 's/^/SHOT:/'
+      - uses: actions/upload-artifact@v4
+        if: inputs.what == 'pictures'
+        with: { name: "shots-${{ inputs.mac }}", path: shots }
+      - name: Walk through the app as a new user
+        if: inputs.what == 'tests'
+        run: |
+          set -o pipefail
+          only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
+          xcodebuild test-without-building -project Mileway.xcodeproj -scheme Mileway -destination "id=$SIM" \
+            ${only:+-only-testing:MilewayUITests/WalkTests/$only -test-iterations 4} -derivedDataPath build 2>&1 | grep -E "Test Case|error|XCTAssert|Executed|Typed" | tail -60

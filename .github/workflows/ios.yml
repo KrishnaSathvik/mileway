@@ -1,0 +1,50 @@
+name: iOS
+on:
+  push:
+    branches: ["claude/**", "main"]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+concurrency:
+  # New pictures don't stop tests that are still running, and the other way around.
+  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[pictures]') && 'pictures' || 'tests' }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+# GitHub's Macs are often busy, and a job that waits 15 minutes is dropped. So the work is asked for on two kinds
+# of Mac, and once more a while later when neither has begun. One of each is enough.
+# [pictures], [tests] or [release] in the commit message does only that. [only name|name] takes just the pictures whose names fit.
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.list.outputs.list }}" }
+    steps:
+      - id: list
+        env: { MESSAGE: "${{ github.event.head_commit.message }}" }
+        run: |
+          what=$(grep -oE '\[(pictures|tests|release)\]' <<< "$MESSAGE" | tr -d '[]' | sort -u || true)
+          [ -n "$what" ] || what="pictures tests release"
+          list=$(for w in $what; do for m in macos-15 macos-26; do [[ "$w $m" = "release macos-15" ]] || echo "{\"what\":\"$w\",\"mac\":\"$m\"}"; done; done | paste -sd,)
+          echo "list=[$list]" | tee -a "$GITHUB_OUTPUT"
+  first:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { job: "${{ fromJSON(needs.plan.outputs.list) }}" } }
+    uses: ./.github/workflows/mac.yml
+    with: { mac: "${{ matrix.job.mac }}", what: "${{ matrix.job.what }}" }
+  wait:
+    needs: plan
+    runs-on: ubuntu-latest
+    outputs: { again: "${{ steps.look.outputs.again }}" }
+    steps:
+      - id: look
+        env: { GH_TOKEN: "${{ github.token }}", LIST: "${{ needs.plan.outputs.list }}" }
+        run: |
+          sleep 780
+          begun=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=50" --jq '[.jobs[]|select((.name|startswith("first")) and .status!="queued" and .conclusion!="cancelled")|.name|capture("\\((?<w>[a-z]+)")|.w]|unique')
+          echo "again=$(jq -c --argjson b "$begun" 'map(select(.what as $w | $b | index($w) | not))' <<< "$LIST")" | tee -a "$GITHUB_OUTPUT"
+  second:
+    needs: wait
+    if: needs.wait.outputs.again != '[]'
+    strategy: { fail-fast: false, matrix: { job: "${{ fromJSON(needs.wait.outputs.again) }}" } }
+    uses: ./.github/workflows/mac.yml
+    with: { mac: "${{ matrix.job.mac }}", what: "${{ matrix.job.what }}" }

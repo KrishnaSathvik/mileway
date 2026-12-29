@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Overpass-Regular.ttf</string>
+		<string>Overpass-Medium.ttf</string>
+		<string>Overpass-SemiBold.ttf</string>
+		<string>Overpass-Bold.ttf</string>
+		<string>Overpass-ExtraBold.ttf</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Mileway looks up which highway you are on and what lies ahead. Your location stays on this iPhone.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Mileway saves the poster you made to your photos.</string>
+</dict>
+</plist>

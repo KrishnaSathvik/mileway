@@ -1,0 +1,5 @@
+atlas 9 atlas -mwPart I-70
+atlas-west 9 atlas -mwPart I-5
+map-denver 14 map -mwAt -105,39.75,9.2
+map-rockies 14 map -mwAt -106.3,39.6,8
+map-exits 14 map -mwAt -104.99,39.78,12
