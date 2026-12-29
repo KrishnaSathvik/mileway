@@ -40,7 +40,7 @@ pictures load while you look at them. Without a connection the app still opens, 
 
 **Hills:** Terrain Tiles on AWS, printed in one green ink. The same data gives the climb of each road and the mountains in 3D.
 
-**Follow the Road in 3D: SceneKit**, which comes with iOS. Mountains are built on the phone from the height data. In the first
+**Follow the Road in 3D: Metal**, which comes with iOS. Mountains are built on the phone from the height data. In the first
 drawing they were too smooth and the road stopped. Three changes fix that: finer heights, shading computed from heights twice as fine
 as the shape itself, and a road that is laid over the land all the way to the horizon.
 

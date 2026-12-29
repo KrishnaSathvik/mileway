@@ -13,7 +13,7 @@ struct AtlasScreen: View {
     @State private var isBare = false
     @State private var sheet: Sheet?
     @State private var bottom: CGFloat = 330
-    private enum Sheet: String, Identifiable { case layers, here, settings; var id: String { rawValue } }
+    private enum Sheet: String, Identifiable { case layers, here, settings, thanks; var id: String { rawValue } }
 
     private var road: Road { app.road(picked) ?? app.todaysRoad }
     private var settings: Settings { .shared }
@@ -31,6 +31,7 @@ struct AtlasScreen: View {
             VStack(spacing: 10) {
                 top
                 if let away { note(away) }
+                credit
                 Spacer()
                 tools
                 if showsHint { hint.transition(.opacity) }
@@ -50,6 +51,7 @@ struct AtlasScreen: View {
                 isSmall = true
             }
             case .settings: SettingsScreen()
+            case .thanks: ThanksPage()
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .showOnAtlas)) { note in
@@ -63,6 +65,7 @@ struct AtlasScreen: View {
             if Launch.open == "layers" { sheet = .layers }
             if Launch.open == "here" { sheet = .here }
             if Launch.open == "settings" { sheet = .settings }
+            if Launch.open == "thanks" { sheet = .thanks }
             if Launch.open == "map", let t = Launch.at?.split(separator: ",").compactMap({ Double($0) }), t.count == 3 {
                 isSmall = true
                 aim = MapAim(aim: .spot(Coordinate(lon: t[0], lat: t[1]), zoom: t[2]), turn: 1)
@@ -111,6 +114,16 @@ struct AtlasScreen: View {
                 .buttonStyle(QuietPress()).accessibilityLabel("Settings").accessibilityIdentifier("settings")
         }
         .padding(.horizontal, 16).padding(.top, 8)
+    }
+
+    /// The people who drew the roads ask to be named on the map itself.
+    private var credit: some View {
+        Button { sheet = .thanks } label: {
+            Text("© OpenStreetMap, OpenMapTiles").font(.fixedSign(11)).foregroundStyle(Look.ink)
+                .padding(.horizontal, 7).padding(.vertical, 3).background(Look.paper.opacity(0.75), in: .capsule)
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing).padding(.trailing, 16).padding(.top, -4)
+        .accessibilityLabel("Where the map comes from").accessibilityIdentifier("credit")
     }
 
     private var tools: some View {

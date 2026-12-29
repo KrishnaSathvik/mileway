@@ -48,27 +48,30 @@ struct SettingsScreen: View {
 /// Credits, in the words their owners ask for.
 struct ThanksPage: View {
     @Environment(\.openURL) private var openURL
+    @State private var showsTexts = false
     var body: some View {
         VStack(spacing: 0) {
             SheetTop("Where it comes from")
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Mileway is made with public data and with the work of many people who share theirs. Thank you.").font(.lead).lineSpacing(3).padding(.top, 12).padding(.bottom, 8)
-                    item("Roads, towns, exits and parks", "© OpenStreetMap contributors, through Overture Maps. Open Database License.", "https://www.openstreetmap.org/copyright")
+                    item("Roads, towns, exits and parks", "© OpenStreetMap contributors, through Overture Maps. Open Database License, which also covers the road data in this app.", "https://www.openstreetmap.org/copyright")
                     item("Official lengths and history", "The logs of the Federal Highway Administration and AASHTO, and Wikipedia articles, read in December 2026. Each road’s History page names its sources.", "https://en.wikipedia.org/wiki/Interstate_Highway_System")
-                    item("Hills and mountains", "Terrain Tiles on AWS, made from USGS 3DEP and SRTM heights, among others.", "https://registry.opendata.aws/terrain-tiles/")
+                    item("Hills and mountains", "Terrain Tiles on AWS. United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. ETOPO1: U.S. National Oceanic and Atmospheric Administration. Canada: contains information under the Open Government Licence, Canada. Mexico: INEGI, Continental relief, 2016.", "https://registry.opendata.aws/terrain-tiles/")
                     item("Coasts, lakes and country shapes", "Natural Earth, public domain, and Overture Maps.", "https://www.naturalearthdata.com")
                     item("Small streets when you zoom in", "OpenFreeMap, © OpenMapTiles, data from OpenStreetMap.", "https://openfreemap.org")
-                    item("Satellite pictures", "USGS The National Map, public domain.", "https://www.usgs.gov/programs/national-geospatial-program/national-map")
+                    item("Satellite pictures", "Map services and data available from U.S. Geological Survey, National Geospatial Program.", "https://www.usgs.gov/programs/national-geospatial-program/national-map")
                     item("The map engine", "MapLibre Native, BSD license.", "https://maplibre.org")
                     item("The lettering", "Overpass, by Delve Withrington and others, SIL Open Font License. Changed slightly for Mileway.", "https://overpassfont.org")
                     item("The shapes of the signs", "OpenStreetMap Americana, given to the public domain.", "https://github.com/osm-americana/openstreetmap-americana")
+                    Button { showsTexts = true } label: { HStack { Text("Licenses, word for word").font(.strong); Spacer(); Icon(.next, size: 18).foregroundStyle(Look.quiet) }.foregroundStyle(Look.ink).frame(minHeight: 54) }.buttonStyle(QuietPress())
                     Text("Mileway is not made by a highway department. Roads change, so go by the signs you see, not by the app, and never look at it while you drive.").font(.reading).foregroundStyle(Look.quiet).lineSpacing(3).padding(.top, 22)
                 }
                 .padding(.horizontal, Look.side).padding(.bottom, 40)
             }
         }
         .page()
+        .sheet(isPresented: $showsTexts) { LicensesPage() }
     }
     private func item(_ name: String, _ text: String, _ url: String) -> some View {
         VStack(spacing: 0) {
@@ -83,6 +86,20 @@ struct ThanksPage: View {
             .buttonStyle(QuietPress())
             Rule()
         }
+    }
+}
+
+/// The license texts that have to come with the app.
+private struct LicensesPage: View {
+    private static let texts = Bundle.main.url(forResource: "Licenses", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) }?.components(separatedBy: "\n\n") ?? []
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetTop("Licenses")
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 12) { ForEach(Self.texts.indices, id: \.self) { Text(Self.texts[$0]).font(.small) } }.padding(.horizontal, Look.side).padding(.vertical, 16)
+            }
+        }
+        .page()
     }
 }
 

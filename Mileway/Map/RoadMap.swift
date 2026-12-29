@@ -97,7 +97,7 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
         map = MLNMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 600), styleURL: MapStyle.empty)
         super.init(frame: frame)
         map.logoView.isHidden = true
-        map.attributionButton.isHidden = true // Sources and thanks have their own page in Settings, and the map carries a short credit.
+        map.attributionButton.isHidden = true // Sources and thanks have their own page in Settings, and the Atlas carries a short credit.
         map.compassView.isHidden = true
         map.allowsRotating = false
         map.allowsTilting = false

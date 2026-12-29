@@ -13,7 +13,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Mileway looks up which highway you are on and what lies ahead. Your location stays on this iPhone.</string>
+	<string>Mileway looks up which highway you are on and what lies ahead. It doesn’t keep your location or pass it on.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Mileway saves the poster you made to your photos.</string>
 </dict>

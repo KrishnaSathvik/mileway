@@ -2,16 +2,16 @@
 
 879 roads ship inside the app. They were built in December 2026 with the scripts in `scripts/data/`.
 
-| Kind | Roads | Length from the official log | Length measured on the map |
+| Kind | Roads | Published length | Length measured on the map |
 |---|---|---|---|
-| Main Interstates | 82 | 66 | 16 |
-| City Interstates (three digits, and Hawaii's H-201) | 240 | 98 | 142 |
+| Main Interstates | 82 | 73 | 9 |
+| City Interstates (three digits, and Hawaii's H-201) | 240 | 224 | 16 |
 | US highways | 208 | 160 | 48 |
 | State freeways and expressways | 311 | 0 | 311 |
 | Toll roads | 21 | 0 | 21 |
 | Scenic roads and old Route 66 | 17 | 0 | 17 |
 
-An official length is used only when the measured line agrees with it within 2 percent. Otherwise the road was extended, cut or moved since the log was made, or the log and the map disagree about where it ends, and the app shows the measured length.
+On December 29, 2026 the length, both ends, the direction, the tolls and the year of all 240 three-digit Interstates were compared with their own articles and corrected (`checked.json`, `shape.py`, `facts.py`). For other roads an official length is used only when the measured line agrees with it within 2 percent.
 
 ## Lines, exits, towns, tolls
 
@@ -29,14 +29,14 @@ Interstates with even numbers run west to east and odd ones south to north, and 
 
 ## Written parts
 
-- History: 128 roads have a written past: 80 of the 82 main Interstates, 22 US highways and 26 other roads, most of them with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
-- Cities: 56 metro areas. Denver and Kansas City were written by hand. The others are built by rules from the map: which side of the city a road is on, where it goes on to, what it joins (`cities.py`).
+- History: 128 roads have a written past: 80 of the 82 main Interstates, 22 US highways and 26 other roads, most of them with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they got their number, or the year their first part opened. Other roads show what their number says and nothing else.
+- Cities: 56 metro areas, all written by hand (`citytext.txt`, built with `citytext.py`), each statement compared with the road's article.
 - Collections and the time machine: `collect.py` and `moments.py`, each moment with its source.
 - Number rules: the Interstate and US highway articles on Wikipedia, which cite AASHTO.
 
 ## Known gaps
 
-- I-695 around Baltimore stops at the Key Bridge, which fell in 2024.
+- I-695 around Baltimore is drawn as a full ring. The Key Bridge, which fell in 2024, is being built again.
 - Interstates that are still being built (I-69, I-49, I-11, I-14, I-42, I-57, I-87 in North Carolina) are drawn as they are signed today, in pieces.
 - Exit lists depend on what mappers have entered. A few exits have no name or no number.
 - State sign shapes: California, Colorado and the round ones are drawn like the real sign. The others use one simple plate with the state's letters.
