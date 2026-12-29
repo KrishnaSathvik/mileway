@@ -13,7 +13,7 @@ permissions:
   actions: read
 # GitHub's Macs are often busy, and a job that waits 15 minutes is dropped. So the work is asked for on two kinds
 # of Mac, and once more a while later when neither has begun. One of each is enough.
-# [pictures], [tests] or [release] in the commit message does only that. [only name|name] takes just the pictures whose names fit.
+# [pictures], [tests] or [release] in the commit message does only that. [only name|name] takes just the pictures whose names fit (the pattern can’t hold square brackets).
 jobs:
   plan:
     if: "!contains(github.event.head_commit.message, '[only intel]')"
