@@ -39,4 +39,4 @@ Terrain Tiles on AWS, sampled along each line and smoothed. For nine roads the a
 
 ## Building it again
 
-Make a work folder next to the repository and run the scripts there, in this order: `pull*`, `nets`, `routes`, `lists`, `roads1`, `roads2`, `prep`, `elev`, `roads3`, `joins`, `export`, `pack`, `official`, `names`, `network`, `outlines`, `mapbase`, `mapfile`, `merge`, `relief`, `style`, `cities`, `stories`, `collect`, `moments`. They need Python with numpy, scipy, shapely, pyproj, pyarrow, pyshp and Pillow, and a good deal of time: they read the whole country.
+Make a work folder next to the repository and run the scripts there, in this order: `pull*`, `nets`, `routes`, `lists`, `roads1`, `roads2`, `prep`, `elev`, `roads3`, `joins`, `export`, `pack`, `official`, `names`, `sights`, `network`, `outlines`, `mapbase`, `mapfile`, `merge`, `relief`, `style`, `cities`, `stories`, `collect`, `moments`. They need Python with numpy, scipy, shapely, pyproj, pyarrow, pyshp and Pillow, and a good deal of time: they read the whole country.

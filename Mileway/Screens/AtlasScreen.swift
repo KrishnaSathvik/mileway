@@ -84,7 +84,7 @@ struct AtlasScreen: View {
             }
             .buttonStyle(QuietPress())
             .accessibilityLabel("Search").accessibilityIdentifier("search")
-            Button { sheet = .settings } label: { Icon(.person).frame(width: 50, height: 50).foregroundStyle(Look.ink).background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }
+            Button { sheet = .settings } label: { Icon(.settings).frame(width: 50, height: 50).foregroundStyle(Look.ink).background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }
                 .buttonStyle(QuietPress()).accessibilityLabel("Settings").accessibilityIdentifier("settings")
         }
         .padding(.horizontal, 16).padding(.top, 8)
