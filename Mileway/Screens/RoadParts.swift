@@ -114,7 +114,7 @@ struct GeographyPart: View {
     }
 
     private func near(_ m: Double) -> String {
-        detail.towns.min { abs($0.mile - m) < abs($1.mile - m) }.map { "\(abs($0.mile - m) < 3 ? "at" : "near") \($0.name), \($0.state)" } ?? ""
+        detail.towns.min { abs($0.mile - m) < abs($1.mile - m) }.map { "\(abs($0.mile - m) < 3 ? "At" : "Near") \($0.name), \($0.state)" } ?? ""
     }
     private var stateShares: [(code: String, miles: Double)] {
         var order: [String] = [], sum: [String: Double] = [:]
