@@ -114,7 +114,7 @@ private struct FollowView: View {
                         }
                     }
                 }
-                Text("You followed it for \(u.text(r.miles))\(r.states.count > 1 ? " through \(r.states.count) states" : ""). At a steady speed the real drive takes \(Describe.hours(r.miles, r.kind)).").font(.reading)
+                Text("The whole road is \(u.text(r.miles)) long\(r.states.count > 1 ? " and goes through \(r.states.count) states" : ""). At a steady speed the real drive takes \(Describe.hours(r.miles, r.kind)).").font(.reading)
                 Button("Go back the other way") { drive.turn(); drive.play() }.buttonStyle(MainButton())
                 Button("See details") { dismiss(); app.open(.road(r.id)) }.buttonStyle(SecondButton())
                 Button("Close") { dismiss() }.font(.strong).foregroundStyle(Look.ink).frame(maxWidth: .infinity, minHeight: 44)

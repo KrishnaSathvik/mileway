@@ -23,6 +23,10 @@ State highways are included only when they are freeways or expressways for a lar
 
 Terrain Tiles on AWS, sampled along each line and smoothed. For nine roads the app shows a surveyed height that is documented elsewhere, such as 11,158 feet for I-70 (`official.py`). Tunnels and bridges can still differ from the ground by a few dozen feet.
 
+## Directions
+
+Interstates with even numbers run west to east and odd ones south to north, and most US highways do the same. Where the signs say otherwise, as on US 550, `turn.py` follows the signs.
+
 ## Written parts
 
 - History: 129 roads have a written past: nearly every main Interstate, 25 US highways and most roads with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
@@ -39,4 +43,4 @@ Terrain Tiles on AWS, sampled along each line and smoothed. For nine roads the a
 
 ## Building it again
 
-Make a work folder next to the repository and run the scripts there, in this order: `pull*`, `nets`, `routes`, `lists`, `roads1`, `roads2`, `prep`, `elev`, `roads3`, `joins`, `export`, `pack`, `official`, `names`, `sights`, `network`, `outlines`, `mapbase`, `mapfile`, `merge`, `relief`, `style`, `cities`, `stories`, `collect`, `moments`. They need Python with numpy, scipy, shapely, pyproj, pyarrow, pyshp and Pillow, and a good deal of time: they read the whole country.
+Make a work folder next to the repository and run the scripts there, in this order: `pull*`, `nets`, `routes`, `lists`, `roads1`, `roads2`, `prep`, `elev`, `roads3`, `joins`, `export`, `pack`, `official`, `names`, `sights`, `network`, `outlines`, `mapbase`, `mapfile`, `merge`, `relief`, `style`, `cities`, `stories`, `collect`, `moments`, `ends`, `turn`. They need Python with numpy, scipy, shapely, pyproj, pyarrow, pyshp and Pillow, and a good deal of time: they read the whole country.

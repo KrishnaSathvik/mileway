@@ -21,7 +21,7 @@
 20-follow 14 follow -mwPart I-70 -mwAt 428
 21-follow-canyon 14 follow -mwPart I-70 -mwAt 352
 22-follow-border 14 follow -mwPart I-70 -mwAt 674
-23-follow-pass 14 follow -mwPart US-550 -mwAt 42
+23-follow-pass 14 follow -mwPart US-550 -mwAt 259
 24-discover 8 discover
 25-states 6 states
 26-colorado 10 state -mwPart CO
