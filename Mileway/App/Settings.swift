@@ -46,8 +46,29 @@ import SwiftUI
     static let at = box.string(forKey: "mwAt")?.replacingOccurrences(of: "W", with: "-")
     static let part = box.string(forKey: "mwPart")
     static let resets = box.bool(forKey: "mwReset")
+
+    /// Goes down a page by so many screenfuls, for pictures of the lower parts.
+    static func goDown() async {
+        let n = CGFloat(box.double(forKey: "mwDown"))
+        guard n > 0 else { return }
+        try? await Task.sleep(for: .seconds(2.5))
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+        func lists(_ v: UIView) -> [UIScrollView] {
+            guard !v.isHidden, v.alpha > 0.1 else { return [] }
+            return ((v as? UIScrollView).map { [$0] } ?? []) + v.subviews.flatMap(lists)
+        }
+        // The last one lies on top.
+        guard let list = windows.flatMap(lists).last(where: { $0.bounds.height > 260 && $0.bounds.width > 250 && $0.window != nil && $0.contentSize.height > $0.bounds.height + 8 }) else { return }
+        // Long lists grow while they are read, so it goes step by step.
+        for i in 1...max(Int(n), 1) {
+            let most = list.contentSize.height - list.bounds.height + list.adjustedContentInset.bottom
+            list.setContentOffset(CGPoint(x: 0, y: min(CGFloat(i) * list.bounds.height * 0.86, max(most, 0))), animated: false)
+            try? await Task.sleep(for: .milliseconds(350))
+        }
+    }
     #else
     static let isOffline = false, isDenied = false, isExample = false, resets = false
     static let open: String? = nil, at: String? = nil, part: String? = nil
+    static func goDown() async {}
     #endif
 }

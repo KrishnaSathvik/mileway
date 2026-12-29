@@ -1,38 +1,8 @@
 import XCTest
 
-/// Looks at far more than the walk does: every page from top to bottom. Runs only when a list of pages is handed in
-/// (see scripts/audit.sh), and writes a picture of each screenful to a folder on the Mac.
+/// Speed, a very long visit, and an update over saved things. Runs only when scripts/audit.sh asks for it.
 @MainActor final class AuditTests: XCTestCase {
     private var given: [String: String] { ProcessInfo.processInfo.environment }
-
-    func testEveryPage() throws {
-        guard let list = given["AUDIT_LIST"], let out = given["AUDIT_OUT"], let text = try? String(contentsOfFile: list, encoding: .utf8) else { throw XCTSkip("No list of pages") }
-        continueAfterFailure = true
-        let more = (given["AUDIT_MORE"] ?? "").split(separator: " ").map(String.init), mark = given["AUDIT_MARK"] ?? ""
-        // Slow Macs run into GitHub's time limit, and then nothing is left of the whole look.
-        let end = Date.now.addingTimeInterval(60 * (Double(given["AUDIT_MINUTES"] ?? "") ?? 70))
-        for line in text.split(separator: "\n") where !line.hasPrefix("#") {
-            guard Date.now < end else { print("Typed: no time left for \(line)"); continue }
-            let w = line.split(separator: " ").map(String.init)
-            guard w.count > 2, let most = Int(w[1]) else { continue }
-            let app = XCUIApplication()
-            app.launchArguments = ["-mwReset", "YES", "-AppleLanguages", "(en-US)", "-AppleLocale", "en_US", "-mwOpen"] + w.dropFirst(2) + more
-            app.launch()
-            sleep(4)
-            var last = Data()
-            for n in 1...most {
-                let shot = XCUIScreen.main.screenshot().pngRepresentation
-                if shot == last { break }
-                last = shot
-                try? shot.write(to: URL(fileURLWithPath: "\(out)/\(w[0])-\(n)\(mark).png"))
-                guard n < most else { break }
-                let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.84)), to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.2))
-                from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .default, thenHoldForDuration: 0.15)
-                usleep(700_000)
-            }
-            if app.state != .runningForeground { XCTFail("\(w[0]) closed by itself") }
-        }
-    }
 
     /// How long the app takes to open.
     func testOpeningTime() throws {

@@ -3,34 +3,43 @@
 # After that: how fast the app opens, how much memory it holds, and whether saved things survive an update.
 # Usage: scripts/audit.sh <built app> <output folder> <iPhone simulator> <small iPhone simulator> [part of a name] [audit-big or audit-big-1 to 4|audit-small|audit-pace]
 set -uo pipefail
+id=com.krishnasathvik.mileway
 app="$1"; out="$(mkdir -p "$2"; cd "$2"; pwd)"; big="$3"; small="$4"; only="${5:-.}"; what="${6:-audit}"; here="$(cd "$(dirname "$0")/.."; pwd)"
 walk() { # simulator, one test, copy of the build
   xcodebuild test-without-building -project Mileway.xcodeproj -scheme Mileway -destination "id=$1" -only-testing:"MilewayUITests/AuditTests/$2" -derivedDataPath "$3" 2>&1 | grep -E "error:|Test Case.*(passed|failed)|average|Typed" | cut -c1-500
 }
 start=$SECONDS
-pages() { # simulator, list, mark at the end of the names, copy of the build, more switches
-  local list left try; list="$(mktemp)"; left="$(mktemp)"; grep -E "^($only)" "$2" > "$list"
+pages() { # simulator, list, mark at the end of the names, more switches
+  local list left; list="$(mktemp)"; left="$(mktemp)"; grep -E "^($only)" "$2" > "$list"
   # audit-big-1 to audit-big-4 each take a quarter of the pages.
   [[ "$what" =~ big-([1-4])$ ]] && { awk -v n="${BASH_REMATCH[1]}" 'NR % 4 == n % 4' "$list" > "$left"; cp "$left" "$list"; }
-  # A slow simulator gives up now and then. Then the pages that are missing are tried again.
-  for try in 1 2 3 4 5; do
-    while read -r name rest; do [[ -e "$out/$name-1$3.png" ]] || echo "$name $rest"; done < "$list" > "$left"
-    local minutes=$(( 72 - (SECONDS - start) / 60 ))
-    [[ -s "$left" && $minutes -gt 3 ]] || break
-    [[ $try == 1 ]] || { echo "Again, $(wc -l < "$left") pages left"; xcrun simctl shutdown "$1"; xcrun simctl bootstatus "$1" -b > /dev/null; }
-    TEST_RUNNER_AUDIT_MINUTES=$minutes TEST_RUNNER_AUDIT_LIST="$left" TEST_RUNNER_AUDIT_OUT="$out" TEST_RUNNER_AUDIT_MARK="$3" TEST_RUNNER_AUDIT_MORE="${5:-}" walk "$1" testEveryPage "$4"
-  done
+  local wait=5 name most open rest n last file tries; [[ "$(uname -m)" == arm64 ]] || wait=11
+  xcrun simctl install "$1" "$app"
+  while read -r name most rest <&3; do
+    [[ -z "$name" || "$name" == \#* ]] && continue
+    (( SECONDS - start < 72 * 60 )) || { echo "No time left for $name"; continue; }
+    last=
+    for (( n = 1; n <= most; n++ )); do
+      file="$out/$name-$n$3.png"; tries=0
+      xcrun simctl terminate "$1" $id 2> /dev/null
+      xcrun simctl launch "$1" $id -mwReset YES -AppleLanguages "(en-US)" -AppleLocale en_US -mwDown $((n - 1)) -mwOpen $rest ${4:-} > /dev/null || { echo "$name did not open"; continue; }
+      sleep $((wait + (n + 1) / 2)); [[ "$rest" != map* && "$rest" != atlas* && "$rest" != follow* ]] || sleep $wait
+      while xcrun simctl io "$1" screenshot "$file" > /dev/null 2>&1; (( tries++ < 5 && $(stat -f %z "$file" 2> /dev/null || echo 0) < 60000 )); do sleep 4; done
+      xcrun simctl spawn "$1" launchctl list | grep -c mileway > /dev/null || echo "::error title=closed::$name $n closed by itself"
+      if [[ -n "$last" ]] && cmp -s "$last" "$file"; then rm "$file"; break; fi
+      last="$file"
+    done
+  done 3< "$list"
 }
 for s in "$big" "$small"; do xcrun simctl bootstatus "$s" -b > /dev/null; xcrun simctl status_bar "$s" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3; done
 if [[ "$what" != audit-pace ]]; then
   [[ "$what" == audit-big* ]] || {
-    cp -Rc build build-small 2> /dev/null || cp -R build build-small
     xcrun simctl ui "$small" appearance dark
-    { pages "$small" "$here/scripts/audit-small.txt" -se-dark build-small
+    { pages "$small" "$here/scripts/audit-small.txt" -se-dark
       xcrun simctl ui "$small" appearance light
-      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge build-small "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } > "$out/small.txt" 2>&1 & other=$!
+      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } > "$out/small.txt" 2>&1 & other=$!
   }
-  [[ "$what" == audit-small ]] || pages "$big" "$here/scripts/audit-pages.txt" "" build
+  [[ "$what" == audit-small ]] || pages "$big" "$here/scripts/audit-pages.txt" ""
   [[ "$what" == audit-big* ]] || { wait $other; cat "$out/small.txt"; }
 fi
 [[ "$what" == audit || "$what" == audit-pace ]] || exit 0

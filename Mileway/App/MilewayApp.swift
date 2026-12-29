@@ -53,7 +53,7 @@ struct RootView: View {
         .fullScreenCover(item: $app.follow) { FollowScreen(request: $0) }
         .sheet(item: $app.poster) { PosterScreen(road: $0) }
         .fullScreenCover(isPresented: $app.isSearching) { SearchScreen() }
-        .task { Opener.run(app) }
+        .task { Opener.run(app); await Launch.goDown() }
     }
 
     @ViewBuilder private func home(_ tab: AppTab) -> some View {

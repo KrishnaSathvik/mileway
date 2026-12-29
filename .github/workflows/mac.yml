@@ -60,7 +60,7 @@ jobs:
           plutil -p $app/Info.plist
           ls $app/PrivacyInfo.xcprivacy
           # Test switches must not be in the app people get.
-          ! strings $app/Mileway | grep -E '^mw(Reset|Without|Open|Example|Offline|Denied|At)$'
+          ! strings $app/Mileway | grep -E '^mw(Reset|Without|Open|Example|Offline|Denied|At|Down)$'
       - uses: actions/cache/save@v4
         if: always() && inputs.what != 'release'
         with:
@@ -96,7 +96,7 @@ jobs:
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
           small=$(xcrun simctl create MilewaySmall com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')")
           scripts/audit.sh build/Build/Products/Debug-iphonesimulator/Mileway.app shots "$SIM" "$small" "$only" "${{ inputs.what }}"
-          cd shots; for f in $(ls *.png 2> /dev/null); do sips -Z 1100 "$f" > /dev/null; done; rm -f log.txt
+          cd shots; for f in $(ls *.png 2> /dev/null); do sips -Z 1250 "$f" > /dev/null; done; rm -f log.txt
       - name: Pictures as text, for reading them from the log
         if: (startsWith(inputs.what, 'pictures') || startsWith(inputs.what, 'audit')) && !cancelled()
         run: |
