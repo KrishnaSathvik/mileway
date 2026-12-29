@@ -1,0 +1,12 @@
+name: Intel Mac
+# A second line to stand in when GitHub's newer Macs are all busy. Runs only when the commit message has [intel].
+on:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: read
+jobs:
+  look:
+    if: contains(github.event.head_commit.message, '[intel]')
+    uses: ./.github/workflows/mac.yml
+    with: { mac: macos-15-intel, what: pictures }
