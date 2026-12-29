@@ -1,6 +1,6 @@
 name: Intel Mac
-# A second line to stand in when GitHub's newer Macs are all busy. Runs only when the commit message has [only intel]
-# (tests) or [intel audit] (the thorough look).
+# A second line to stand in when GitHub's newer Macs are all busy. Runs only what the commit message asks for:
+# [only intel] or [intel tests], [intel pictures], [intel release], [intel audit].
 on:
   push:
     branches: ["claude/**"]
@@ -8,6 +8,19 @@ permissions:
   contents: read
 jobs:
   look:
-    if: contains(github.event.head_commit.message, '[only intel]') || contains(github.event.head_commit.message, '[intel audit]')
+    if: contains(github.event.head_commit.message, '[only intel]') || contains(github.event.head_commit.message, '[intel tests]')
     uses: ./.github/workflows/mac.yml
-    with: { mac: macos-15-intel, what: "${{ contains(github.event.head_commit.message, '[intel audit]') && 'audit' || 'tests' }}" }
+    with: { mac: macos-15-intel, what: tests }
+  pictures:
+    if: contains(github.event.head_commit.message, '[intel pictures]')
+    uses: ./.github/workflows/mac.yml
+    with: { mac: macos-15-intel, what: pictures }
+  release:
+    if: contains(github.event.head_commit.message, '[intel release]')
+    uses: ./.github/workflows/mac.yml
+    with: { mac: macos-15-intel, what: release }
+  audit:
+    if: contains(github.event.head_commit.message, '[intel audit]')
+    strategy: { fail-fast: false, matrix: { part: [audit-big, audit-small, audit-pace] } }
+    uses: ./.github/workflows/mac.yml
+    with: { mac: macos-15-intel, what: "${{ matrix.part }}" }

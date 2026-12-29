@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       mac: { type: string, required: true }
-      # pictures, tests, release, crash (why doesn't the app stay open?), or audit (every page from top to bottom, speed, memory, updates)
+      # pictures, tests, release, crash (why doesn't the app stay open?), or audit (every page from top to bottom, speed, memory, updates; audit-big, audit-small and audit-pace are its three parts)
       what: { type: string, required: true }
 permissions:
   contents: read
@@ -90,20 +90,20 @@ jobs:
           xcrun simctl spawn "$SIM" log show --last 10m --predicate 'process == "Mileway" AND messageType >= 16' --style compact | tail -40 > shots/log.txt || true
           cp Mileway.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved shots/
       - name: A thorough look
-        if: inputs.what == 'audit'
+        if: startsWith(inputs.what, 'audit')
         run: |
           only=$(sed -nE 's/.*\[only ([^]]+)\].*/\1/p' <<< "$MESSAGE" | head -1)
           small=$(xcrun simctl create MilewaySmall com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.platform=="iOS" and .isAvailable)]|last.identifier')")
-          scripts/audit.sh build/Build/Products/Debug-iphonesimulator/Mileway.app shots "$SIM" "$small" "$only"
-          cd shots; for f in *.png; do sips -Z 1100 "$f" > /dev/null; done; rm -f log.txt
+          scripts/audit.sh build/Build/Products/Debug-iphonesimulator/Mileway.app shots "$SIM" "$small" "$only" "${{ inputs.what }}"
+          cd shots; for f in $(ls *.png 2> /dev/null); do sips -Z 1100 "$f" > /dev/null; done; rm -f log.txt
       - name: Pictures as text, for reading them from the log
-        if: (inputs.what == 'pictures' || inputs.what == 'audit') && !cancelled()
+        if: (inputs.what == 'pictures' || startsWith(inputs.what, 'audit')) && !cancelled()
         run: |
           cd shots
-          for f in *.png; do sips -s format jpeg -s formatOptions ${{ inputs.what == 'audit' && 55 || 80 }} "$f" --out "${f%.png}.jpg" > /dev/null; done
-          tar -cf - *.jpg $(ls log.txt Package.resolved 2> /dev/null) | base64 -b 3000 | sed 's/^/SHOT:/'
+          for f in $(ls *.png 2> /dev/null); do sips -s format jpeg -s formatOptions ${{ startsWith(inputs.what, 'audit') && 55 || 80 }} "$f" --out "${f%.png}.jpg" > /dev/null; done
+          tar -cf - $(ls *.jpg log.txt Package.resolved 2> /dev/null) | base64 -b 3000 | sed 's/^/SHOT:/'
       - uses: actions/upload-artifact@v4
-        if: (inputs.what == 'pictures' || inputs.what == 'audit') && !cancelled()
+        if: (inputs.what == 'pictures' || startsWith(inputs.what, 'audit')) && !cancelled()
         with: { name: "shots-${{ inputs.mac }}", path: shots }
       - name: Walk through the app as a new user
         if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()

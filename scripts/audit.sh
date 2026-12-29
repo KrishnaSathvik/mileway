@@ -1,9 +1,9 @@
 #!/bin/bash
 # A thorough look: every page from top to bottom, also on the smallest iPhone, in the dark and with very large letters.
 # After that: how fast the app opens, how much memory it holds, and whether saved things survive an update.
-# Usage: scripts/audit.sh <built app> <output folder> <iPhone simulator> <small iPhone simulator> [part of a name]
+# Usage: scripts/audit.sh <built app> <output folder> <iPhone simulator> <small iPhone simulator> [part of a name] [audit-big|audit-small|audit-pace]
 set -uo pipefail
-app="$1"; out="$(mkdir -p "$2"; cd "$2"; pwd)"; big="$3"; small="$4"; only="${5:-.}"; here="$(cd "$(dirname "$0")/.."; pwd)"
+app="$1"; out="$(mkdir -p "$2"; cd "$2"; pwd)"; big="$3"; small="$4"; only="${5:-.}"; what="${6:-audit}"; here="$(cd "$(dirname "$0")/.."; pwd)"
 walk() { # simulator, one test, copy of the build
   xcodebuild test-without-building -project Mileway.xcodeproj -scheme Mileway -destination "id=$1" -only-testing:"MilewayUITests/AuditTests/$2" -derivedDataPath "$3" 2>&1 | grep -E "error:|Test Case.*(passed|failed)|average|Typed" | cut -c1-500
 }
@@ -12,13 +12,18 @@ pages() { # simulator, list, mark at the end of the names, copy of the build, mo
   TEST_RUNNER_AUDIT_LIST="$list" TEST_RUNNER_AUDIT_OUT="$out" TEST_RUNNER_AUDIT_MARK="$3" TEST_RUNNER_AUDIT_MORE="${5:-}" walk "$1" testEveryPage "$4"
 }
 for s in "$big" "$small"; do xcrun simctl bootstatus "$s" -b > /dev/null; xcrun simctl status_bar "$s" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3; done
-cp -Rc build build-small 2> /dev/null || cp -R build build-small
-xcrun simctl ui "$small" appearance dark
-{ pages "$small" "$here/scripts/audit-small.txt" -se-dark build-small
-  xcrun simctl ui "$small" appearance light
-  only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge build-small "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } > "$out/small.txt" 2>&1 & other=$!
-pages "$big" "$here/scripts/audit-pages.txt" "" build
-wait $other; cat "$out/small.txt"
+if [[ "$what" != audit-pace ]]; then
+  [[ "$what" == audit-big ]] || {
+    cp -Rc build build-small 2> /dev/null || cp -R build build-small
+    xcrun simctl ui "$small" appearance dark
+    { pages "$small" "$here/scripts/audit-small.txt" -se-dark build-small
+      xcrun simctl ui "$small" appearance light
+      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge build-small "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } > "$out/small.txt" 2>&1 & other=$!
+  }
+  [[ "$what" == audit-small ]] || pages "$big" "$here/scripts/audit-pages.txt" "" build
+  [[ "$what" == audit-big ]] || { wait $other; cat "$out/small.txt"; }
+fi
+[[ "$what" == audit || "$what" == audit-pace ]] || exit 0
 [[ "$only" == . ]] || exit 0
 export TEST_RUNNER_AUDIT_PACE=yes
 echo "How long it takes to open:"; walk "$big" testOpeningTime build
