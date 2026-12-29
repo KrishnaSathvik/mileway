@@ -5,22 +5,27 @@ import SwiftUI
 struct AtlasScreen: View {
     enum Way: Hashable { case across, up }
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var picked = ""
     @State private var aim = MapAim.country
     @State private var isSmall = false
+    /// The map shows a place without a highway, so there is no road to name.
+    @State private var isBare = false
     @State private var sheet: Sheet?
     @State private var bottom: CGFloat = 330
     private enum Sheet: String, Identifiable { case layers, here, settings; var id: String { rawValue } }
 
     private var road: Road { app.road(picked) ?? app.todaysRoad }
     private var settings: Settings { .shared }
+    private var showsHint: Bool { !settings.knowsBand && !isSmall }
 
     var body: some View {
         ZStack(alignment: .bottom) {
             RoadMap(shows: settings.mapShows, picked: road.id, marks: ends, view: aim,
-                    covered: UIEdgeInsets(top: 128, left: 14, bottom: bottom + 62, right: 14), showsPerson: app.here.status == .found && Launch.at == nil,
+                    covered: UIEdgeInsets(top: 128, left: 14, bottom: bottom + 62 + (showsHint ? 58 : 0), right: 14), showsPerson: app.here.status == .found && Launch.at == nil,
                     summary: "Map of the United States with \(road.title) in green",
-                    tapped: { tapped($0) }, moved: { if !isSmall { withAnimation(.snappy) { isSmall = true } } })
+                    tapped: { tapped($0) }, moved: { if !isSmall { isBare = false; withAnimation(.snappy) { isSmall = true } } },
+                    rested: { if isSmall { fit(to: $0, zoom: $1) } })
                 .ignoresSafeArea(edges: .top)
             // The letters grow, but not so far that the map is gone. The road's own page has no such limit.
             VStack(spacing: 10) {
@@ -28,6 +33,7 @@ struct AtlasScreen: View {
                 if let away { note(away) }
                 Spacer()
                 tools
+                if showsHint { hint.transition(.opacity) }
                 panel
             }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
@@ -121,13 +127,34 @@ struct AtlasScreen: View {
 
     private var panel: some View {
         VStack(spacing: 0) {
-            if isSmall { small } else {
-                RoadBand(roads: neighbors, picked: Binding(get: { road.id }, set: { id in if let r = app.road(id) { pick(r, moves: r.miles < 300 || aim != .country) } }))
+            if isSmall { if !isBare { small.transition(.opacity) } } else {
+                RoadBand(roads: neighbors, picked: Binding(get: { road.id }, set: { id in if let r = app.road(id) { pick(r, moves: r.miles < 300 || aim != .country) } }), used: learned)
                     .padding(.bottom, -2)
                 details.background(Look.paper)
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottom = $0 }
+        // A map the person has moved must not jump when the card comes, goes, or names a road with a longer name.
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if $0 > 1 { bottom = isSmall ? min(bottom, $0) : $0 } }
+    }
+
+    /// Said once, right above the road it is about. It goes away for good when the road is used, or the hint is closed.
+    private var hint: some View {
+        HStack(spacing: 4) {
+            Text("Swipe the road to pick another highway").font(.sign(15.5, .bold, relativeTo: .subheadline)).fixedSize(horizontal: false, vertical: true).padding(.vertical, 10)
+                .accessibilityLabel("Hint: to pick another highway, find Choose a highway and swipe up or down.").accessibilityIdentifier("band-hint")
+            Button { learned() } label: { Icon(.close, size: 18).frame(width: 44, height: 44) }.accessibilityLabel("Close this hint").accessibilityIdentifier("close-hint")
+        }
+        .foregroundStyle(.white).padding(.leading, 16).padding(.trailing, 2)
+        .background(Look.asphalt, in: .rect(cornerRadius: Look.corner))
+        .overlay(alignment: .bottom) {
+            Path { $0.move(to: .zero); $0.addLine(to: CGPoint(x: 18, y: 0)); $0.addLine(to: CGPoint(x: 9, y: 8)); $0.closeSubpath() }.fill(Look.asphalt).frame(width: 18, height: 8).offset(y: 8).accessibilityHidden(true)
+        }
+        .floats()
+        .padding(.horizontal, 16).padding(.bottom, 2)
+    }
+    private func learned() {
+        guard !settings.knowsBand else { return }
+        withAnimation(reduceMotion ? nil : .snappy) { settings.knowsBand = true }
     }
 
     private var small: some View {
@@ -209,6 +236,18 @@ struct AtlasScreen: View {
         picked = r.id
         guard moves else { return }
         aim = r.miles > 300 && !r.states.contains("AK") && !r.states.contains("HI") ? MapAim(aim: MapAim.country.aim, turn: aim.turn + 1) : MapAim(aim: .box(r.box, most: 11), turn: aim.turn + 1)
+    }
+
+    /// The card names a road that can be seen: the picked one while it is there, or else the main road of the place the map went to.
+    private func fit(to box: [Double], zoom: Double) {
+        let isThere = app.atlas.line(road).passes(through: box)
+        // The smaller roads are only drawn from closer up.
+        let drawn = settings.mapShows.kinds.filter { $0 == .main || zoom >= ($0 == .state ? 6.2 : $0 == .city || $0 == .toll ? 5 : 4.6) }
+        let next = isThere ? road : app.atlas.mainRoad(in: box, kinds: drawn)
+        withAnimation(.snappy) {
+            if let next, next.id != picked { picked = next.id }
+            isBare = next == nil
+        }
     }
 
     private func tapped(_ r: Road?) {

@@ -37,6 +37,22 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         let half = l.piece(from: 100, to: 200)
         #expect(half.count == 1 && half[0].count > 20)
     }
+    /// The card on the map names a road that can be seen there.
+    @Test func theRoadThatStandsForAPlace() throws {
+        func box(_ lon: Double, _ lat: Double, _ size: Double) -> [Double] { [lon - size, lat - size, lon + size, lat + size] }
+        let denver = box(-105, 39.75, 0.23)
+        #expect(atlas.mainRoad(in: denver)?.id == "I-70")
+        #expect(!atlas.line(atlas["I-85"]!).passes(through: denver) && atlas.line(atlas["I-25"]!).passes(through: denver))
+        #expect(atlas.mainRoad(in: box(-84.39, 33.75, 0.2)).map { ["I-20", "I-75", "I-85"].contains($0.id) } == true)
+        #expect(atlas.mainRoad(in: denver, kinds: [.us])?.kind == .us)
+        // Out at sea there is none.
+        #expect(atlas.mainRoad(in: box(-70, 30, 0.5)) == nil)
+        // A road counts even when none of its bends lie inside.
+        for r in atlas.roads where r.kind == .main {
+            let c = atlas.line(r).point(at: r.miles / 2)
+            #expect(atlas.line(r).passes(through: box(c.lon, c.lat, 0.0005)), "\(r.id)")
+        }
+    }
     @Test func savingWorks() {
         var k = Keepsakes()
         k.toggle(.init(kind: .road, ref: "I-70"))

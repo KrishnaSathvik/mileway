@@ -14,7 +14,13 @@ import SwiftUI
     var look: Look { didSet { box.set(look.rawValue, forKey: "look") } }
     var mapShows: MapShows { didSet { box.set(mapShows.look.rawValue, forKey: "mapLook"); box.set(mapShows.kinds.map(\.rawValue).sorted(), forKey: "mapKinds"); box.set(mapShows.tolls, forKey: "mapTolls") } }
 
+    /// The person has picked a road on the band, or closed the hint about it. The hint then stays away.
+    var knowsBand: Bool { didSet { box.set(knowsBand, forKey: "knowsBand") } }
+
     private init() {
+        if Launch.resets { box.removeObject(forKey: "knowsBand") }
+        // Pictures of the other screens are taken as they look once the hint is gone.
+        knowsBand = box.bool(forKey: "knowsBand") || (Launch.open != nil && Launch.at != "hint")
         units = Units(rawValue: box.string(forKey: "units") ?? "") ?? .miles
         look = Look(rawValue: box.string(forKey: "look") ?? "") ?? .system
         var m = MapShows()

@@ -6,6 +6,8 @@ struct RoadBand: View {
     let roads: [Road]
     @Binding var picked: String
     var top: Color = .clear
+    /// Called when the person has picked a road here.
+    var used: () -> Void = {}
 
     @State private var position = 0.0
     @State private var from: Double?
@@ -32,6 +34,7 @@ struct RoadBand: View {
                         let end = Int(limit(start - g.predictedEndTranslation.width / gap).rounded())
                         withAnimation(.spring(duration: 0.45, bounce: 0.12)) { position = Double(end) }
                         tell(end)
+                        used()
                     })
             .sensoryFeedback(.selection, trigger: told)
             .onAppear { position = Double(index); told = index }
@@ -43,12 +46,14 @@ struct RoadBand: View {
             .accessibilityAdjustableAction { way in
                 let i = min(max(index + (way == .increment ? 1 : -1), 0), roads.count - 1)
                 if roads.indices.contains(i) { picked = roads[i].id }
+                used()
             }
+            .accessibilityIdentifier("band")
     }
 
     private func limit(_ v: Double) -> Double { min(max(v, -0.35), Double(max(roads.count - 1, 0)) + 0.35) }
     private func slide() { withAnimation(.spring(duration: 0.5, bounce: 0.1)) { position = Double(index) }; told = index }
-    private func tap(_ i: Int) { withAnimation(.spring(duration: 0.45, bounce: 0.12)) { position = Double(i) }; tell(i) }
+    private func tap(_ i: Int) { withAnimation(.spring(duration: 0.45, bounce: 0.12)) { position = Double(i) }; tell(i); used() }
     private func tell(_ i: Int) {
         guard i != told, roads.indices.contains(i) else { return }
         told = i

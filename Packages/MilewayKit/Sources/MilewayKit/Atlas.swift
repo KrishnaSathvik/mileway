@@ -71,6 +71,20 @@ public final class Atlas: @unchecked Sendable {
         }.sorted { $0.away < $1.away }
     }
 
+    /// The road that stands for a piece of the map, given as west, south, east and north: the biggest sort of road there,
+    /// and of those the longest one near the middle, or else the one closest to it.
+    public func mainRoad(in box: [Double], kinds: Set<RoadKind> = Set(RoadKind.allCases)) -> Road? {
+        let middle = Coordinate(lon: (box[0] + box[2]) / 2, lat: (box[1] + box[3]) / 2)
+        let near = Coordinate(lon: box[0], lat: middle.lat).miles(to: middle) / 2
+        for kind in [RoadKind.main, .us, .city, .scenic, .historic, .toll, .state] where kinds.contains(kind) {
+            let here = roads.filter { $0.kind == kind && $0.box[0] <= box[2] && $0.box[2] >= box[0] && $0.box[1] <= box[3] && $0.box[3] >= box[1] && line($0).passes(through: box) }
+                .map { (road: $0, away: line($0).nearest(to: middle).away) }
+            if let long = here.filter({ $0.away <= near }).max(by: { $0.road.miles < $1.road.miles }) { return long.road }
+            if let close = here.min(by: { $0.away < $1.away }) { return close.road }
+        }
+        return nil
+    }
+
     public func roads(in state: String) -> [Road] { roads.filter { $0.states.contains(state) } }
 
     /// How many miles of a road lie in a state.

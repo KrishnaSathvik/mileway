@@ -247,8 +247,10 @@ struct PassportPage: View {
                         .padding(.top, 8)
                     }
                     if showsDriven {
-                        Button(isMarking ? "Done" : "Mark roads you’ve driven") { withAnimation(.snappy) { isMarking.toggle() } }.buttonStyle(MainButton()).padding(.top, 20).accessibilityIdentifier("mark-driven")
-                        if isMarking { Text("Tap every sign you have driven under.").font(.strong).padding(.top, 16) }
+                        // The way out of marking is "Done" at the top, where it stays while the signs scroll.
+                        if isMarking { Text("Tap every sign you have driven under.").font(.strong).padding(.top, 16) } else {
+                            Button("Mark roads you’ve driven") { withAnimation(.snappy) { isMarking = true } }.buttonStyle(MainButton()).padding(.top, 20).accessibilityIdentifier("mark-driven")
+                        }
                     }
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {

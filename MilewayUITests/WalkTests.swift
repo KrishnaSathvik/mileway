@@ -62,6 +62,65 @@ import XCTest
         see("Interstate", app)
     }
 
+    /// The card under the map names a road that can be seen there, and is gone where there is none.
+    func testCardFitsTheMap() {
+        var app = start(["-mwOpen", "map", "-mwAt", "W105,39.75,9.2"])
+        let card = app.buttons["open-panel"]
+        XCTAssert(card.waitForExistence(timeout: 30))
+        // The day decides which road the Atlas opens with, so any Interstate of Denver is right.
+        let isRight = NSPredicate(format: "label CONTAINS 'Interstate 70' OR label CONTAINS 'Interstate 25' OR label CONTAINS 'Interstate 76'")
+        XCTAssertEqual(XCTWaiter().wait(for: [expectation(for: isRight, evaluatedWith: card)], timeout: 20), .completed, "The card says \(card.label)")
+        card.tap()
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 10))
+        app.terminate()
+
+        // By hand: far out to sea, where it must stay, and back.
+        app = start()
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 30))
+        sleep(2)
+        func drag(_ from: CGFloat, _ to: CGFloat) {
+            let y = 0.3
+            app.coordinate(withNormalizedOffset: CGVector(dx: from, dy: y)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: to, dy: y)), withVelocity: .slow, thenHoldForDuration: 0.2)
+            sleep(1)
+        }
+        drag(0.9, 0.15)
+        XCTAssertFalse(app.buttons["follow"].exists, "Moving the map folds the panel away")
+        drag(0.9, 0.15); drag(0.9, 0.15)
+        XCTAssert(app.buttons["open-panel"].waitForNonExistence(timeout: 10), "There is no highway at sea")
+        sleep(3)
+        XCTAssertFalse(app.buttons["open-panel"].exists, "The map stays where it was put")
+        XCTAssert(app.buttons["layers"].isHittable && app.buttons["here"].isHittable)
+        drag(0.15, 0.9); drag(0.15, 0.9); drag(0.15, 0.9)
+        XCTAssert(app.buttons["open-panel"].waitForExistence(timeout: 10))
+        button("open-panel", app)
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 10))
+    }
+
+    /// The hint about the road shows on the first launch, and never again once the road was used or the hint closed.
+    func testHintShowsOnce() {
+        var app = start()
+        let hint = app.staticTexts["band-hint"], band = app.descendants(matching: .any)["band"]
+        XCTAssert(hint.waitForExistence(timeout: 30))
+        XCTAssert(app.buttons["follow"].isHittable && app.buttons["details"].isHittable && app.buttons["layers"].isHittable)
+        XCTAssert(hint.frame.maxY <= band.frame.minY + 4, "The hint must not lie on the road")
+        let before = band.value as? String
+        band.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.4)).press(forDuration: 0.05, thenDragTo: band.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.4)))
+        XCTAssert(hint.waitForNonExistence(timeout: 10))
+        XCTAssertNotEqual(band.value as? String, before)
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-mwReset" || $0 == "YES" }
+        app.launch()
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 30))
+        sleep(2)
+        XCTAssertFalse(app.staticTexts["band-hint"].exists, "The hint came back")
+        app.terminate()
+
+        app = start()
+        button("close-hint", app)
+        XCTAssert(app.staticTexts["band-hint"].waitForNonExistence(timeout: 10))
+        XCTAssert(app.buttons["follow"].isHittable)
+    }
+
     /// Numbers, names, two cities, and nonsense.
     func testSearch() {
         let app = start()
@@ -150,9 +209,12 @@ import XCTest
         button("back", app)
         button("passport", app)
         button("mark-driven", app)
+        XCTAssert(app.buttons["done-marking"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Done'")).count, 1, "One way out of marking is enough")
         button("stamp-I-5", app)
         see("1", app)
         button("done-marking", app)
+        XCTAssert(app.buttons["mark-driven"].waitForExistence(timeout: 10))
         button("stamp-I-5", app)
         button("share", app)
         let poster = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Make a poster'")).firstMatch

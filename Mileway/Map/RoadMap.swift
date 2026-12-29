@@ -69,6 +69,8 @@ struct RoadMap: UIViewRepresentable {
     var tapped: ((Road?) -> Void)?
     /// Called when the person starts to move the map.
     var moved: (() -> Void)?
+    /// Called when the map comes to rest, with the piece that can be seen (west, south, east, north) and how close it is.
+    var rested: (([Double], Double) -> Void)?
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -87,6 +89,7 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
     private var styleKey = ""
     private var ready = false
     private var aimed: (view: MapAim, size: CGSize, covered: UIEdgeInsets)?
+    private var isByHand = false
     private var isDark = false
     private var still = false
 
@@ -148,7 +151,9 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
     private func aim() {
         guard let now, bounds.width > 40, bounds.height > 40 else { return }
         if let a = aimed, a.view == now.view, a.size == bounds.size, a.covered == now.covered { return }
-        // When only the room around the map changes, a map the person has moved stays where it is.
+        // When the panel folds away because the person moves the map, the map stays where they put it.
+        if isByHand, let a = aimed, a.view == now.view, a.size == bounds.size, now.covered.bottom < a.covered.bottom { aimed = (now.view, bounds.size, now.covered); return }
+        isByHand = false
         let first = aimed == nil
         aimed = (now.view, bounds.size, now.covered)
         let animated = !first && !still && window != nil
@@ -244,7 +249,16 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
     }
 
     func mapView(_ mapView: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
-        if !reason.intersection([.gesturePan, .gesturePinch, .gestureZoomIn, .gestureZoomOut, .gestureOneFingerZoom]).isEmpty { now?.moved?() }
+        if !reason.intersection([.gesturePan, .gesturePinch, .gestureZoomIn, .gestureZoomOut, .gestureOneFingerZoom]).isEmpty { isByHand = true; now?.moved?() }
+    }
+
+    func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
+        guard let now, now.rested != nil, bounds.width > 40 else { return }
+        let e = now.covered
+        let open = CGRect(x: 0, y: e.top, width: bounds.width, height: max(bounds.height - e.top - e.bottom, 40))
+        let b = map.convert(open, toCoordinateBoundsFrom: map), zoom = map.zoomLevel
+        // The screen may be in the middle of an update, so the answer waits a moment.
+        DispatchQueue.main.async { [weak self] in self?.now?.rested?([b.sw.longitude, b.sw.latitude, b.ne.longitude, b.ne.latitude], zoom) }
     }
 
     func mapView(_ mapView: MLNMapView, viewFor annotation: MLNAnnotation) -> MLNAnnotationView? {

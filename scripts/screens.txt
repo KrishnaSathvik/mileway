@@ -48,3 +48,4 @@
 47-settings 6 settings
 48-offline 10 map -mwAt W104.95,39.74,10.3 -mwOffline YES
 49-town 9 town -mwPart St._Louis
+50-atlas-hint 10 atlas -mwAt hint

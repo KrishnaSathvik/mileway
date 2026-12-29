@@ -65,6 +65,23 @@ public struct RoadLine: Sendable {
         return lo
     }
 
+    /// Whether any of the road lies inside a box of west, south, east and north.
+    public func passes(through box: [Double]) -> Bool {
+        for part in parts {
+            for i in 0..<(part.points.count - 1) {
+                let a = part.points[i], b = part.points[i + 1]
+                if max(a.lon, b.lon) < box[0] || min(a.lon, b.lon) > box[2] || max(a.lat, b.lat) < box[1] || min(a.lat, b.lat) > box[3] { continue }
+                // Cuts the piece off at each side of the box. Something is left when it passes through.
+                var from = 0.0, to = 1.0
+                let dx = b.lon - a.lon, dy = b.lat - a.lat
+                if dx != 0 { let one = (box[0] - a.lon) / dx, two = (box[2] - a.lon) / dx; from = max(from, min(one, two)); to = min(to, max(one, two)) }
+                if dy != 0 { let one = (box[1] - a.lat) / dy, two = (box[3] - a.lat) / dy; from = max(from, min(one, two)); to = min(to, max(one, two)) }
+                if from <= to { return true }
+            }
+        }
+        return false
+    }
+
     /// The nearest spot on the road and how far away it is, both in miles.
     public func nearest(to c: Coordinate) -> (mile: Double, away: Double) {
         let k = cos(c.lat * .pi / 180)

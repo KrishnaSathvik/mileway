@@ -39,5 +39,6 @@ if [[ "${LOOK:-light}" == light ]]; then
   shot 94-large-compare-light light 7 -mwOpen compare -mwPart I-70/I-80
   shot 95-large-saved-light light 7 -mwOpen saved -mwExample YES
   shot 96-large-explained-light light 7 -mwOpen city -mwPart denver -mwAt 7
+  shot 97-large-hint-light light 7 -mwOpen atlas -mwAt hint
   xcrun simctl ui "$sim" content_size large || true
 fi
