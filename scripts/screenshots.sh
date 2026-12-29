@@ -7,8 +7,6 @@ app="$1"; out="$2"; sim="$3"; only="${4:-}"; id=com.krishnasathvik.mileway
 mkdir -p "$out"
 xcrun simctl install "$sim" "$app"
 xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3 --operatorName ""
-# No typing tips from iOS over the keyboard.
-xcrun simctl spawn "$sim" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
 
 shot() { # name, light or dark, seconds to wait, launch arguments
   local name="$1" look="$2" wait="$3"; shift 3
