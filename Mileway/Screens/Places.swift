@@ -113,7 +113,7 @@ struct StatePage: View {
                     .padding(.horizontal, Look.side).padding(.top, 20)
                     VStack(spacing: 0) {
                         if let longest { Button { app.open(.road(longest.road.id)) } label: { Fact("Longest stretch", "\(longest.road.short), \(u.text(longest.miles))") }.buttonStyle(QuietPress()) }
-                        if let top = highest(all.map(\.road)) { Button { app.open(.road(top.road.id)) } label: { Fact("Highest road", "\(top.road.short), \(u.up(Describe.round10(top.feet)))") }.buttonStyle(QuietPress()) }
+                        if let top = highest(all.map(\.road)) { Button { app.open(.road(top.road.id)) } label: { Fact("Highest road", "\(top.road.short), \(u.up(top.feet == top.road.highestFeet ? top.road.topFeet : Describe.round10(top.feet)))") }.buttonStyle(QuietPress()) }
                         let only = all.filter { $0.road.states == [code] && $0.road.kind == .main }.map(\.road.short)
                         if !only.isEmpty { Fact(only.count == 1 ? "Interstate that never leaves" : "Interstates that never leave", only.prefix(5).joined(separator: ", ")) }
                         let cities = app.content.cities.filter { $0.state == code }
@@ -257,13 +257,10 @@ struct CityPage: View {
     }
 
     private func marks(_ now: Int?) -> [MapMark] {
-        (city.steps.indices.filter { $0 == now } + city.steps.indices.filter { $0 != now }).compactMap { i in
-            let s = city.steps[i]
-            guard let r = app.road(s.road) else { return nil }
-            // Signs sit at different places along each road, so they don't pile up downtown.
-            let share = [0.5, 0.22, 0.78, 0.36, 0.64][i % 5]
-            return MapMark(at: app.atlas.line(r).point(at: s.from + (s.to - s.from) * (i == now ? 0.5 : share)), kind: i == now ? .big : .stop, sign: r.sign)
-        }
+        let order = (city.steps.indices.filter { $0 == now } + city.steps.indices.filter { $0 != now }).filter { app.road(city.steps[$0].road) != nil }
+        // Signs keep their distance from each other, so they don't pile up downtown.
+        let spots = MapMark.apart(order.map { i in (line: app.atlas.line(app.road(city.steps[i].road)!), from: city.steps[i].from, to: city.steps[i].to) })
+        return zip(order, spots).map { i, spot in MapMark(at: spot, kind: i == now ? .big : .stop, sign: app.road(city.steps[i].road)!.sign) }
     }
 
     private func map(_ now: Int?) -> some View {
@@ -415,7 +412,7 @@ struct RankingsPage: View {
                 Menu { ForEach([RoadKind.main, .city, .us, .state, .toll, .scenic], id: \.self) { k in Button(k.plural) { kind = k; if !Ranking.all(for: k).contains(ranking) { ranking = .longest } } } } label: { HStack(spacing: 4) { Text(kind.plural).font(.sign(15, .bold, relativeTo: .subheadline)); Icon(.down, size: 16) }.foregroundStyle(Look.greenText).frame(minHeight: 44) }
                     .accessibilityIdentifier("ranking-kind")
             }
-            ScrollView(.horizontal) {
+            ScrollViewReader { reader in ScrollView(.horizontal) {
                 HStack(spacing: 8) {
                     ForEach(options, id: \.self) { o in
                         Button { ranking = o } label: { Text(o.title).font(.sign(14.5, .bold)).foregroundStyle(o == ranking ? .white : Look.ink).padding(.horizontal, 13).frame(minHeight: 38).background(o == ranking ? Look.asphalt : Look.tint, in: .rect(cornerRadius: 8)) }.buttonStyle(.plain).accessibilityAddTraits(o == ranking ? .isSelected : [])
@@ -424,6 +421,7 @@ struct RankingsPage: View {
                 .padding(.horizontal, Look.side).padding(.vertical, 8)
             }
             .scrollIndicators(.hidden)
+            .onAppear { reader.scrollTo(ranking, anchor: .center) } }
             ScrollView {
                 LazyVStack(spacing: 0) {
                     ForEach(Array(order.enumerated()), id: \.element.id) { i, r in

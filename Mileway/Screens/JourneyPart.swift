@@ -221,7 +221,9 @@ final class JourneyMapView: UIView, UIScrollViewDelegate, MLNMapViewDelegate {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        for v in [map, art, scroll] as [UIView] { v.frame = bounds }
+        for v in [art, scroll] as [UIView] { v.frame = bounds }
+        // The road runs a little left of the middle, which leaves room for the names on its right.
+        map.frame = CGRect(x: -84, y: 0, width: bounds.width + 84, height: bounds.height)
         if bounds.size != laidOut { laidOut = bounds.size; setUp(keeping: now?.mile ?? 0) }
     }
 
@@ -389,10 +391,18 @@ private final class JourneyArt: UIView {
             c.setStrokeColor(i.isPicked ? CGColor.hex(isDark ? 0x5CC79D : 0x006747) : ink.cgColor); c.setLineWidth(i.isPicked ? 4 : 2); c.strokeEllipse(in: dot)
             let font = UIFont.sign(rank == 1 || i.isPicked ? 19 : 16, rank == 3 ? .semibold : .bold)
             var name = i.stop.name
-            if case .exit = i.stop.kind, !i.stop.more.isEmpty { name += "  " + i.stop.more }
-            let room = bounds.width - i.at.x - 24
-            while (name as NSString).size(withAttributes: [.font: font]).width > max(room, 90), name.count > 6 { name = String(name.dropLast(name.hasSuffix("…") ? 2 : 1)).trimmingCharacters(in: .whitespaces) + "…" }
+            func fit(_ s: String, _ f: UIFont, _ room: CGFloat) -> String {
+                var s = s
+                while (s as NSString).size(withAttributes: [.font: f]).width > room, s.count > 4 { s = String(s.dropLast(s.hasSuffix("…") ? 2 : 1)).trimmingCharacters(in: .whitespaces) + "…" }
+                return s
+            }
+            let room = bounds.width - i.at.x - 22
+            name = fit(name, font, max(room, 90))
             write(name, font, ink, at: CGPoint(x: i.at.x + 14, y: i.at.y - font.lineHeight / 2), halo: halo)
+            if case .exit = i.stop.kind, !i.stop.more.isEmpty {
+                let after = (name as NSString).size(withAttributes: [.font: font]).width + 7, light = UIFont.sign(14, .medium)
+                if room - after > 40 { write(fit(i.stop.more, light, room - after), light, ink, at: CGPoint(x: i.at.x + 14 + after, y: i.at.y - light.lineHeight / 2 + 0.5), halo: halo) }
+            }
         }
     }
 }

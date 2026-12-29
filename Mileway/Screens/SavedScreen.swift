@@ -234,14 +234,15 @@ struct PassportPage: View {
                         Text(showsDriven ? (mine.count == 1 ? "road driven" : "roads driven") : (mine.count == 1 ? "road explored" : "roads explored")).font(.sign(22, .bold, relativeTo: .title2))
                     }
                     Text(showsDriven ? "Roads you have been on in real life. You mark them yourself, and one trip on a part of the road is enough." : "Roads you have opened or followed here in the app.").font(.reading).foregroundStyle(Look.quiet).lineSpacing(3)
-                    if !mine.isEmpty {
+                    // While marking, the signs come right to the top.
+                    if !mine.isEmpty, !isMarking {
                         let states = Set(mine.flatMap(\.states))
                         Sketch(mine, color: Look.greenText, width: 2.6).aspectRatio(1.55, contentMode: .fit).padding(.top, 14)
                         VStack(spacing: 0) {
                             Fact("Interstates", "\(mine.filter { $0.kind == .main }.count) of \(app.atlas.roads.filter { $0.kind == .main }.count)")
                             Fact("States they pass through", "\(states.count)")
                             if let long = mine.max(by: { $0.miles < $1.miles }) { Fact("Longest of them", "\(long.short), \(u.text(long.miles))") }
-                            if let high = mine.max(by: { $0.highestFeet < $1.highestFeet }) { Fact("Highest of them", "\(high.short), \(u.up(Describe.round10(high.highestFeet)))") }
+                            if let high = mine.max(by: { $0.highestFeet < $1.highestFeet }) { Fact("Highest of them", "\(high.short), \(u.up(high.topFeet))") }
                         }
                         .padding(.top, 8)
                     }

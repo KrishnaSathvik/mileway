@@ -36,7 +36,8 @@ import SwiftUI
     static let isDenied = box.bool(forKey: "mwDenied")
     static let isExample = box.bool(forKey: "mwExample")
     static let open = box.string(forKey: "mwOpen")
-    static let at = box.string(forKey: "mwAt")
+    /// A west longitude is written W105, since a minus would read as another switch.
+    static let at = box.string(forKey: "mwAt")?.replacingOccurrences(of: "W", with: "-")
     static let part = box.string(forKey: "mwPart")
     static let resets = box.bool(forKey: "mwReset")
     #else

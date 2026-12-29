@@ -85,6 +85,9 @@ public struct Road: Identifiable, Hashable, Sendable {
     public let isOfficialLength: Bool
     public let states: [String]
     public let isLoop: Bool, isEastWest: Bool
+    /// The height of the highest point stands on a sign or in the road's own records. Others are worked out and shown in tens.
+    let isHeightSigned: Bool
+    public var topFeet: Double { isHeightSigned ? highestFeet : Describe.round10(highestFeet) }
     public let highestFeet: Double, highestMile: Double, lowestFeet: Double, lowestMile: Double
     public let bigCities: Int, exits: Int, meets: Int
     public let year: Int?
@@ -136,7 +139,7 @@ public struct Road: Identifiable, Hashable, Sendable {
 }
 
 extension Road: Decodable {
-    enum Key: String, CodingKey { case id, kind, n, title, short, sign, a, b, mi, src, states, dir, hi, lo, big, exits, meets, year, toll, gaps, box, line, thumb, place, parent, at }
+    enum Key: String, CodingKey { case id, kind, n, title, short, sign, a, b, mi, src, states, dir, hi, lo, big, exits, meets, year, toll, gaps, box, line, thumb, place, parent, at, signed }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Key.self)
@@ -161,6 +164,7 @@ extension Road: Decodable {
         isEastWest = dir == "ew"
         let hi = try c.decode([Double].self, forKey: .hi), lo = try c.decode([Double].self, forKey: .lo)
         (highestFeet, highestMile, lowestFeet, lowestMile) = (hi[0], hi[1], lo[0], lo[1])
+        isHeightSigned = try c.decodeIfPresent(Int.self, forKey: .signed) != nil
         bigCities = try c.decode(Int.self, forKey: .big)
         exits = try c.decode(Int.self, forKey: .exits)
         meets = try c.decode(Int.self, forKey: .meets)

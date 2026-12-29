@@ -84,7 +84,7 @@ struct HereSheet: View {
         }
         .page()
         .presentationDragIndicator(.visible)
-        .presentationDetents([.large])
+        .presentationDetents(app.here.status == .found ? [.large] : [.medium, .large])
         .task { if app.here.status != .notAsked || Launch.at != nil { app.here.look() } }
         .onChange(of: app.here.at, initial: true) { find() }
         .onDisappear { app.here.rest() }

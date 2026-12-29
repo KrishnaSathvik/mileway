@@ -12,7 +12,7 @@ public enum Describe {
         let top = atlas.town(near: atlas.line(r).point(at: r.highestMile), within: 40)
         let rise = r.highestFeet - r.lowestFeet
         if rise > 2500, r.miles > 40 {
-            parts.append("It climbs to \(units.up(round10(r.highestFeet)))\(top.map { " near \($0.name), \(States.name($0.state))" } ?? "").")
+            parts.append("It climbs to \(units.up(r.topFeet))\(top.map { " near \($0.name), \(States.name($0.state))" } ?? "").")
         }
         let middle = big.filter { $0 != r.start?.name && $0 != r.end?.name }
         if middle.count > 1 { parts.append("On the way it passes \(Words.list(Array(middle.prefix(3)))).") }

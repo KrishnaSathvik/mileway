@@ -21,12 +21,9 @@ struct PosterScreen: View {
                         .frame(width: 1080, height: 1440).scaleEffect(0.27).frame(width: 1080 * 0.27, height: 1440 * 0.27)
                         .clipShape(.rect(cornerRadius: 4)).shadow(color: .black.opacity(0.22), radius: 9, y: 4).padding(.top, 10)
                         .accessibilityElement(children: .ignore).accessibilityLabel("Poster of \(road.title), \(road.route)")
-                    HStack(spacing: 14) {
-                        ForEach(PosterPaper.allCases, id: \.self) { p in
-                            Button { paper = p } label: { Circle().fill(p.back).overlay { Circle().strokeBorder(Look.line, lineWidth: 1) }.frame(width: 38, height: 38).padding(4).overlay { if p == paper { Circle().strokeBorder(Look.greenText, lineWidth: 3) } } }.buttonStyle(.plain).accessibilityLabel(p.label).accessibilityAddTraits(p == paper ? .isSelected : [])
-                        }
-                        Spacer()
-                        Toggle("Show the states", isOn: $showsStates).font(.sign(15.5, .bold)).tint(Look.green).fixedSize()
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { papers; Spacer(minLength: 8); states }
+                        VStack(spacing: 14) { HStack(spacing: 8) { papers }; states }
                     }
                     .padding(.horizontal, Look.side)
                     HStack(spacing: 10) {
@@ -52,6 +49,13 @@ struct PosterScreen: View {
         .task(id: "\(paper)\(showsStates)") { make() }
         .sensoryFeedback(.success, trigger: saved) { _, s in s == .done }
     }
+
+    private var papers: some View {
+        ForEach(PosterPaper.allCases, id: \.self) { p in
+            Button { paper = p } label: { Circle().fill(p.back).overlay { Circle().strokeBorder(Look.line, lineWidth: 1) }.frame(width: 34, height: 34).padding(4).overlay { if p == paper { Circle().strokeBorder(Look.greenText, lineWidth: 3) } } }.buttonStyle(.plain).accessibilityLabel(p.label).accessibilityAddTraits(p == paper ? .isSelected : [])
+        }
+    }
+    private var states: some View { Toggle("Show the states", isOn: $showsStates).font(.sign(15.5, .bold)).tint(Look.green).fixedSize() }
 
     private func make() {
         let r = ImageRenderer(content: PosterArt(road: road, detail: app.atlas.detail(road), lines: app.atlas.line(road).parts.map(\.points), paper: paper, showsStates: showsStates, units: Settings.shared.units).frame(width: 1080, height: 1440))

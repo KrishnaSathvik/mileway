@@ -25,6 +25,25 @@ struct MapMark: Hashable {
     var sign: RoadSign?
 }
 
+extension MapMark {
+    /// Spots for signs, one on each line, as far from each other as they can be.
+    static func apart(_ lines: [(line: RoadLine, from: Double, to: Double)]) -> [Coordinate] {
+        var placed: [Coordinate] = []
+        for l in lines {
+            let options = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88].map { l.line.point(at: l.from + (l.to - l.from) * $0) }
+            var best = options[0], most = -1.0
+            for (i, p) in options.enumerated() {
+                let room: Double = placed.map { $0.miles(to: p) }.min() ?? 1
+                // The middle of the road wins when there is little between them.
+                let worth = room * (1 - Double(i) * 0.03)
+                if worth > most { (best, most) = (p, worth) }
+            }
+            placed.append(best)
+        }
+        return placed
+    }
+}
+
 /// What the map should show. A new `turn` moves the camera again, even to the same spot.
 struct MapAim: Hashable {
     enum Spot: Hashable { case box([Double], most: Double = 14), spot(Coordinate, zoom: Double) }

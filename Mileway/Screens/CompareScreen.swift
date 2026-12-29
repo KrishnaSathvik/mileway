@@ -62,7 +62,7 @@ struct CompareScreen: View {
             ForEach([(["I-70", "I-80"], "Two ways across the Rockies"), (["I-90", "US-20"], "The longest Interstate and the longest road"), (["I-5", "US-101", "pch"], "Three ways along the Pacific"), (["I-95", "US-1"], "New and old down the East Coast"), (["route-66", "I-40", "I-44"], "Route 66 and what replaced it"), (["I-435", "I-275-IN", "I-285-GA"], "Rings around three cities")], id: \.1) { ids, text in
                 Button { withAnimation(.snappy) { app.comparing = ids } } label: {
                     HStack(spacing: 14) {
-                        HStack(spacing: 5) { ForEach(ids.compactMap(app.road)) { SignView($0, height: 32) } }.frame(width: 118, alignment: .leading)
+                        HStack(spacing: 5) { ForEach(ids.compactMap(app.road)) { SignView($0, height: ids.contains { $0.count > 5 && $0.hasPrefix("I-") } ? 27 : 32) } }.frame(width: 118, alignment: .leading)
                         Text(text).font(.strong).multilineTextAlignment(.leading)
                         Spacer(minLength: 0)
                         Icon(.next, size: 18).foregroundStyle(Look.quiet)
@@ -117,7 +117,7 @@ private struct CompareResult: View {
                 row("Ends in") { $0.isLoop ? "A full circle" : $0.end?.short ?? "" }
                 row("States") { "\($0.states.count)" }
                 row("Big cities") { "\($0.bigCities)" }
-                row("Highest point") { u.up(Describe.round10($0.highestFeet)) }
+                row("Highest point") { u.up($0.topFeet) }
                 row("Tolls") { $0.tollMiles < 0.5 ? "None" : u.text($0.tollMiles.rounded()) }
                 row("Without a stop") { Describe.hours($0.miles, $0.kind) }
             }
@@ -182,7 +182,7 @@ private struct CompareResult: View {
                     }
                     .frame(height: 66)
                     Rule()
-                    HStack { Text(roads[i].short).font(.small); Spacer(); Text("up to \(u.up(Describe.round10(roads[i].highestFeet)))").font(.small).foregroundStyle(Look.quiet) }
+                    HStack { Text(roads[i].short).font(.small); Spacer(); Text("up to \(u.up(roads[i].topFeet))").font(.small).foregroundStyle(Look.quiet) }
                 }
                 .accessibilityElement(children: .combine)
             }

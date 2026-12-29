@@ -64,7 +64,7 @@ struct GeographyPart: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(u.up(Describe.round10(mile == nil ? road.highestFeet : detail.height(at: at, of: road.miles)))).font(.sign(28, .heavy, relativeTo: .title)).monospacedDigit()
+                        Text(u.up(mile == nil ? road.topFeet : Describe.round10(detail.height(at: at, of: road.miles)))).font(.sign(28, .heavy, relativeTo: .title)).monospacedDigit()
                         Text(mile == nil ? "The highest point" : "Height here").font(.small).foregroundStyle(Look.quiet)
                     }
                     Spacer()
@@ -248,7 +248,7 @@ struct SightsPart: View {
                 Text("Nothing to show yet").font(.lead).padding(.top, 28)
                 Text("Mileway has no parks, bridges, tunnels or passes on file for this road.").font(.reading).foregroundStyle(Look.quiet).padding(.top, 6)
             } else {
-                Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Tunnels, bridges, rivers")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.top, 18).padding(.bottom, 8)
+                Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Bridges and more")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.top, 18).padding(.bottom, 8)
                 let all = shown
                 if all.isEmpty { Text("None of these along \(road.short).").font(.reading).foregroundStyle(Look.quiet).padding(.top, 16) }
                 ForEach(all.prefix(limit)) { s in SightRow(sight: s, road: road, state: detail.state(at: s.mile)?.name ?? ""); Rule().padding(.leading, 52) }

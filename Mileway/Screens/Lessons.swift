@@ -394,7 +394,8 @@ private struct SplitLesson: View {
         ids.compactMap(app.road).map { r in
             let line = app.atlas.line(r)
             let low = Coordinate(lon: (box[0] + box[2]) / 2, lat: box[1] + 0.07)
-            return MapMark(at: line.point(at: r.id == "I-35" ? line.nearest(to: low).mile : r.miles / 2), kind: .big, sign: r.sign)
+            // The two halves run close together, so their signs sit at different heights.
+            return MapMark(at: line.point(at: r.id == "I-35" ? line.nearest(to: low).mile : r.miles * (r.id.hasPrefix("I-35W") ? 0.36 : 0.68)), kind: .big, sign: r.sign)
         }
     }
 }

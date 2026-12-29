@@ -125,7 +125,7 @@ extension Ranking {
         case .longest, .shortest: return "\(u.number(r.miles)) \(u.brief)"
         case .states: return Words.count(r.states.count, "state")
         case .cities: return "\(r.bigCities)"
-        case .highest: return "\(u.upNumber(Describe.round10(r.highestFeet))) \(u == .miles ? "ft" : "m")"
+        case .highest: return "\(u.upNumber(r.topFeet)) \(u == .miles ? "ft" : "m")"
         case .meets, .exits: return "\(self == .meets ? r.meets : r.exits)"
         case .tolls: return "\(u.number(r.tollMiles.rounded())) \(u.brief)"
         case .climb: return "\(u.upNumber(Describe.round10(r.highestFeet - r.lowestFeet))) \(u == .miles ? "ft" : "m")"

@@ -18,6 +18,9 @@ shot() { # name, light or dark, seconds to wait, launch arguments
   sleep "$wait"
   # A slow Mac may not have drawn the screen yet: an empty one makes a very small file.
   local tries=0
+  if ! xcrun simctl spawn "$sim" launchctl list | grep -c mileway > /dev/null; then
+    echo "::error title=closed::$name closed by itself"; "$(dirname "$0")/why.sh" "$sim" "$@" || true
+  fi
   while xcrun simctl io "$sim" screenshot "$out/$name.png" >/dev/null 2>&1; (( tries++ < 9 && $(stat -f %z "$out/$name.png" 2>/dev/null || echo 0) < 130000 )); do sleep 4; done
 }
 shot warmup "${LOOK:-light}" 25
