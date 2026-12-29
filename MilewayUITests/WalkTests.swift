@@ -25,15 +25,19 @@ import XCTest
             if let e = all.allElementsBoundByIndex.first(where: seen) { e.tap(); return }
             // The parts of a road sit in a row that slides sideways. Everything else is further down.
             if id.hasPrefix("part-") {
-                let row = app.scrollViews.containing(.button, identifier: id).firstMatch
-                if turn < 3 { row.swipeLeft(velocity: .slow) } else { row.swipeRight(velocity: .slow) }
+                let parts = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'part-'")).allElementsBoundByIndex
+                guard let y = parts.first(where: seen)?.frame.midY else { sleep(1); continue }
+                func spot(_ x: CGFloat) -> XCUICoordinate { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width * x, dy: y)) }
+                let left = turn < 4
+                spot(left ? 0.8 : 0.2).press(forDuration: 0.05, thenDragTo: spot(left ? 0.25 : 0.75))
             } else { app.swipeUp(velocity: .slow) }
         }
         XCTFail("\(id) can't be reached", line: line)
     }
     private func see(_ text: String, _ app: XCUIApplication, line: UInt = #line) {
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch
-        XCTAssert(e.waitForExistence(timeout: 20), "\u{201C}\(text)\u{201D} is not on the screen", line: line)
+        if e.waitForExistence(timeout: 20) { return }
+        XCTFail("\u{201C}\(text)\u{201D} is not on the screen. It shows: " + app.staticTexts.allElementsBoundByIndex.prefix(24).map(\.label).joined(separator: " | "), line: line)
     }
 
     /// Map, follow a road, stop, jump, close, and the road's own page with all six parts.
@@ -70,7 +74,7 @@ import XCTest
         app.buttons["Clear"].firstMatch.tap()
         field.typeText("Denver to Kansas City")
         tap(app.staticTexts["Denver to Kansas City"].firstMatch, "two cities", in: app)
-        see("I-70", app)
+        see("One road all the way", app)
         button("back", app)
         button("search", app)
         field.tap(); field.typeText("qqqzzz")
