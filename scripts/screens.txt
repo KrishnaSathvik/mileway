@@ -1,5 +1,49 @@
-atlas 9 atlas -mwPart I-70
-atlas-west 9 atlas -mwPart I-5
-map-denver 14 map -mwAt -105,39.75,9.2
-map-rockies 14 map -mwAt -106.3,39.6,8
-map-exits 14 map -mwAt -104.99,39.78,12
+# name, seconds to wait, what to open, more switches. In the order a person meets them.
+01-atlas 10 atlas
+02-atlas-road 10 atlas -mwPart I-70
+03-layers 7 layers
+04-map-denver 14 map -mwAt -105,39.75,9.2
+05-map-exits 14 map -mwAt -104.99,39.78,12
+06-here 9 here -mwAt -105.95,39.62,265
+07-here-denied 6 here -mwDenied YES
+08-search 6 search -mwExample YES
+09-search-470 6 search -mwPart 470
+10-search-nothing 6 search -mwPart 9999
+11-ways 10 ways -mwPart Denver/Kansas_City
+12-crossing 9 crossing -mwPart COKS
+13-road-overview 9 road -mwPart I-70
+14-road-journey 9 road -mwPart I-70/journey -mwAt towns
+15-road-exits 9 road -mwPart I-70/journey -mwAt exits
+16-road-hills 9 road -mwPart I-70/geography
+17-road-connections 8 road -mwPart I-70/connections
+18-road-sights 8 road -mwPart I-70/sights
+19-road-history 7 road -mwPart I-70/history
+20-follow 14 follow -mwPart I-70 -mwAt 428
+21-follow-canyon 14 follow -mwPart I-70 -mwAt 352
+22-follow-border 14 follow -mwPart I-70 -mwAt 674
+23-follow-pass 14 follow -mwPart US-550 -mwAt 232
+24-discover 8 discover
+25-states 6 states
+26-colorado 10 state -mwPart CO
+27-cities 7 cities
+28-denver 10 city -mwPart denver
+29-denver-explained 10 city -mwPart denver -mwAt 7
+30-collection 9 collection -mwPart rockies
+31-rankings 7 rankings -mwPart highest
+32-lessons 6 lessons
+33-lesson-three 6 lesson -mwPart three
+34-lesson-split 9 lesson -mwPart split
+35-signs 6 signs
+36-time-machine 6 time -mwAt 1956
+37-compare 6 compare
+38-compare-result 10 compare -mwPart I-70/I-80
+39-compare-pick 7 pick
+40-saved 7 saved -mwExample YES
+41-saved-empty 6 saved
+42-list 7 list -mwExample YES
+43-passport 7 passport -mwExample YES
+44-passport-mark 7 passport -mwExample YES -mwAt mark
+45-poster 8 poster -mwPart I-70
+46-settings 6 settings
+47-offline 10 map -mwAt -104.99,39.74,13.5 -mwOffline YES
+48-town 9 town -mwPart St._Louis

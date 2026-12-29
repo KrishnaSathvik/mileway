@@ -42,8 +42,11 @@ public struct Source: Codable, Sendable, Hashable {
 
 /// What is known about a road's past, each part with its source.
 public struct Story: Codable, Sendable, Hashable {
+    public struct Event: Codable, Sendable, Hashable { public let year: Int, text: String }
+    /// The one thing to know about the road.
     public let lead: String
     public let text: [String]
+    public let dates: [Event]
     public let sources: [Source]
 }
 

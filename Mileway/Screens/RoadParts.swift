@@ -290,6 +290,31 @@ struct SightRow: View {
 
 // MARK: History
 
+/// One year on a piece of road that runs down the page.
+struct YearRow: View {
+    let event: Story.Event
+    let isLast: Bool
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(String(event.year)).font(.sign(20, .heavy, relativeTo: .title3)).foregroundStyle(Look.greenText)
+                Text(event.text).font(.reading).lineSpacing(3)
+            }
+            .padding(.bottom, isLast ? 6 : 20)
+        }
+        .padding(.leading, 34).frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .topLeading) {
+            ZStack(alignment: .top) {
+                Rectangle().fill(Look.asphalt).frame(width: 12)
+                Rectangle().fill(.clear).frame(width: 2).overlay { Dashes().stroke(.white, style: StrokeStyle(lineWidth: 1.6, dash: [7, 7])) }
+            }
+            .padding(.leading, 5).accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+    private struct Dashes: Shape { func path(in r: CGRect) -> Path { Path { $0.move(to: CGPoint(x: r.midX, y: 0)); $0.addLine(to: CGPoint(x: r.midX, y: r.maxY)) } } }
+}
+
 struct HistoryPart: View {
     let road: Road
     let detail: RoadDetail
@@ -301,7 +326,15 @@ struct HistoryPart: View {
         VStack(alignment: .leading, spacing: 0) {
             if let story {
                 Heading("Its story").padding(.top, 24)
+                Text(story.lead).font(.lead).lineSpacing(3).padding(.top, 10)
                 ForEach(story.text, id: \.self) { Text($0).font(.reading).lineSpacing(4).padding(.top, 12) }
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(story.dates.indices, id: \.self) { i in YearRow(event: story.dates[i], isLast: i == story.dates.count - 1) }
+                }
+                .padding(.top, 24)
+            } else if road.kind.isInterstate, let year = road.year {
+                Heading("Its story").padding(.top, 24)
+                Text("It has been an Interstate since \(String(year)).").font(.reading).padding(.top, 12)
             }
             let clues = Numbers.clues(for: road, parent: road.parent.flatMap(app.road))
             if !clues.isEmpty {
@@ -320,7 +353,7 @@ struct HistoryPart: View {
                 Heading("Names along the way").padding(.top, 32).padding(.bottom, 4)
                 ForEach(detail.names, id: \.name) { n in Fact(n.name, Settings.shared.units.text(n.miles)) }
             }
-            if story == nil && clues.isEmpty && detail.names.isEmpty {
+            if story == nil && clues.isEmpty && detail.names.isEmpty && !(road.kind.isInterstate && road.year != nil) {
                 Text("No history yet").font(.lead).padding(.top, 28)
                 Text("Mileway only tells what it can check, and it has nothing checked about this road’s past.").font(.reading).foregroundStyle(Look.quiet).padding(.top, 6)
             }
