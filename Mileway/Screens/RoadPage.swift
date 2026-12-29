@@ -22,7 +22,7 @@ struct RoadPage: View {
                         ScrollView {
                             LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
                                 RoadSignHeader(road: road, detail: detail, isBack: $isBack)
-                                Section { content(detail).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 40) } header: { PartTabs(part: $part) }
+                                Section { content(detail).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 40).background(Look.paper) } header: { PartTabs(part: $part) }
                             }
                         }
                         .background(alignment: .top) { Look.green.frame(height: 300) }
