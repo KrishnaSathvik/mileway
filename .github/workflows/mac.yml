@@ -105,7 +105,7 @@ jobs:
           tar -cf - $(ls *.jpg log.txt Package.resolved 2> /dev/null) | base64 -b 3000 | sed 's/^/SHOT:/'
       - uses: actions/upload-artifact@v4
         if: (startsWith(inputs.what, 'pictures') || startsWith(inputs.what, 'audit')) && !cancelled()
-        with: { name: "shots-${{ inputs.mac }}", path: shots }
+        with: { name: "shots-${{ inputs.mac }}-${{ inputs.what }}", path: shots }
       - name: Walk through the app as a new user
         if: inputs.what == 'tests' && steps.build.conclusion == 'success' && !cancelled()
         run: |
