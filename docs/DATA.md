@@ -25,7 +25,7 @@ Terrain Tiles on AWS, sampled along each line and smoothed. For nine roads the a
 
 ## Written parts
 
-- History: 98 roads have a written past, among them nearly every main Interstate. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
+- History: 129 roads have a written past: nearly every main Interstate, 25 US highways and most roads with a name. Each was written from its Wikipedia article, read in December 2026, in Mileway's own words, and links to it. All other Interstates show the year they joined the system. Other roads show what their number says and nothing else.
 - Cities: 56 metro areas. Denver and Kansas City were written by hand. The others are built by rules from the map: which side of the city a road is on, where it goes on to, what it joins (`cities.py`).
 - Collections and the time machine: `collect.py` and `moments.py`, each moment with its source.
 - Number rules: the Interstate and US highway articles on Wikipedia, which cite AASHTO.
