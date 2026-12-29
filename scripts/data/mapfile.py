@@ -2,7 +2,7 @@
 import pickle,json,math,os,sqlite3,gzip,struct,collections,re,sys,numpy as np,shapely,shapefile,time
 import pyarrow.parquet as pq
 from geo import NAME
-D='../mileway/Mileway/Resources/Data'
+D='/home/user/mileway/Mileway/Resources/Data'
 ID,order,FAM=pickle.load(open('ids.pkl','rb')); A=pickle.load(open('roads2.pkl','rb')); IX={r['id']:r for r in json.load(open(D+'/roads.json'))}; TO=pickle.load(open('joins.pkl','rb'))[2]
 MAXZ=10; EXT=4096; t0=time.time()
 def merc(g): return shapely.transform(g,lambda p:np.c_[(p[:,0]+180)/360,.5-np.log(np.tan(np.pi/4+np.radians(np.clip(p[:,1],-84.9,84.9))/2))/(2*np.pi)])
@@ -69,7 +69,7 @@ for i in order:
     r=IX[ID[i]]
     if not r['toll']: continue
     q=Q[i]; m0=0
-    det=json.load(open(f"{D}/roads/{r['id']}.json"))['toll']
+    det=json.load(open(f"detail_json/{r['id']}.json"))['toll']
     for l,a0,a1 in zip(A[i]['parts'],q['pm'][:-1],q['pm'][1:]):
         g=shapely.linestrings(l); L=g.length
         c=cum(l); c=a0+c/c[-1]*(a1-a0)
@@ -98,7 +98,7 @@ P=pickle.load(open('parks.pkl','rb')); parks=[(merc(shapely.centroid(g)),dict(na
 ex=[]; seen=collections.defaultdict(list)
 for i in order:
     if IX[ID[i]]['kind'] not in('main','city','toll'): continue
-    d=json.load(open(f"{D}/roads/{ID[i]}.json")); q=Q[i]
+    d=json.load(open(f"detail_json/{ID[i]}.json")); q=Q[i]
     cs=[(a0+cum(l)/cum(l)[-1]*(a1-a0),l) for l,a0,a1 in zip(A[i]['parts'],q['pm'][:-1],q['pm'][1:])]
     for e in d['exits']:
         for c,l in cs:
@@ -135,8 +135,8 @@ for z in ZS:
     m=la>px*(3.2 if z<9 else 2.6 if z<10 else 2.2)
     lo+=[('water',shapely.make_valid(x),{}) for x in shapely.simplify(ml[m],tol)]
     lo+=[('lines',x.simplify(tol),p) for x,p in LN if z>=2]
-    lo+=[('roads',x.simplify(tol*(1 if z<10 else .7)),p) for x,p,k in roads if z>=k]
-    lo+=[('toll',x.simplify(tol),p) for x,p,k in tolls if z>=k]
+    lo+=[('roads',x.simplify(tol*.4),p) for x,p,k in roads if z>=k]
+    lo+=[('toll',x.simplify(tol*.4),p) for x,p,k in tolls if z>=k]
     for n,L in(('places',places),('states',stl),('parks',parks),('exits',ex)): lo+=[(n,x,p) for x,p,k in L if z>=k and not(n=='states' and z>7)]
     G=np.array([x[1] for x in lo],object); tree=shapely.STRtree(G)
     b=shapely.bounds(region); todo=set()
