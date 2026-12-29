@@ -47,7 +47,7 @@ public struct Search: Sendable {
         let state = States.codes.filter { let n = Self.fold(States.name($0)); return n == q || (q.count > 2 && n.hasPrefix(q)) || ($0.lowercased() == q) }.prefix(4).map(Hit.state)
         let town = townHits(q)
         // A full match on a state or a big city beats roads whose name only contains the word.
-        if q.contains(where: \.isNumber) { result += state + town } else { result = Array(state) + town.prefix(3) + result + town.dropFirst(3) }
+        if q.contains(where: \.isNumber) { result += state + town } else { result = Array(state) + Array(town.prefix(3)) + result + Array(town.dropFirst(3)) }
         var seen = Set<String>()
         return Array(result.filter { seen.insert($0.id).inserted }.prefix(limit))
     }

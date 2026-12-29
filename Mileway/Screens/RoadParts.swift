@@ -29,7 +29,8 @@ struct HeightChart: View {
                         c.stroke(Path { $0.move(to: CGPoint(x: x, y: 0)); $0.addLine(to: CGPoint(x: x, y: h + 6)) }, with: .color(Look.ink.opacity(0.18)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                     for s in detail.states where s.miles / road.miles * w > 24 {
-                        c.draw(Text(s.code).font(.fixedSign(12, .bold)).foregroundStyle(Look.quiet), at: CGPoint(x: w * (s.from + s.to) / 2 / road.miles, y: h + 15))
+                        let share = (s.from + s.to) / 2 / road.miles
+                        c.draw(Text(s.code).font(.fixedSign(12, .bold)).foregroundStyle(Look.quiet), at: CGPoint(x: w * CGFloat(share), y: h + 15))
                     }
                     if let mile {
                         let x = w * mile / road.miles, v = detail.height(at: mile, of: road.miles)

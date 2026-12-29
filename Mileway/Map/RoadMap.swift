@@ -227,7 +227,7 @@ final class RoadMapView: UIView, MLNMapViewDelegate {
     }
 
     func mapView(_ mapView: MLNMapView, viewFor annotation: MLNAnnotation) -> MLNAnnotationView? {
-        annotation is MLNUserLocation ? HereAnnotation() : nil
+        annotation is MLNUserLocation ? HereAnnotation(reuseIdentifier: "here") : nil
     }
 }
 
