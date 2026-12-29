@@ -97,6 +97,8 @@ final class LandTile: @unchecked Sendable {
     private(set) var tiles: [HeightTile: LandTile] = [:]
     private var loading: [HeightTile: Task<Void, Never>] = [:]
     private var failed: [HeightTile: Date] = [:]
+    /// Squares still being made, those no longer wanted included. At top speed on a slow connection they would pile up without a limit.
+    private var running = 0
     /// Goes up each time a new square arrives.
     private(set) var version = 0
     private(set) var lastFailed = false
@@ -120,12 +122,16 @@ final class LandTile: @unchecked Sendable {
         let keep = Set(need)
         for (t, task) in loading where !keep.contains(t) { task.cancel(); loading[t] = nil }
         if tiles.count > 190 { for t in tiles.keys where !keep.contains(t) { tiles[t] = nil } }
-        for t in need where tiles[t] == nil && loading[t] == nil && loading.count < 14 {
+        for t in need where tiles[t] == nil && loading[t] == nil && loading.count < 14 && running < 36 {
             if let f = failed[t], f.timeIntervalSinceNow > -6 { continue }
             let device = device
+            running += 1
             loading[t] = Task { [weak self] in
-                let made = try? await Task.detached(priority: .userInitiated) { try await LandTile.make(t, device: device) }.value
-                guard let self, !Task.isCancelled else { return }
+                let work = Task.detached(priority: .userInitiated) { try await LandTile.make(t, device: device) }
+                let made = try? await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+                guard let self else { return }
+                running -= 1
+                guard !Task.isCancelled else { return }
                 loading[t] = nil
                 if let made { tiles[t] = made; version += 1; lastFailed = false } else { failed[t] = .now; lastFailed = true }
             }

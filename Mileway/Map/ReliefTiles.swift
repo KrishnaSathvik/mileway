@@ -84,11 +84,11 @@ actor Heights {
         if let task = loading[tile] { return try await task.value }
         let file = folder.appending(path: "\(tile.z)-\(tile.x)-\(tile.y).png")
         let task = Task.detached { [session] in
-            if let saved = try? Data(contentsOf: file), let m = Self.decode(saved) { return m }
+            if let saved = try? Data(contentsOf: file), let m = autoreleasepool(invoking: { Self.decode(saved) }) { return m }
             guard await !Settings.staysOffline else { throw URLError(.notConnectedToInternet) }
             let url = URL(string: "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/\(tile.z)/\(tile.x)/\(tile.y).png")!
             let (data, answer) = try await session.data(from: url)
-            guard (answer as? HTTPURLResponse)?.statusCode == 200, let m = Self.decode(data) else { throw URLError(.badServerResponse) }
+            guard (answer as? HTTPURLResponse)?.statusCode == 200, let m = autoreleasepool(invoking: { Self.decode(data) }) else { throw URLError(.badServerResponse) }
             try? data.write(to: file, options: .atomic)
             return m
         }
@@ -158,6 +158,7 @@ enum Hills {
             } }
             for try await (key, m) in group { parts[key] = m }
         }
+        try Task.checkCancellation()
         guard let middle = parts[4] else { throw URLError(.cannotDecodeContentData) }
         var h = [Float](repeating: 0, count: side * side)
         for y in 0..<side {
