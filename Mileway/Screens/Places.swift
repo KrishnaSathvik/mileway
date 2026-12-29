@@ -289,7 +289,7 @@ struct CityPage: View {
         let s = city.steps[now], r = app.road(s.road)
         return VStack(spacing: 0) {
             map(now).padding(.bottom, -30)
-            RoadBand(roads: city.steps.compactMap { app.road($0.road) }, picked: Binding(get: { s.road }, set: { id in if let i = city.steps.firstIndex(where: { $0.road == id }) { step = i } })).padding(.bottom, -14)
+            RoadBand(roads: city.steps.compactMap { app.road($0.road) }, picked: Binding(get: { s.road }, set: { id in if let i = city.steps.firstIndex(where: { $0.road == id }) { step = i } })).padding(.bottom, -8)
             VStack(alignment: .leading, spacing: 5) {
                 Text("Road \(now + 1) of \(city.steps.count)").font(.sign(15, .bold, relativeTo: .subheadline)).foregroundStyle(Look.greenText)
                 Text(s.role).font(.sign(24, .heavy, relativeTo: .title2)).minimumScaleFactor(0.7).lineLimit(2)

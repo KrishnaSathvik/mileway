@@ -220,9 +220,9 @@ private struct Dashboard: View {
             }
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 4)
+        .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 4)
         .background { HillTop().fill(Look.night).ignoresSafeArea(edges: .bottom).overlay(alignment: .top) { HillEdge().stroke(.white.opacity(0.9), lineWidth: 2) } }
-        .padding(.top, -14)
+        .padding(.top, -20)
         .buttonStyle(QuietPress())
     }
 }

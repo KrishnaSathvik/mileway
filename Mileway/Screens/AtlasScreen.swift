@@ -24,6 +24,7 @@ struct AtlasScreen: View {
                 .ignoresSafeArea(edges: .top)
             VStack(spacing: 10) {
                 top
+                if let away { note(away) }
                 Spacer()
                 tools
                 panel
@@ -68,6 +69,20 @@ struct AtlasScreen: View {
         return [MapMark(at: line.point(at: 0), kind: .end, text: road.start?.name ?? ""), MapMark(at: line.point(at: road.miles), kind: .end, text: road.end?.name ?? "")]
     }
 
+    /// What is missing without a connection. The highways themselves are all on the phone.
+    private var away: String? {
+        guard !app.isOnline else { return nil }
+        if settings.mapShows.look == .satellite { return "No connection, so the satellite pictures may be missing. The highways all work." }
+        return isSmall ? "No connection. The highways all work. The small streets come back when you’re online." : nil
+    }
+    private func note(_ text: String) -> some View {
+        Text(text).font(.small).foregroundStyle(Look.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            .background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats()
+            .padding(.horizontal, 16)
+    }
+
     // MARK: Parts
 
     private var top: some View {
@@ -106,7 +121,7 @@ struct AtlasScreen: View {
         VStack(spacing: 0) {
             if isSmall { small } else {
                 RoadBand(roads: neighbors, picked: Binding(get: { road.id }, set: { id in if let r = app.road(id) { pick(r, moves: r.miles < 300 || aim != .country) } }))
-                    .padding(.bottom, -8)
+                    .padding(.bottom, -2)
                 details.background(Look.paper)
             }
         }

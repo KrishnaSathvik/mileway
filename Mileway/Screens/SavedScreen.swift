@@ -26,7 +26,7 @@ struct SavedScreen: View {
                         Heading("Nothing saved yet")
                         HStack(alignment: .top, spacing: 14) {
                             Icon(.saved, size: 28).foregroundStyle(Look.greenText)
-                            Text("Tap this mark on any road, state, city or sight, and you find it here again.").font(.reading).lineSpacing(3)
+                            Text("Tap this mark on any road, state, city or sight, and you’ll find it here.").font(.reading).lineSpacing(3)
                         }
                         Button("Look at the map") { app.tab = .atlas }.buttonStyle(MainButton()).padding(.top, 12)
                     }

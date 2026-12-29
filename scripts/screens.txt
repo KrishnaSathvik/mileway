@@ -5,7 +5,7 @@
 04-map-denver 14 map -mwAt W105,39.75,9.2
 05-map-exits 14 map -mwAt W104.99,39.78,12
 06-here-ask 6 here
-07-here 9 here -mwAt W105.95,39.62,265
+07-here 9 here -mwAt W106.0288,39.6451,234
 08-here-denied 6 here -mwDenied YES
 09-search 6 search -mwExample YES
 10-search-470 6 search -mwPart 470
@@ -46,5 +46,5 @@
 45-passport-mark 7 passport -mwExample YES -mwAt mark
 46-poster 8 poster -mwPart I-70
 47-settings 6 settings
-48-offline 10 map -mwAt W104.99,39.74,13.5 -mwOffline YES
+48-offline 10 map -mwAt W104.95,39.75,11.4 -mwOffline YES
 49-town 9 town -mwPart St._Louis

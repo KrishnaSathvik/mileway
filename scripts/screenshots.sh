@@ -31,3 +31,15 @@ while read -r name wait open rest; do
   [[ -z "$name" || "$name" == \#* ]] && continue
   for look in light dark; do shot "$name-$look" $look "$wait" -mwOpen "$open" $rest; done
 done < scripts/screens.txt
+# A look at the largest letters, for people who need them. Only for checking.
+if [[ "${LOOK:-light}" == light ]]; then
+  xcrun simctl ui "$sim" content_size accessibility-large || true
+  shot 90-large-atlas-light light 7 -mwOpen atlas -mwPart I-70
+  shot 91-large-road-light light 7 -mwOpen road -mwPart I-70
+  shot 92-large-follow-light light 14 -mwOpen follow -mwPart I-70 -mwAt 428
+  shot 93-large-here-light light 9 -mwOpen here -mwAt W106.0288,39.6451,234
+  shot 94-large-compare-light light 7 -mwOpen compare -mwPart I-70/I-80
+  shot 95-large-saved-light light 7 -mwOpen saved -mwExample YES
+  shot 96-large-explained-light light 7 -mwOpen city -mwPart denver -mwAt 7
+  xcrun simctl ui "$sim" content_size large || true
+fi
