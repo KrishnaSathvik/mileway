@@ -248,6 +248,8 @@ import XCTest
     /// The largest text size must not hide the main actions.
     func testLargeText() {
         let app = start(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        XCTAssert(app.buttons["close-hint"].waitForExistence(timeout: 30))
+        XCTAssert(app.buttons["close-hint"].isHittable && app.buttons["layers"].isHittable, "The hint has room at the largest letters too")
         button("details", app)
         button("part-history", app)
         button("back", app)
