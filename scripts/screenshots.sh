@@ -23,7 +23,7 @@ shot() { # name, light or dark, seconds to wait, launch arguments
   if ! xcrun simctl spawn "$sim" launchctl list | grep -c mileway > /dev/null; then
     echo "::error title=closed::$name closed by itself"; "$(dirname "$0")/why.sh" "$sim" "$@" || true
   fi
-  while xcrun simctl io "$sim" screenshot "$out/$name.png" >/dev/null 2>&1; (( tries++ < 9 && $(stat -f %z "$out/$name.png" 2>/dev/null || echo 0) < 130000 )); do sleep 4; done
+  while xcrun simctl io "$sim" screenshot "$out/$name.png" >/dev/null 2>&1; (( tries++ < 9 && $(stat -f %z "$out/$name.png" 2>/dev/null || echo 0) < 95000 )); do sleep 4; done
 }
 shot warmup "${LOOK:-light}" 25
 rm -f "$out/warmup.png"
