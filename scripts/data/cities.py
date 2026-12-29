@@ -22,6 +22,7 @@ C=[('denver','Denver','CO',-104.99,39.74,24,['US-36','US-6','nw-parkway'],[]),('
 ('new-orleans','New Orleans','LA',-90.10,29.98,17,['US-90'],[]),('birmingham','Birmingham','AL',-86.81,33.50,16,['US-280'],[]),('oklahoma-city','Oklahoma City','OK',-97.52,35.48,16,[],['turner']),('tulsa','Tulsa','OK',-95.96,36.13,14,['US-75','US-169'],['turner','will-rogers']),('san-antonio','San Antonio','TX',-98.50,29.44,17,['US-281'],[]),('austin','Austin','TX',-97.75,30.29,18,['US-183'],[]),('el-paso','El Paso','TX',-106.42,31.80,15,['US-54'],[]),
 ('albuquerque','Albuquerque','NM',-106.64,35.10,12,[],[]),('phoenix','Phoenix','AZ',-112.03,33.47,24,['US-60'],[]),('las-vegas','Las Vegas','NV',-115.15,36.15,14,['US-95'],[]),('salt-lake-city','Salt Lake City','UT',-111.93,40.70,18,[],[]),('boise','Boise','ID',-116.25,43.60,12,[],[]),('portland','Portland','OR',-122.67,45.52,15,['US-26'],[]),('seattle','Seattle','WA',-122.30,47.58,23,[],[]),
 ('san-francisco','San Francisco Bay','CA',-122.23,37.70,28,['US-101'],['pch']),('san-jose','San Jose','CA',-121.90,37.34,15,['US-101'],[]),('sacramento','Sacramento','CA',-121.47,38.58,15,['US-50'],[]),('san-diego','San Diego','CA',-117.13,32.79,17,[],[]),('omaha','Omaha','NE',-96.02,41.25,13,[],[]),('des-moines','Des Moines','IA',-93.66,41.61,12,[],[]),('buffalo','Buffalo','NY',-78.84,42.92,15,[],['ny-thruway']),('hartford','Hartford','CT',-72.69,41.76,14,[],[]),('providence','Providence','RI',-71.42,41.81,14,[],[])]
+FIX=json.load(open('cityfix.json')) if __import__('os').path.exists('cityfix.json') else {}
 DIR=['east','northeast','north','northwest','west','southwest','south','southeast']
 def compass(dx,dy): return DIR[int(((math.degrees(math.atan2(dy,dx))+360+22.5)%360)//45)]
 def near4(s): return {'northeast':'north','southeast':'south','northwest':'north','southwest':'south'}.get(s,s)
@@ -58,6 +59,7 @@ for cid,name,st,lon,lat,reach,extra,skip in C:
         r=s['r']; kd=r['kind']; return ({'main':0,'city':1,'toll':2,'us':2.4,'state':3}[kd], s['d0'] if kd=='main' else (1 if s['sweep']>150 or r['dir']=='loop' else 0)*9+s['d0'])
     steps.sort(key=pr); st8=[s for s in steps if s['r']['kind']=='state']; 
     room=max(2,13-len([s for s in steps if s['r']['kind']!='state'])); st8=sorted(st8,key=lambda s:-s['L'])[:min(room,4)]; steps=[s for s in steps if s['r']['kind']!='state' or s in st8]
+    steps=[s for s in steps if s['i'] not in FIX.get(cid,{}).get('drop',[])]
     inter={s['i'] for s in steps}
     res=[]
     for s in steps:
@@ -101,11 +103,11 @@ for cid,name,st,lon,lat,reach,extra,skip in C:
         T=[t for t in T if t]
         res.append(dict(road=s['i'],**{'from':round(max(0,s['m0']),1),'to':round(min(r['mi'],s['m1']),1)},role=role,text=' '.join(T) or f"{round(s['L'])} miles of it are in the area."))
     m=[R[s['road']] for s in res]; mains=[r['short'] for r in m if r['kind']=='main']; three=[r['short'] for r in m if r['kind']=='city']
-    intro=(f"{lst(mains[:5])} {'meet' if len(mains)>1 else 'runs'} {'in' if len(mains)>1 else 'through'} {name}." if mains else f"{name} has {len(res)} highways.")
-    if len(three)>1: intro+=f" {len(three)} more roads with three numbers branch off them."
-    elif three: intro+=f" {three[0]} branches off to serve the city."
+    word=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve']
+    intro=(f"{lst(mains[:5])} are the main Interstates in {name}." if len(mains)>1 else f"{mains[0]} is the main Interstate in {name}." if mains else f"{word[len(res)]} highways carry the traffic in {name}.")
+    if len(three)>1: intro+=f" {word[len(three)]} more, all with three numbers, lead around the city, into it or across it."
+    elif three: intro+=f" {three[0]} belongs to the city alone."
     out.append(dict(id=cid,name=name,state=st,lon=lon,lat=lat,box=[round(v,3) for v in box],intro=intro,steps=res))
-FIX=json.load(open('cityfix.json')) if __import__('os').path.exists('cityfix.json') else {}
 for c in out:
     f=FIX.get(c['id'],{})
     if 'intro' in f: c['intro']=f['intro']

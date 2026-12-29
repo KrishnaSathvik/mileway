@@ -1,1 +1,133 @@
-{"denver": {"intro": "Three Interstates meet in Denver. Shorter roads link them, and three roads that meet end to end carry traffic around the outside.", "order": ["I-70", "I-25", "I-76-CO", "I-225", "I-270-CO", "CO-470", "e470", "nw-parkway", "US-36", "US-6"], "I-70": ["I-70 runs east and west", "It comes in from the Rockies, crosses the north side of the city and heads out onto the plains toward Kansas."], "I-25": ["I-25 runs north and south", "It passes right by downtown. South is Colorado Springs, north is Fort Collins and then Wyoming."], "I-76-CO": ["I-76 heads northeast", "It starts on the northwest side and leaves for Nebraska, where it meets I-80."], "I-225": ["I-225 is a shortcut on the southeast side", "It goes through Aurora and joins I-25 to I-70, so you can skip downtown. Its number comes from I-25."], "I-270-CO": ["I-270 is a shortcut on the northeast side", "It joins I-70 to I-25 and I-76 in about 7 miles. Its number comes from I-70."], "CO-470": ["C-470 is the southwest side loop", "It curves around the southwest suburbs along the foothills, from I-70 to I-25. It has no toll, apart from its express lanes."], "e470": ["E-470 is the east side loop", "It starts where C-470 ends and swings around the east side, past the airport. All 47 miles are a toll road."], "nw-parkway": ["Northwest Parkway finishes the loop", "It picks up where E-470 ends and carries on to the northwest side. It is a toll road too."], "US-36": ["US 36 goes to Boulder", "It leaves I-25 north of downtown and heads northwest to Boulder."], "US-6": ["US 6 goes west to Golden", "It leaves downtown as a freeway and heads for the foothills."]}, "kansas-city": {"intro": "Four Interstates meet in Kansas City, on both sides of the line between Missouri and Kansas. I-435 circles the whole area.", "order": ["I-70", "I-35", "I-29", "I-49", "I-435", "I-470-MO", "I-635-KS", "I-670-KS", "US-71"], "I-70": ["I-70 runs east and west", "It crosses the whole area through both downtowns. West is Topeka, east is St. Louis."], "I-35": ["I-35 runs north and south", "It comes up from Wichita, crosses downtown and goes on to Des Moines."], "I-29": ["I-29 starts here and heads north", "It passes the airport and follows the Missouri River toward Omaha."], "I-49": ["I-49 starts here and heads south", "It leaves from the south side for Joplin and Arkansas."], "I-435": ["I-435 is the ring around Kansas City", "It goes all the way around, 83 miles in two states, so you can get past the city without driving through the middle. Its number comes from I-35."], "I-470-MO": ["I-470 serves the southeast side", "It leaves I-435 and passes through Lee\u2019s Summit on its way to I-70. Its number comes from I-70."], "I-635-KS": ["I-635 is a link on the Kansas side", "It joins I-35 to I-70 and then crosses the Missouri River to reach I-29. Its number comes from I-35."], "I-670-KS": ["I-670 cuts across downtown", "It runs just south of I-70, straight across the state line, and joins it again on the other side."], "US-71": ["US 71 heads south from downtown", "It runs from downtown to the south side, where I-49 takes over."]}}
+{
+ "denver": {
+  "intro": "Three Interstates meet in Denver. Shorter roads link them, and three roads that meet end to end carry traffic around the outside.",
+  "order": [
+   "I-70",
+   "I-25",
+   "I-76-CO",
+   "I-225",
+   "I-270-CO",
+   "CO-470",
+   "e470",
+   "nw-parkway",
+   "US-36",
+   "US-6"
+  ],
+  "I-70": [
+   "I-70 runs east and west",
+   "It comes in from the Rockies, crosses the north side of the city and heads out onto the plains toward Kansas."
+  ],
+  "I-25": [
+   "I-25 runs north and south",
+   "It passes right by downtown. South is Colorado Springs, north is Fort Collins and then Wyoming."
+  ],
+  "I-76-CO": [
+   "I-76 heads northeast",
+   "It starts on the northwest side and leaves for Nebraska, where it meets I-80."
+  ],
+  "I-225": [
+   "I-225 is a shortcut on the southeast side",
+   "It goes through Aurora and joins I-25 to I-70, so you can skip downtown. Its number comes from I-25."
+  ],
+  "I-270-CO": [
+   "I-270 is a shortcut on the northeast side",
+   "It joins I-70 to I-25 and I-76 in about 7 miles. Its number comes from I-70."
+  ],
+  "CO-470": [
+   "C-470 is the southwest side loop",
+   "It curves around the southwest suburbs along the foothills, from I-70 to I-25. It has no toll, apart from its express lanes."
+  ],
+  "e470": [
+   "E-470 is the east side loop",
+   "It starts where C-470 ends and swings around the east side, past the airport. All 47 miles are a toll road."
+  ],
+  "nw-parkway": [
+   "Northwest Parkway finishes the loop",
+   "It picks up where E-470 ends and carries on to the northwest side. It is a toll road too."
+  ],
+  "US-36": [
+   "US 36 goes to Boulder",
+   "It leaves I-25 north of downtown and heads northwest to Boulder."
+  ],
+  "US-6": [
+   "US 6 goes west to Golden",
+   "It leaves downtown as a freeway and heads for the foothills."
+  ]
+ },
+ "kansas-city": {
+  "intro": "Four Interstates meet in Kansas City, on both sides of the line between Missouri and Kansas. I-435 circles the whole area.",
+  "order": [
+   "I-70",
+   "I-35",
+   "I-29",
+   "I-49",
+   "I-435",
+   "I-470-MO",
+   "I-635-KS",
+   "I-670-KS",
+   "US-71"
+  ],
+  "I-70": [
+   "I-70 runs east and west",
+   "It crosses the whole area through both downtowns. West is Topeka, east is St. Louis."
+  ],
+  "I-35": [
+   "I-35 runs north and south",
+   "It comes up from Wichita, crosses downtown and goes on to Des Moines."
+  ],
+  "I-29": [
+   "I-29 starts here and heads north",
+   "It passes the airport and follows the Missouri River toward Omaha."
+  ],
+  "I-49": [
+   "I-49 starts here and heads south",
+   "It leaves from the south side for Joplin and Arkansas."
+  ],
+  "I-435": [
+   "I-435 is the ring around Kansas City",
+   "It goes all the way around, 83 miles in two states, so you can get past the city without driving through the middle. Its number comes from I-35."
+  ],
+  "I-470-MO": [
+   "I-470 serves the southeast side",
+   "It leaves I-435 and passes through Lee’s Summit on its way to I-70. Its number comes from I-70."
+  ],
+  "I-635-KS": [
+   "I-635 is a link on the Kansas side",
+   "It joins I-35 to I-70 and then crosses the Missouri River to reach I-29. Its number comes from I-35."
+  ],
+  "I-670-KS": [
+   "I-670 cuts across downtown",
+   "It runs just south of I-70, straight across the state line, and joins it again on the other side."
+  ],
+  "US-71": [
+   "US 71 heads south from downtown",
+   "It runs from downtown to the south side, where I-49 takes over."
+  ]
+ },
+ "dallas": {
+  "intro": "I-35E, I-30, I-45 and I-20 are the main Interstates in Dallas. I-635 and three toll roads carry the traffic around the outside.",
+  "drop": [
+   "I-35"
+  ]
+ },
+ "minneapolis": {
+  "intro": "I-35 splits in two here, with one half for each city, and I-94 joins them. I-494 and I-694 make a ring around both.",
+  "drop": [
+   "I-35"
+  ],
+  "I-35W-MN": [
+   "I-35W goes through Minneapolis",
+   "It leaves I-35 in the south, passes downtown and joins I-35 again in the north. The W is for west."
+  ],
+  "I-35E-MN": [
+   "I-35E goes through St. Paul",
+   "It is the other half of I-35. The E is for east."
+  ]
+ },
+ "san-francisco": {
+  "intro": "I-80 is the only main Interstate that gets here. Six roads with three numbers do the rest, on both sides of the water and across it."
+ },
+ "san-jose": {
+  "intro": "No main Interstate comes to San Jose. Three of their branches do, and so do US 101 and three state freeways."
+ }
+}
