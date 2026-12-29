@@ -5,11 +5,11 @@ enum Look {
     static let green = Color(light: 0x006747, dark: 0x006B4B)
     /// Green for words and lines, lighter at night so it can be read.
     static let greenText = Color(light: 0x006747, dark: 0x5CC79D)
-    static let asphalt = Color(light: 0x17191A, dark: 0x232729)
+    static let asphalt = Color(light: 0x17191A, dark: 0x384144)
     /// Behind the road band and the driving screen.
     static let night = Color(light: 0x17191A, dark: 0x0A0D0C)
     static let paper = Color(light: 0xFFFFFF, dark: 0x0F1513)
-    static let raised = Color(light: 0xFFFFFF, dark: 0x1A2320)
+    static let raised = Color(light: 0xFFFFFF, dark: 0x222D29)
     static let tint = Color(light: 0xECF2EE, dark: 0x1A2320)
     static let ink = Color(light: 0x17191A, dark: 0xF1F5F3)
     static let quiet = Color(light: 0x53605B, dark: 0xA3B3AB)
