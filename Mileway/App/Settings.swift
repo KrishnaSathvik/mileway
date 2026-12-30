@@ -26,9 +26,10 @@ import SwiftUI
         if Launch.resets { for key in ["knowsBand", "startedOn", "knowsRide"] { box.removeObject(forKey: key) } }
         // Pictures of the other screens are taken as they look once the hint is gone.
         knowsBand = box.bool(forKey: "knowsBand") || (Launch.open != nil && Launch.at != "hint")
-        startedOn = (box.object(forKey: "startedOn") as? Double).map(Date.init(timeIntervalSince1970:))
+        var day = (box.object(forKey: "startedOn") as? Double).map(Date.init(timeIntervalSince1970:))
         // Pictures of other screens leave the welcome out. The hint belongs to the first day.
-        if startedOn == nil, let open = Launch.open, open != "welcome" { startedOn = Launch.at == "hint" ? .now : .distantPast }
+        if day == nil, let open = Launch.open, open != "welcome" { day = Launch.at == "hint" ? .now : .distantPast }
+        startedOn = day
         knowsRide = box.bool(forKey: "knowsRide") || (Launch.open != nil && !Launch.isExample)
         units = Units(rawValue: box.string(forKey: "units") ?? "") ?? .miles
         look = Look(rawValue: box.string(forKey: "look") ?? "") ?? .system
