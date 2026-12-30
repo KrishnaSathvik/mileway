@@ -10,6 +10,8 @@ xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging -
 
 shot() { # name, light or dark, seconds to wait, launch arguments
   local name="$1" look="$2" wait="$3"; shift 3
+  # GitHub stops a job after 100 minutes, and then nothing is left. Better a few pictures less.
+  (( SECONDS < 60 * 60 )) || { echo "No time left for $name"; return; }
   if [[ -n "$only" && "$name" != warmup && ! "$name" =~ $only ]]; then return; fi
   if [[ -n "${LOOK:-}" && "$name" != warmup && "$look" != "$LOOK" ]]; then return; fi
   xcrun simctl ui "$sim" appearance "$look"

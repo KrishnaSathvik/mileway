@@ -17,7 +17,7 @@ pages() { # simulator, list, mark at the end of the names, more switches
   xcrun simctl install "$1" "$app"
   while read -r name most rest <&3; do
     [[ -z "$name" || "$name" == \#* ]] && continue
-    (( SECONDS - start < 72 * 60 )) || { echo "No time left for $name"; continue; }
+    (( SECONDS - start < 58 * 60 )) || { echo "No time left for $name"; continue; }
     last=
     for (( n = 1; n <= most; n++ )); do
       file="$out/$name-$n$3.png"; tries=0
