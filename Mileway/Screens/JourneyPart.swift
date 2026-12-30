@@ -112,7 +112,7 @@ struct JourneyPart: View {
         return VStack(spacing: 0) {
             choice.background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(12)
             ScrollView {
-                if show == .sights { SightsPart(road: road, detail: detail, isBack: isBack).padding(.bottom, 80) } else {
+                if show == .sights { SightsPart(road: road, detail: detail, isBack: isBack, showsAll: opensSights).padding(.bottom, 80) } else {
                 LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
                     ForEach(parts) { s in
                         Section {
@@ -385,7 +385,9 @@ private final class JourneyArt: UIView {
         }
         // Where the road winds, stops far apart on the road can come close on the screen. Then the bigger one stays.
         var rows: [(item: Item, name: String, font: UIFont, label: CGRect)] = []
-        let order = items.filter { $0.at.y > -30 && $0.at.y < bounds.height + 30 }.sorted { ($0.isPicked ? 0 : 1, $0.stop.weight, $0.stop.mile) < ($1.isPicked ? 0 : 1, $1.stop.weight, $1.stop.mile) }
+        let inside: [Item] = items.filter { $0.at.y > -30 && $0.at.y < bounds.height + 30 }
+        func key(_ i: Item) -> (Int, Double, Double) { (i.isPicked ? 0 : 1, i.stop.weight, i.stop.mile) }
+        let order: [Item] = inside.sorted { key($0) < key($1) }
         for i in order where !rows.contains(where: { abs($0.item.at.y - i.at.y) < 25 }) {
             let rank: Int = if case .town(let r) = i.stop.kind { r } else { 2 }
             let font = UIFont.sign(rank == 1 || i.isPicked ? 19 : 16, rank == 3 ? .semibold : .bold), name = fit(i.stop.name, font, max(bounds.width - i.at.x - 22, 90))

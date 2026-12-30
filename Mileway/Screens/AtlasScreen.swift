@@ -20,12 +20,17 @@ struct AtlasScreen: View {
 
     private var road: Road { app.road(picked) ?? app.todaysRoad }
     private var settings: Settings { .shared }
+    /// What lies over the map, so that the country is drawn in the free part.
+    private var covered: UIEdgeInsets {
+        let more: CGFloat = showsHint && height > 640 ? 58 : 0
+        return UIEdgeInsets(top: above + 69, left: 14, bottom: bottom + 62 + more, right: 14)
+    }
     private var showsHint: Bool { !settings.knowsBand && !isSmall }
 
     var body: some View {
         ZStack(alignment: .bottom) {
             RoadMap(shows: settings.mapShows, picked: road.id, marks: ends, view: aim,
-                    covered: UIEdgeInsets(top: above + 69, left: 14, bottom: bottom + 62 + (showsHint && height > 640 ? 58 : 0), right: 14), showsPerson: app.here.status == .found && Launch.at == nil,
+                    covered: covered, showsPerson: app.here.status == .found && Launch.at == nil,
                     summary: "Map of the United States with \(road.title) in green",
                     tapped: { tapped($0) }, moved: { if !isSmall { isBare = false; withAnimation(.snappy) { isSmall = true } } },
                     rested: { if isSmall { fit(to: $0, zoom: $1) } })
@@ -209,12 +214,12 @@ struct AtlasScreen: View {
                 if road.kind == .main || road.kind == .us {
                     // The band holds one direction at a time. This brings the other half of the numbers.
                     Button { turn(road.isEastWest ? .up : .across) } label: {
-                        HStack(spacing: 5) { Text(road.isEastWest ? "Show north to south roads" : "Show east to west roads"); Icon(.swap, size: 16) }.frame(minHeight: 36).contentShape(.rect)
+                        HStack(spacing: 5) { Text(road.isEastWest ? "Show north to south roads" : "Show east to west roads"); Icon(.swap, size: 16) }.frame(minHeight: 32).contentShape(.rect)
                     }
                     .buttonStyle(QuietPress()).foregroundStyle(Look.greenText).accessibilityIdentifier("turn-band")
                 }
             }
-            .font(.sign(14.5, .bold, relativeTo: .subheadline)).lineLimit(1).minimumScaleFactor(0.75).frame(minHeight: 36)
+            .font(.sign(14.5, .bold, relativeTo: .subheadline)).lineLimit(1).minimumScaleFactor(0.75).frame(minHeight: 32)
             HStack(spacing: 6) {
                 // A number stays on one line. Only a long name takes two.
                 Text(road.title).font(.pageTitle).lineLimit(road.digits == nil ? 2 : 1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)

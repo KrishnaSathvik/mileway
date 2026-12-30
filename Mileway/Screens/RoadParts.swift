@@ -228,6 +228,8 @@ struct SightsPart: View {
     let road: Road
     let detail: RoadDetail
     var isBack = false
+    /// Nothing left out, for someone who comes for one saved sight.
+    var showsAll = false
     @State private var pick = Pick.all
     @State private var limit = 25
     @Environment(AppModel.self) private var app
@@ -236,7 +238,7 @@ struct SightsPart: View {
     private var shown: [RoadDetail.Sight] {
         let fits = detail.sights.filter { s in
             switch pick {
-            case .all: s.kind != .river || s.size > 0 || detail.sights.count < 60
+            case .all: showsAll || s.kind != .river || s.size > 0 || detail.sights.count < 60
             case .parks: [.np, .nat, .sp].contains(s.kind)
             case .crossings: [.tunnel, .bridge, .pass, .river].contains(s.kind)
             }
@@ -251,10 +253,10 @@ struct SightsPart: View {
                 Text("Mileway has no parks, bridges, tunnels or passes on file for this road.").font(.reading).foregroundStyle(Look.quiet).padding(.top, 6)
             } else {
                 Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Bridges, tunnels")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.bottom, 6)
-                let all = shown
+                let all = shown, most = showsAll ? all.count : limit
                 if all.isEmpty { Text("None of these along \(road.short).").font(.reading).foregroundStyle(Look.quiet).padding(.top, 16) }
-                ForEach(all.prefix(limit)) { s in SightRow(sight: s, road: road, states: detail.states(of: s).map(States.name)); Rule().padding(.leading, 52) }
-                if all.count > limit { Button("Show \(min(all.count - limit, 40)) more") { limit += 40 }.buttonStyle(SecondButton()).padding(.top, 14) }
+                ForEach(all.prefix(most)) { s in SightRow(sight: s, road: road, states: detail.states(of: s).map(States.name), isBack: isBack); Rule().padding(.leading, 52) }
+                if all.count > most { Button("Show \(min(all.count - limit, 40)) more") { limit += 40 }.buttonStyle(SecondButton()).padding(.top, 14) }
                 Text("Distances to parks are in a straight line. The drive is longer.").font(.small).foregroundStyle(Look.quiet).padding(.top, 14)
             }
         }
@@ -277,6 +279,8 @@ struct SightRow: View {
     let sight: RoadDetail.Sight
     let road: Road
     let states: [String]
+    /// Counts the miles from the other end, like the other stops.
+    var isBack = false
     @Environment(AppModel.self) private var app
 
     private var place: String {
@@ -285,13 +289,13 @@ struct SightRow: View {
     }
 
     var body: some View {
-        let u = Settings.shared.units, on = app.keep.all.has(.sight, sight.name, on: road.id)
+        let u = Settings.shared.units, on = app.keep.all.has(.sight, sight.name, on: road.id), mile = isBack ? road.miles - sight.mile : sight.mile
         HStack(spacing: 14) {
             Icon(sight.kind.glyph, size: 24).foregroundStyle(Look.greenText).frame(width: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sight.name).font(.strong)
                 Text("\(sight.label) \(place)").font(.small).foregroundStyle(Look.quiet)
-                Text(sight.isOnTheRoad ? "On the road, \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))" : "\(u.text(sight.away.rounded())) away from \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))").font(.small).foregroundStyle(Look.quiet)
+                Text(sight.isOnTheRoad ? "On the road, \(u == .miles ? "mile" : "kilometer") \(u.number(mile.rounded()))" : "\(u.text(sight.away.rounded())) away from \(u == .miles ? "mile" : "kilometer") \(u.number(mile.rounded()))").font(.small).foregroundStyle(Look.quiet)
             }
             Spacer(minLength: 0)
             Button { app.keep.change { $0.toggle(.init(kind: .sight, ref: sight.name, road: road.id, mile: sight.mile)) } } label: { Icon(.saved, size: 20, isFilled: on).frame(width: 44, height: 44) }

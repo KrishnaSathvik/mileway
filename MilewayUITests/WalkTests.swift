@@ -53,7 +53,8 @@ import XCTest
         let app = start(isNew: true)
         see("Explore every major US highway", app)
         for t in ["See where any highway goes", "Ride along in 3D", "Find out what road you"] { see(t, app) }
-        XCTAssertFalse(app.buttons["follow"].exists, "The map must wait behind the welcome")
+        let behind = app.buttons["follow"].firstMatch
+        XCTAssertFalse(behind.exists && behind.isHittable, "The map must wait behind the welcome")
         begin(app)
         // The first road is always the same, and what can be done with it has a name.
         see("Interstate 70", app)

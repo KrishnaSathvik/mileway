@@ -7,13 +7,13 @@ struct RoadPage: View {
     @State var part: RoadPart
     @State private var isBack = false
     /// The stops open with the list of sights, for example from a saved one.
-    private let opensSights: Bool
+    @State private var opensSights: Bool
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
 
     init(road: Road, part: RoadPart) {
         self.road = road
-        opensSights = part == .sights
+        _opensSights = State(initialValue: part == .sights)
         _part = State(initialValue: part == .sights ? .journey : part)
     }
 
@@ -42,7 +42,7 @@ struct RoadPage: View {
             app.keep.change { $0.saw(road.id); $0.explored(road.id) }
             app.hidesTabs = part == .journey
         }
-        .onChange(of: part) { app.hidesTabs = part == .journey }
+        .onChange(of: part) { app.hidesTabs = part == .journey; if part != .journey { opensSights = false } }
         .onDisappear { app.hidesTabs = false }
     }
 

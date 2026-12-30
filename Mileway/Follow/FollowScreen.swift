@@ -67,7 +67,7 @@ private struct FollowView: View {
             if !Task.isCancelled, !isFlat, !report.isReady { isFlat = true; note = "The 3D view is slow to load, so here is the flat map." }
         }
         .task {
-            guard showsHint, !Launch.isExample else { return }
+            guard showsHint, !Launch.isExample, !Launch.resets else { return }
             try? await Task.sleep(for: .seconds(30))
             withAnimation { showsHint = false }
         }
@@ -223,9 +223,11 @@ private struct Dashboard: View {
         VStack(spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(u.upNumber(drive.detail.height(at: drive.calmMile, of: drive.road.miles))).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
-                Text("\(u.upWord) above sea level").font(.sign(15, .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.7)
+                // As much as there is room for beside the two numbers.
+                ViewThatFits(in: .horizontal) { Text("\(u.upWord) above sea level"); Text("\(u.upWord) high"); Text(u == .miles ? "ft" : "m") }
+                    .font(.sign(15, .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
                 Spacer()
-                Text(u == .miles ? "Mile" : "Kilometer").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75))
+                Text(u == .miles ? "Mile" : "Kilometer").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).fixedSize()
                 Text(u.number(drive.done.rounded())).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
             }
             HillTimeline(drive: drive).frame(height: 104)
