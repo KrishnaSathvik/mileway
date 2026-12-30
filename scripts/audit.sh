@@ -13,7 +13,7 @@ pages() { # simulator, list, mark at the end of the names, more switches
   local list left; list="$(mktemp)"; left="$(mktemp)"; grep -E "^($only)" "$2" > "$list"
   # audit-big-1 to audit-big-4 each take a quarter of the pages.
   [[ "$what" =~ big-([1-4])$ ]] && { awk -v n="${BASH_REMATCH[1]}" 'NR % 4 == n % 4' "$list" > "$left"; cp "$left" "$list"; }
-  local wait=5 name most open rest n last file tries; [[ "$(uname -m)" == arm64 ]] || wait=11
+  local wait=5 name most open rest n last file tries; [[ "$(uname -m)" == arm64 ]] || wait=16
   xcrun simctl install "$1" "$app"
   while read -r name most rest <&3; do
     [[ -z "$name" || "$name" == \#* ]] && continue

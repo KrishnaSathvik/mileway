@@ -38,15 +38,15 @@ struct DiscoverScreen: View {
                 .padding(.leading, Look.side).padding(.trailing, 14).padding(.top, 6)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: size.isAccessibilitySize ? 1 : 2), spacing: 20) {
                     tile("Cities", "\(app.content.cities.count) cities, road by road", .cities) { if let c = app.content.city("kansas-city") { CityDrawing(city: c).padding(4) } }
-                    tile("States", "Every highway in your state", .states) { Sketch(lines: [], strong: ["CO"]).landColors(Look.bar, Look.land).padding(.horizontal, 6) }
+                    tile("States", "What runs through yours", .states) { Sketch(lines: [], strong: ["CO"]).landColors(Look.bar, Look.land).padding(.horizontal, 6) }
                     tile("Road collections", "Coast to coast, road trips and more", .collections) { Sketch(coast, color: Look.greenText, width: 2.6).landColors(Look.bar, Look.land).padding(.horizontal, 6) }
                     tile("Records", "The longest, the highest and more", .rankings()) { bars }
-                    tile("Road numbers", "What 70, 95 or 435 tells you", .lessons) { numbers }
+                    tile("Road numbers", "What they tell you", .lessons) { numbers }
                     tile("Road signs", "What the shapes and colors mean", .signs) { sign }
                 }
                 .padding(.horizontal, Look.side).padding(.top, 10)
 
-                Heading("A road by chance").padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 12)
+                Heading("Surprise me").padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 12)
                 if let r = surprise { SurpriseRoad(road: r) { withAnimation(.snappy) { surprise = app.randomRoad(besides: r.id) } } }
 
                 Heading("Through the years").padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 4)
@@ -88,7 +88,7 @@ struct DiscoverScreen: View {
             ForEach(Array(long)) { r in
                 HStack(spacing: 8) {
                     SignView(r, height: 24).frame(width: 27)
-                    GeometryReader { g in RoundedRectangle(cornerRadius: 3).fill(r == long.first ? Look.greenText : Look.asphalt).frame(width: g.size.width * r.miles / most) }.frame(height: 14)
+                    GeometryReader { g in RoundedRectangle(cornerRadius: 3).fill(r == long.first ? Look.greenText : Look.ink).frame(width: g.size.width * r.miles / most) }.frame(height: 14)
                 }
             }
         }

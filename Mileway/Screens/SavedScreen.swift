@@ -248,7 +248,7 @@ struct PassportPage: View {
                     }
                     if showsDriven {
                         // The way out of marking is "Done" at the top, where it stays while the signs scroll.
-                        if isMarking { Text("Tap every sign you have driven under.").font(.strong).padding(.top, 16) } else {
+                        if isMarking { Text("Tap the sign of every road you’ve driven.").font(.strong).padding(.top, 16) } else {
                             Button("Mark roads you’ve driven") { withAnimation(.snappy) { isMarking = true } }.buttonStyle(MainButton()).padding(.top, 20).accessibilityIdentifier("mark-driven")
                         }
                     }

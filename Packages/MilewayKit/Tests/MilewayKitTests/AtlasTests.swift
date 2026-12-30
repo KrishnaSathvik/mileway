@@ -169,4 +169,11 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         for s in c.stories.values { all.append(s.lead); all += s.text; for d in s.dates { all.append(d.text) } }
         for t in all { for w in ["concurren", "auxiliary", "terminus", "corridor", "decommission", "designat", "controlled-access", "segment", "—", "–"] { #expect(!t.lowercased().contains(w), "\(w) in: \(t)") } }
     }
+
+    @Test func kindsReadWellInsideASentence() {
+        #expect(RoadKind.city.pluralInside == "city Interstates")
+        #expect(RoadKind.us.pluralInside == "US highways")
+        #expect(RoadKind.main.labelInside == "Interstate")
+        #expect(RoadKind.scenic.labelInside == "scenic road")
+    }
 }

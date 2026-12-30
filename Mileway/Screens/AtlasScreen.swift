@@ -13,6 +13,9 @@ struct AtlasScreen: View {
     @State private var isBare = false
     @State private var sheet: Sheet?
     @State private var bottom: CGFloat = 330
+    /// Room for the clock above the map, and the height of the screen below it.
+    @State private var above: CGFloat = 59
+    @State private var height: CGFloat = 704
     private enum Sheet: String, Identifiable { case layers, here, settings, thanks; var id: String { rawValue } }
 
     private var road: Road { app.road(picked) ?? app.todaysRoad }
@@ -22,7 +25,7 @@ struct AtlasScreen: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             RoadMap(shows: settings.mapShows, picked: road.id, marks: ends, view: aim,
-                    covered: UIEdgeInsets(top: 128, left: 14, bottom: bottom + 62 + (showsHint ? 58 : 0), right: 14), showsPerson: app.here.status == .found && Launch.at == nil,
+                    covered: UIEdgeInsets(top: above + 69, left: 14, bottom: bottom + 62 + (showsHint && height > 640 ? 58 : 0), right: 14), showsPerson: app.here.status == .found && Launch.at == nil,
                     summary: "Map of the United States with \(road.title) in green",
                     tapped: { tapped($0) }, moved: { if !isSmall { isBare = false; withAnimation(.snappy) { isSmall = true } } },
                     rested: { if isSmall { fit(to: $0, zoom: $1) } })
@@ -39,6 +42,9 @@ struct AtlasScreen: View {
             }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
+        // On a small iPhone the country would shrink to a stamp above the hint. There the buttons may lie on its south for a while.
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { above = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         .page()
         .onAppear { if picked.isEmpty { picked = app.todaysRoad.id } }
         .sheet(item: $sheet) { which in

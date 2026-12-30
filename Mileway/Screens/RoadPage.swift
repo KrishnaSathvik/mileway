@@ -176,13 +176,12 @@ struct OverviewPart: View {
     var body: some View {
         let units = Settings.shared.units
         VStack(alignment: .leading, spacing: 0) {
-            RoadStrip(road: road, detail: detail).frame(height: 214)
-                .overlay(alignment: .bottomLeading) {
-                    Button { app.follow = FollowRequest(road: road.id, isReversed: isBack) } label: {
-                        HStack(spacing: 10) { Image(systemName: "play.fill").font(.system(size: 15)); Text("Ride along in 3D") }
-                    }
-                    .buttonStyle(MainButton(isFull: false)).padding(14).accessibilityIdentifier("follow")
-                }
+            RoadStrip(road: road, detail: detail).frame(height: 196)
+            // Under the map and not on it, where it would cover the end of some roads.
+            Button { app.follow = FollowRequest(road: road.id, isReversed: isBack) } label: {
+                HStack(spacing: 10) { Image(systemName: "play.fill").font(.system(size: 15)); Text("Ride along in 3D") }
+            }
+            .buttonStyle(MainButton()).padding(.horizontal, Look.side).padding(.top, 14).accessibilityIdentifier("follow")
             StateRibbon(road: road, detail: detail) { app.open(.state($0)) }.padding(.horizontal, Look.side).padding(.top, 18)
             Text(app.content.stories[road.id]?.lead ?? Describe.lead(road, detail, app.atlas, units))
                 .font(.sign(20, .bold, relativeTo: .title3)).lineSpacing(3).padding(.horizontal, Look.side).padding(.top, 20)
@@ -215,7 +214,7 @@ struct OverviewPart: View {
     private func figures(_ u: Units) -> [(String, String)] {
         var f: [(String, String)] = []
         if road.states.count > 1 { f.append(("\(road.states.count)", "states")) } else { f.append((u.number(road.miles), u.word(for: road.miles))) }
-        if let n = Describe.rank(road, by: .longest, in: app.atlas), [.main, .us, .city].contains(road.kind) { f.append((Words.place(n), "longest \(road.kind.label)")) }
+        if let n = Describe.rank(road, by: .longest, in: app.atlas), [.main, .us, .city].contains(road.kind) { f.append((Words.place(n), "longest \(road.kind.labelInside)")) }
         if let y = road.year { f.append(("\(y)", road.isOpeningYear ? "first opened" : "got its number")) } else { f.append((u.upNumber(road.topFeet), "\(u.upWord) at its highest")) }
         return f
     }
@@ -282,7 +281,7 @@ struct RoadStrip: View {
     var body: some View {
         RoadMap(shows: MapShows(look: Settings.shared.mapShows.look, kinds: [], signs: false, towns: false),
                 lines: [MapLine(id: road.id, points: app.atlas.line(road).parts.map(\.points), color: UIColor(Color(light: 0x17191A, dark: 0xE9EFEC)), width: 6.5, hasPaint: true)],
-                marks: marks, view: MapAim(aim: .box(road.box, most: 11.5)), covered: UIEdgeInsets(top: 34, left: 46, bottom: 62, right: 46), isInteractive: false,
+                marks: marks, view: MapAim(aim: .box(road.box, most: 11.5)), covered: UIEdgeInsets(top: 34, left: 46, bottom: 34, right: 46), isInteractive: false,
                 summary: "Map of \(road.title)")
     }
 

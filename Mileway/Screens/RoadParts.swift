@@ -103,7 +103,7 @@ struct GeographyPart: View {
                     .frame(height: 18).accessibilityHidden(true)
                     Text("\(road.tollMiles > road.miles * 0.85 ? "Most of it is a toll road." : "About \(u.text(road.tollMiles.rounded())) of it are toll roads, shown in green.")").font(.reading).foregroundStyle(Look.quiet).padding(.top, 10)
                 }
-                Heading("Compared with other \(road.kind.plural)").padding(.top, 32).padding(.bottom, 4)
+                Heading("Compared with other \(road.kind.pluralInside)").padding(.top, 32).padding(.bottom, 4)
                 ForEach(places, id: \.0) { p in
                     Button { app.open(.rankings(road.kind, p.2)) } label: { Fact(p.0, p.1) }.buttonStyle(QuietPress())
                 }

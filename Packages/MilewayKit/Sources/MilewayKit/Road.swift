@@ -58,6 +58,10 @@ public enum RoadKind: String, Codable, Sendable, CaseIterable {
         case .historic: "Historic roads"
         }
     }
+    /// The same words in the middle of a sentence. Only Interstate and US keep their capitals.
+    public var labelInside: String { Self.inside(label) }
+    public var pluralInside: String { Self.inside(plural) }
+    private static func inside(_ words: String) -> String { words.hasPrefix("Interstate") || words.hasPrefix("US") ? words : words.prefix(1).lowercased() + words.dropFirst() }
 }
 
 /// The sign a road wears. `family` is "i" for Interstates, "us" for US highways, "hist" for old Route 66,

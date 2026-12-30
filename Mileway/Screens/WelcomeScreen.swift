@@ -21,9 +21,9 @@ struct WelcomeScreen: View {
                     }
                     .padding(.horizontal, 16).padding(.top, -26)
                     VStack(alignment: .leading, spacing: 20) {
-                        row(.atlas, "See where any highway goes", "Tap one on the map, or search for its number, its name or a city.")
-                        row(.mountain, "Ride along in 3D", "Go down the road past its mountains, towns and parks.")
-                        row(.locate, "Find out what road you’re on", "Handy on a trip, for whoever isn’t driving.")
+                        row(.atlas, "See where any highway goes", "Tap one on the map, or search for a number, a name or a city.")
+                        row(.mountain, "Ride along in 3D", "Past its mountains, towns and parks.")
+                        row(.locate, "Find out what road you’re on", "Handy on a trip, for the passenger.")
                     }
                     .padding(.horizontal, Look.side).padding(.top, 26).padding(.bottom, 20)
                 }
@@ -31,7 +31,7 @@ struct WelcomeScreen: View {
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 10) {
                 Button(isAgain ? "Done" : "Start", action: start).buttonStyle(MainButton()).accessibilityIdentifier("start")
-                Text("No sign-up. The highways work without a connection too.").font(.small).foregroundStyle(Look.quiet).multilineTextAlignment(.center)
+                Text("No sign-up. The highways work offline too.").font(.small).foregroundStyle(Look.quiet).multilineTextAlignment(.center)
             }
             .padding(.horizontal, Look.side).padding(.top, 10).padding(.bottom, 12)
         }
@@ -44,7 +44,8 @@ struct WelcomeScreen: View {
         var lines: [Sketch.Line] = main.map { Sketch.Line(id: $0.id, points: $0.outline, color: Look.ink, width: 1.7) }
         if let first = app.road("I-70") { lines.append(Sketch.Line(id: first.id, points: first.outline, color: Look.greenText, width: 5)) }
         return Sketch(lines: lines)
-            .aspectRatio(1.5, contentMode: .fit).frame(maxWidth: .infinity)
+            // As high as the screen allows, so that everything below fits on a small iPhone too.
+            .frame(maxWidth: .infinity).containerRelativeFrame(.vertical) { height, _ in min(max(height - 376, 150), 270) }
             .padding(.horizontal, 6).padding(.top, 10).padding(.bottom, 34)
             .background { Look.tint.ignoresSafeArea(edges: .top) }
     }
