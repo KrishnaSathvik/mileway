@@ -78,6 +78,17 @@ public struct RoadDetail: Sendable {
 
     public func state(at mile: Double) -> StatePart? { states.first { mile >= $0.from && mile <= $0.to } ?? (mile < 1 ? states.first : states.last) }
 
+    /// The closest place to a mile, or nothing when even that is far away. The ends of the road count as places too.
+    public func near(_ mile: Double, _ road: Road, prefersCities: Bool = false) -> (name: String, mile: Double)? {
+        var all: [(name: String, mile: Double, off: Double)] = towns.map { ($0.place.short, $0.mile, abs($0.mile - mile) + (prefersCities ? Double($0.rank) * 2 : 0)) }
+        if !road.isLoop {
+            if let a = road.start { all.append((a.short, 0, mile + (prefersCities ? 6 : 0))) }
+            if let b = road.end { all.append((b.short, road.miles, abs(road.miles - mile) + (prefersCities ? 6 : 0))) }
+        }
+        guard let best = all.min(by: { $0.off < $1.off }), abs(best.mile - mile) <= 30 else { return nil }
+        return (best.name, best.mile)
+    }
+
     /// The states a sight is in. Two for a bridge across a state line, or a park on both sides of one.
     public func states(of sight: Sight) -> [String] { sight.states.isEmpty ? [state(at: sight.mile)?.code].compactMap { $0 } : sight.states }
 

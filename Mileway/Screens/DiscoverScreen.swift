@@ -31,7 +31,7 @@ struct DiscoverScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text("Discover").font(.pageTitle).accessibilityAddTraits(.isHeader)
+                    Text("Discover").font(.pageTitle).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { app.isSearching = true } label: { NamedIcon(.search, "Search") }.foregroundStyle(Look.ink).accessibilityLabel("Search").accessibilityIdentifier("search-discover")
                 }
@@ -174,7 +174,7 @@ private struct SurpriseRoad: View {
             .padding(.horizontal, 16).padding(.top, 10)
             HStack(spacing: 10) {
                 Button("Open this road") { app.open(.road(road.id)) }.buttonStyle(MainButton()).accessibilityIdentifier("open-surprise")
-                Button(action: again) { HStack(spacing: 8) { Icon(.dice, size: 20); Text("Another") }.font(.strong).padding(.horizontal, 16).frame(minHeight: 50).overlay { RoundedRectangle(cornerRadius: Look.corner).strokeBorder(.white, lineWidth: 2) } }.buttonStyle(QuietPress()).accessibilityIdentifier("another")
+                Button(action: again) { HStack(spacing: 8) { Icon(.dice, size: 20); Text("Another").lineLimit(1).minimumScaleFactor(0.6) }.font(.strong).padding(.horizontal, 16).frame(minHeight: 50).overlay { RoundedRectangle(cornerRadius: Look.corner).strokeBorder(.white, lineWidth: 2) } }.buttonStyle(QuietPress()).accessibilityIdentifier("another")
             }
             .padding(16)
         }

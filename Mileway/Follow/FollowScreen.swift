@@ -87,7 +87,7 @@ private struct FollowView: View {
                 Button { drive.turn() } label: { HStack(spacing: 8) { Text(drive.road.direction(reversed: drive.isBack)).font(.sign(18, .bold)).lineLimit(1).minimumScaleFactor(0.7); Icon(.swap, size: 19) } }.accessibilityHint("Turns around")
                 Spacer(minLength: 0)
                 Button { note = nil; isFlat.toggle() } label: {
-                    Text(isFlat ? "3D view" : "Flat map").font(.sign(15, .bold, relativeTo: .subheadline)).padding(.horizontal, 12).frame(minHeight: 36).overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.white, lineWidth: 2) }
+                    Text(isFlat ? "3D view" : "Flat map").font(.sign(15, .bold, relativeTo: .subheadline)).lineLimit(1).fixedSize().dynamicTypeSize(...DynamicTypeSize.xxLarge).padding(.horizontal, 12).frame(minHeight: 36).overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.white, lineWidth: 2) }
                 }
                 .accessibilityIdentifier("flat")
             }

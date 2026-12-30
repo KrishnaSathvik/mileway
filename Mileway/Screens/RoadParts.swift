@@ -114,7 +114,7 @@ struct GeographyPart: View {
     }
 
     private func near(_ m: Double) -> String {
-        detail.towns.min { abs($0.mile - m) < abs($1.mile - m) }.map { "\(abs($0.mile - m) < 3 ? "At" : "Near") \($0.name), \($0.state)" } ?? ""
+        detail.near(m, road).map { "\(abs($0.mile - m) < 3 ? "At" : "Near") \($0.name)" } ?? detail.state(at: m).map { "In \($0.name)" } ?? ""
     }
     private var stateShares: [(code: String, miles: Double)] {
         var order: [String] = [], sum: [String: Double] = [:]
@@ -183,11 +183,11 @@ struct ConnectionsPart: View {
 
     @ViewBuilder private func list(_ title: String, _ all: [(road: Road, mile: Double)], _ u: Units) -> some View {
         Heading(title).padding(.top, 32).padding(.bottom, 4)
-        ForEach(all.prefix(showsAll ? 200 : 8), id: \.road.id) { c in link(c.road, note: "\(near(c.mile)), \(u == .miles ? "mile" : "kilometer") \(u.number(c.mile.rounded()))") }
-        if all.count > 8 && !showsAll { Button("Show all \(all.count)") { withAnimation { showsAll = true } }.buttonStyle(SecondButton()).padding(.top, 12) }
+        ForEach(all.prefix(showsAll || all.count < 12 ? 200 : 8), id: \.road.id) { c in link(c.road, note: "\(near(c.mile)), \(u == .miles ? "mile" : "kilometer") \(u.number(c.mile.rounded()))") }
+        if all.count >= 12 && !showsAll { Button("Show all \(all.count)") { withAnimation { showsAll = true } }.buttonStyle(SecondButton()).padding(.top, 12) }
     }
 
-    private func near(_ m: Double) -> String { detail.towns.min { abs($0.mile - m) + Double($0.rank) * 2 < abs($1.mile - m) + Double($1.rank) * 2 }.map { "Near \($0.name), \($0.state)" } ?? "On the way" }
+    private func near(_ m: Double) -> String { detail.near(m, road, prefersCities: true).map { "Near \($0.name)" } ?? detail.state(at: m).map { "In \($0.name)" } ?? "On the way" }
 
     private func crossings(_ fits: (Road) -> Bool) -> [(road: Road, mile: Double)] {
         var seen = Set<String>()

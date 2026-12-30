@@ -143,6 +143,7 @@ struct RoadRow: View {
     /// A figure on the right, such as a length.
     var figure: String?
     var showsArrow = true
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
         HStack(spacing: 14) {
@@ -151,9 +152,10 @@ struct RoadRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(road.title).font(.strong).foregroundStyle(Look.ink)
                 Text(note ?? road.whereabouts).font(.small).foregroundStyle(Look.quiet).multilineTextAlignment(.leading)
+                if let figure, size.isAccessibilitySize { Text(figure).font(.strong).foregroundStyle(Look.ink) }
             }
             Spacer(minLength: 0)
-            if let figure { Text(figure).font(.strong).foregroundStyle(Look.ink).multilineTextAlignment(.trailing) }
+            if let figure, !size.isAccessibilitySize { Text(figure).font(.strong).foregroundStyle(Look.ink).multilineTextAlignment(.trailing) }
             if showsArrow { Icon(.next, size: 18).foregroundStyle(Look.quiet) }
         }
         .padding(.horizontal, Look.side).padding(.vertical, 11)

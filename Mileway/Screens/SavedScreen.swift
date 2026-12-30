@@ -13,7 +13,7 @@ struct SavedScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text("Saved").font(.pageTitle).accessibilityAddTraits(.isHeader)
+                    Text("Saved").font(.pageTitle).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { showsSettings = true } label: { NamedIcon(.settings, "Settings") }.foregroundStyle(Look.ink).accessibilityLabel("Settings").accessibilityIdentifier("settings")
                 }

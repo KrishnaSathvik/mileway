@@ -102,25 +102,33 @@ struct Choice<Value: Hashable>: View {
     let options: [(Value, String)]
     @Binding var value: Value
     var isFull = false
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
-        HStack(spacing: 2) {
-            ForEach(options, id: \.0) { option in
-                Button { withAnimation(.snappy(duration: 0.2)) { value = option.0 } } label: {
-                    Text(option.1)
-                        .font(.sign(14, option.0 == value ? .bold : .medium, relativeTo: .subheadline))
-                        .foregroundStyle(option.0 == value ? Color.white : Look.quiet)
-                        .lineLimit(1).minimumScaleFactor(0.75)
-                        .padding(.horizontal, 10).frame(maxWidth: isFull ? .infinity : nil, minHeight: 38)
-                        .background(option.0 == value ? Look.asphalt : .clear, in: .rect(cornerRadius: 7))
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(option.0 == value ? .isSelected : [])
-            }
+        Group {
+            // Very large letters need lines of their own.
+            if size.isAccessibilitySize, isFull {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: options.count == 4 ? 2 : 1), spacing: 2) { choices }
+            } else { HStack(spacing: 2) { choices } }
         }
         .padding(4)
         .background(Look.raised, in: .rect(cornerRadius: Look.corner))
+    }
+
+    private var choices: some View {
+        ForEach(options, id: \.0) { option in
+            Button { withAnimation(.snappy(duration: 0.2)) { value = option.0 } } label: {
+                Text(option.1)
+                    .font(.sign(14, option.0 == value ? .bold : .medium, relativeTo: .subheadline))
+                    .foregroundStyle(option.0 == value ? Color.white : Look.quiet)
+                    .lineLimit(1).minimumScaleFactor(0.65)
+                    .padding(.horizontal, 10).frame(maxWidth: isFull ? .infinity : nil, minHeight: 38)
+                    .background(option.0 == value ? Look.asphalt : .clear, in: .rect(cornerRadius: 7))
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(option.0 == value ? .isSelected : [])
+        }
     }
 }
 

@@ -176,4 +176,15 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
         #expect(RoadKind.main.labelInside == "Interstate")
         #expect(RoadKind.scenic.labelInside == "scenic road")
     }
+
+    /// US 191 meets US 163 at its far end in Bluff, not near Kayenta at the other end.
+    @Test func placesAreReallyNear() throws {
+        let r = try #require(atlas["US-163"]), d = try #require(atlas.detail(r))
+        #expect(d.near(63.9, r)?.name == "Bluff, UT")
+        #expect(d.near(0.1, r, prefersCities: true)?.name == "Kayenta, AZ")
+        for r in atlas.roads {
+            guard let d = atlas.detail(r) else { continue }
+            for m in d.meetings { if let n = d.near(m.mile, r, prefersCities: true) { #expect(abs(n.mile - m.mile) <= 30, "\(r.id) \(m.road)") } }
+        }
+    }
 }

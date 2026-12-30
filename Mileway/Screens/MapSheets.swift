@@ -172,13 +172,7 @@ struct HereSheet: View {
         .padding(Look.side)
     }
 
-    private func fact(_ name: String, _ value: String) -> some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline) { Text(name).font(.reading).foregroundStyle(Look.quiet); Spacer(); Text(value).font(.strong).multilineTextAlignment(.trailing) }.padding(.vertical, 11)
-            Rule()
-        }
-        .accessibilityElement(children: .combine)
-    }
+    private func fact(_ name: String, _ value: String) -> some View { Fact(name, value) }
 
     private func ahead(_ d: RoadDetail?, _ mile: Double, _ back: Bool) -> [RoadDetail.Town] {
         guard let d else { return [] }

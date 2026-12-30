@@ -83,6 +83,7 @@ struct StatesPage: View {
 
 struct StatePage: View {
     let code: String
+    @Environment(\.dynamicTypeSize) private var size
     @Environment(AppModel.self) private var app
     @State private var kind = RoadKind.main
     @State private var picked: Road?
@@ -92,6 +93,7 @@ struct StatePage: View {
     var body: some View {
         let u = Settings.shared.units, all = all, name = States.name(code)
         let box = Self.box(code)
+        let row = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 20))
         VStack(spacing: 0) {
             PageBar(name) { KeepButton(item: .init(kind: .state, ref: code), name: name) }
             ScrollView {
@@ -106,13 +108,16 @@ struct StatePage: View {
                         }
                     let main = all.filter { $0.road.kind.isInterstate }
                     let longest = all.filter { $0.road.kind != .historic }.max { $0.miles < $1.miles }
-                    HStack(alignment: .top, spacing: 20) {
-                        figure(u.number(main.reduce(0) { $0 + $1.miles }), "\(u.word) of Interstate")
-                        figure("\(main.count)", main.count == 1 ? "Interstate" : "Interstates")
-                        figure("\(all.count)", "highways in all")
+                    row {
+                        if !main.isEmpty {
+                            figure(u.number(main.reduce(0) { $0 + $1.miles }), "\(u.word) of Interstate")
+                            figure("\(main.count)", main.count == 1 ? "Interstate" : "Interstates")
+                        }
+                        figure("\(all.count)", all.count == 1 ? "highway in Mileway" : "highways in Mileway")
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal, Look.side).padding(.top, 20)
+                    if code == "AK" { Text("Alaska has four Interstates too, but none of them has a sign, so Mileway leaves them out.").font(.reading).foregroundStyle(Look.quiet).padding(.horizontal, Look.side).padding(.top, 14) }
                     VStack(spacing: 0) {
                         if let longest { Button { app.open(.road(longest.road.id)) } label: { Fact("Longest stretch", "\(longest.road.short), \(u.text(longest.miles))") }.buttonStyle(QuietPress()) }
                         if let top = highest(all.map(\.road)) { Button { app.open(.road(top.road.id)) } label: { Fact("Highest road", "\(top.road.short), \(u.up(top.feet == top.road.highestFeet ? top.road.topFeet : Describe.round10(top.feet)))") }.buttonStyle(QuietPress()) }

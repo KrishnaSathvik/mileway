@@ -19,7 +19,7 @@ struct CompareScreen: View {
         VStack(spacing: 0) {
             if isTab {
                 HStack {
-                    Text("Compare").font(.pageTitle).accessibilityAddTraits(.isHeader)
+                    Text("Compare").font(.pageTitle).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader)
                     Spacer()
                     if !roads.isEmpty { Button("Start over") { withAnimation(.snappy) { app.comparing = [] } }.font(.sign(16, .bold)).foregroundStyle(Look.greenText).frame(minHeight: 44).accessibilityIdentifier("start-over") }
                 }

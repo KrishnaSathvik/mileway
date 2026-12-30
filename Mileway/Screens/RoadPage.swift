@@ -172,9 +172,11 @@ struct OverviewPart: View {
     let isBack: Bool
     @Binding var part: RoadPart
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
         let units = Settings.shared.units
+        let row = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 22))
         VStack(alignment: .leading, spacing: 0) {
             RoadStrip(road: road, detail: detail).frame(height: 196)
             // Under the map and not on it, where it would cover the end of some roads.
@@ -185,7 +187,7 @@ struct OverviewPart: View {
             StateRibbon(road: road, detail: detail) { app.open(.state($0)) }.padding(.horizontal, Look.side).padding(.top, 18)
             Text(app.content.stories[road.id]?.lead ?? Describe.lead(road, detail, app.atlas, units))
                 .font(.sign(20, .bold, relativeTo: .title3)).lineSpacing(3).padding(.horizontal, Look.side).padding(.top, 20)
-            HStack(alignment: .top, spacing: 22) {
+            row {
                 ForEach(figures(units), id: \.1) { f in
                     VStack(alignment: .leading, spacing: 1) {
                         Text(f.0).font(.sign(28, .heavy, relativeTo: .title)).minimumScaleFactor(0.6).lineLimit(1)
@@ -240,12 +242,19 @@ struct OverviewPart: View {
 struct Fact: View {
     let name: String, value: String
     init(_ name: String, _ value: String) { self.name = name; self.value = value }
+    @Environment(\.dynamicTypeSize) private var size
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 16) {
-                Text(name).font(.reading).foregroundStyle(Look.quiet)
-                Spacer(minLength: 0)
-                Text(value).font(.strong).multilineTextAlignment(.trailing)
+            Group {
+                if size.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) { Text(name).font(.reading).foregroundStyle(Look.quiet); Text(value).font(.strong) }.frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 16) {
+                        Text(name).font(.reading).foregroundStyle(Look.quiet)
+                        Spacer(minLength: 0)
+                        Text(value).font(.strong).multilineTextAlignment(.trailing)
+                    }
+                }
             }
             .padding(.vertical, 11)
             Rule()

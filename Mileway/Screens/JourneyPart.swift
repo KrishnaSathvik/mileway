@@ -351,7 +351,7 @@ final class JourneyMapView: UIView, UIScrollViewDelegate, MLNMapViewDelegate {
 
     @objc private func tap(_ g: UITapGestureRecognizer) {
         let p = g.location(in: self)
-        let near = art.items.min { abs($0.at.y - p.y) < abs($1.at.y - p.y) }
+        let near = art.seen.min { abs($0.at.y - p.y) < abs($1.at.y - p.y) }
         now?.tapped(near.flatMap { abs($0.at.y - p.y) < 24 ? $0.stop : nil })
     }
 }
@@ -360,6 +360,8 @@ final class JourneyMapView: UIView, UIScrollViewDelegate, MLNMapViewDelegate {
 private final class JourneyArt: UIView {
     struct Item { let stop: JourneyStop; let at: CGPoint; let number: String; let isPicked: Bool }
     var items: [Item] = []
+    /// The ones there was room for. Only these can be tapped.
+    private(set) var seen: [Item] = []
     var borders: [(CGPoint, String, String)] = []
     var isDark = false
 
@@ -376,7 +378,23 @@ private final class JourneyArt: UIView {
         }
         func box(_ r: CGRect, _ radius: CGFloat, _ color: UIColor) { c.addPath(CGPath(roundedRect: r, cornerWidth: radius, cornerHeight: radius, transform: nil)); c.setFillColor(color.cgColor); c.fillPath() }
 
-        for (p, name, miles) in borders where p.y > -60 && p.y < bounds.height + 60 {
+        func fit(_ s: String, _ f: UIFont, _ room: CGFloat) -> String {
+            var s = s
+            while (s as NSString).size(withAttributes: [.font: f]).width > room, s.count > 4 { s = String(s.dropLast(s.hasSuffix("…") ? 2 : 1)).trimmingCharacters(in: .whitespaces) + "…" }
+            return s
+        }
+        // Where the road winds, stops far apart on the road can come close on the screen. Then the bigger one stays.
+        var rows: [(item: Item, name: String, font: UIFont, label: CGRect)] = []
+        let order = items.filter { $0.at.y > -30 && $0.at.y < bounds.height + 30 }.sorted { ($0.isPicked ? 0 : 1, $0.stop.weight, $0.stop.mile) < ($1.isPicked ? 0 : 1, $1.stop.weight, $1.stop.mile) }
+        for i in order where !rows.contains(where: { abs($0.item.at.y - i.at.y) < 25 }) {
+            let rank: Int = if case .town(let r) = i.stop.kind { r } else { 2 }
+            let font = UIFont.sign(rank == 1 || i.isPicked ? 19 : 16, rank == 3 ? .semibold : .bold), name = fit(i.stop.name, font, max(bounds.width - i.at.x - 22, 90))
+            let more: CGFloat = if case .exit = i.stop.kind { bounds.width } else { (name as NSString).size(withAttributes: [.font: font]).width + 6 }
+            rows.append((i, name, font, CGRect(x: i.at.x - 10, y: i.at.y - 13, width: more + 24, height: 26)))
+        }
+
+        var signs: [CGRect] = []
+        for (p, name, miles) in borders.sorted(by: { $0.0.y < $1.0.y }) where p.y > -60 && p.y < bounds.height + 60 {
             c.setStrokeColor(CGColor.hex(isDark ? 0x5CC79D : 0x006747))
             c.setLineWidth(2)
             c.setLineDash(phase: 0, lengths: [6, 5])
@@ -384,13 +402,20 @@ private final class JourneyArt: UIView {
             c.setLineDash(phase: 0, lengths: [])
             let a = UIFont.sign(18, .bold), b = UIFont.sign(14, .medium)
             let w1 = (name as NSString).size(withAttributes: [.font: a]).width, w2 = (miles as NSString).size(withAttributes: [.font: b]).width
-            let r = CGRect(x: bounds.width - w1 - w2 - 48, y: p.y - 44, width: w1 + w2 + 36, height: 36)
+            // Above its line, or else below it, where it hides neither a name nor another state.
+            let spots: [CGRect] = ([-44, 8, -84, 48] as [CGFloat]).map { dy in CGRect(x: bounds.width - w1 - w2 - 48, y: p.y + dy, width: w1 + w2 + 36, height: 36) }
+            let open = spots.filter { r in !signs.contains { $0.insetBy(dx: 0, dy: -2).intersects(r) } }
+            guard let r = open.first(where: { r in !rows.contains { $0.label.intersects(r) } }) ?? open.first else { continue }
+            // Among many exits there is no free place. There the state comes first.
+            rows.removeAll { !$0.item.isPicked && $0.label.intersects(r) }
+            signs.append(r)
             box(r, 6, green)
             c.addPath(CGPath(roundedRect: r.insetBy(dx: 2, dy: 2), cornerWidth: 4.5, cornerHeight: 4.5, transform: nil)); c.setStrokeColor(CGColor.hex(0xFFFFFF)); c.setLineWidth(1.4); c.strokePath()
             write(name, a, .white, at: CGPoint(x: r.minX + 13, y: r.midY - a.lineHeight / 2))
             write(miles, b, .white, at: CGPoint(x: r.minX + 23 + w1, y: r.midY - b.lineHeight / 2 + 1.5))
         }
-        for i in items where i.at.y > -30 && i.at.y < bounds.height + 30 {
+        seen = rows.map(\.item)
+        for (i, name, font, _) in rows {
             let rank: Int = if case .town(let r) = i.stop.kind { r } else { 2 }
             let numbers = UIFont.sign(i.isPicked ? 18 : 15, .bold), w = max((i.number as NSString).size(withAttributes: [.font: numbers]).width + 16, 46), high: CGFloat = i.isPicked ? 34 : 26
             let sign = CGRect(x: 12, y: i.at.y - high / 2, width: w, height: high)
@@ -404,15 +429,7 @@ private final class JourneyArt: UIView {
             let d: CGFloat = i.isPicked ? 19 : rank == 1 ? 14 : 11, dot = CGRect(x: i.at.x - d / 2, y: i.at.y - d / 2, width: d, height: d)
             c.setFillColor(halo.cgColor); c.fillEllipse(in: dot)
             c.setStrokeColor(i.isPicked ? CGColor.hex(isDark ? 0x5CC79D : 0x006747) : ink.cgColor); c.setLineWidth(i.isPicked ? 4 : 2); c.strokeEllipse(in: dot)
-            let font = UIFont.sign(rank == 1 || i.isPicked ? 19 : 16, rank == 3 ? .semibold : .bold)
-            var name = i.stop.name
-            func fit(_ s: String, _ f: UIFont, _ room: CGFloat) -> String {
-                var s = s
-                while (s as NSString).size(withAttributes: [.font: f]).width > room, s.count > 4 { s = String(s.dropLast(s.hasSuffix("…") ? 2 : 1)).trimmingCharacters(in: .whitespaces) + "…" }
-                return s
-            }
             let room = bounds.width - i.at.x - 22
-            name = fit(name, font, max(room, 90))
             write(name, font, ink, at: CGPoint(x: i.at.x + 14, y: i.at.y - font.lineHeight / 2), halo: halo)
             if case .exit = i.stop.kind, !i.stop.more.isEmpty {
                 let after = (name as NSString).size(withAttributes: [.font: font]).width + 7, light = UIFont.sign(14, .medium)
