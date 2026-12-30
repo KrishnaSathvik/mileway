@@ -266,6 +266,11 @@ extension RoadDetail.SightKind {
     var label: String { switch self { case .np: "National park"; case .nat: "National site"; case .sp: "State park"; case .tunnel: "Tunnel"; case .bridge: "Bridge"; case .pass: "Mountain pass"; case .river: "River" } }
 }
 
+extension RoadDetail.Sight {
+    /// A battlefield or a house that a state looks after is not a park.
+    var label: String { kind == .sp && name.hasSuffix("Historic Site") && !name.contains("Park") ? "State site" : name.contains("Tribal Park") ? "Tribal park" : kind.label }
+}
+
 struct SightRow: View {
     let sight: RoadDetail.Sight
     let road: Road
@@ -283,7 +288,7 @@ struct SightRow: View {
             Icon(sight.kind.glyph, size: 24).foregroundStyle(Look.greenText).frame(width: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sight.name).font(.strong)
-                Text("\(sight.kind.label) \(place)").font(.small).foregroundStyle(Look.quiet)
+                Text("\(sight.label) \(place)").font(.small).foregroundStyle(Look.quiet)
                 Text(sight.isOnTheRoad ? "On the road, \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))" : "\(u.text(sight.away.rounded())) away from \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))").font(.small).foregroundStyle(Look.quiet)
             }
             Spacer(minLength: 0)

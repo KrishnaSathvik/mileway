@@ -154,7 +154,7 @@ struct JourneyPart: View {
         case .sights:
             return detail.sights.map { s in
                 let u = Settings.shared.units
-                return JourneyStop(kind: .sight(s.kind), name: s.name, more: s.isOnTheRoad ? s.kind.label : "\(s.kind.label), \(u.text(s.away.rounded())) away", mile: s.mile, weight: [.np: 0, .tunnel: 1, .pass: 1, .nat: 2, .bridge: 3, .sp: 4, .river: 5][s.kind]! - min(s.size, 1000) / 1001)
+                return JourneyStop(kind: .sight(s.kind), name: s.name, more: s.isOnTheRoad ? s.label : "\(s.label), \(u.text(s.away.rounded())) away", mile: s.mile, weight: [.np: 0, .tunnel: 1, .pass: 1, .nat: 2, .bridge: 3, .sp: 4, .river: 5][s.kind]! - min(s.size, 1000) / 1001)
             }
         }
     }
