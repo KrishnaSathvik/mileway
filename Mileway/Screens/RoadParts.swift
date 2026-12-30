@@ -1,7 +1,7 @@
 import MilewayKit
 import SwiftUI
 
-// MARK: Hills and miles
+// MARK: Hills
 
 /// Heights along the road. Slide a finger over it to see any mile.
 struct HeightChart: View {
@@ -93,7 +93,7 @@ struct GeographyPart: View {
                     }
                 }
                 if !detail.tolls.isEmpty, road.tollMiles >= 1 {
-                    Heading("Where you pay").padding(.top, 32).padding(.bottom, 10)
+                    Heading("Tolls").padding(.top, 32).padding(.bottom, 10)
                     GeometryReader { g in
                         Canvas { c, size in
                             c.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 3), with: .color(Look.bar))
@@ -141,8 +141,8 @@ struct ConnectionsPart: View {
         let u = Settings.shared.units
         VStack(alignment: .leading, spacing: 0) {
             if let parent = road.parent.flatMap(app.road) {
-                Heading("Its family").padding(.top, 24).padding(.bottom, 4)
-                Text("The last two numbers show that it belongs to \(parent.short).").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
+                Heading("A branch of \(parent.short)").padding(.top, 24).padding(.bottom, 4)
+                Text("The last two numbers say so. \(parent.short) is the main road.").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
                 link(parent)
                 let brothers = (app.atlas.detail(parent)?.branches ?? []).filter { $0 != road.id }.compactMap(app.road)
                 if !brothers.isEmpty {
@@ -153,7 +153,7 @@ struct ConnectionsPart: View {
             let kids = detail.branches.compactMap(app.road)
             if !kids.isEmpty {
                 Heading("Branches of \(road.short)").padding(.top, 24).padding(.bottom, 4)
-                Text("Roads with three numbers that end in \(String(road.number.filter(\.isNumber).suffix(2))) belong to it. They go around, through or into the cities on its way.").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
+                Text("Roads with three numbers that end in \(String(road.number.filter(\.isNumber).suffix(2))). They go around, through or into the cities on its way.").font(.reading).foregroundStyle(Look.quiet).padding(.bottom, 6)
                 ForEach(kids) { link($0) }
             }
             let shared = sharedStretches
@@ -222,24 +222,26 @@ struct FamilyRow: View {
     }
 }
 
-// MARK: Along the way
+// MARK: Sights
 
 struct SightsPart: View {
     let road: Road
     let detail: RoadDetail
+    var isBack = false
     @State private var pick = Pick.all
     @State private var limit = 25
     @Environment(AppModel.self) private var app
     enum Pick: Hashable { case all, parks, crossings }
 
     private var shown: [RoadDetail.Sight] {
-        detail.sights.filter { s in
+        let fits = detail.sights.filter { s in
             switch pick {
             case .all: s.kind != .river || s.size > 0 || detail.sights.count < 60
             case .parks: [.np, .nat, .sp].contains(s.kind)
             case .crossings: [.tunnel, .bridge, .pass, .river].contains(s.kind)
             }
         }
+        return isBack ? fits.reversed() : fits
     }
 
     var body: some View {
@@ -248,7 +250,7 @@ struct SightsPart: View {
                 Text("Nothing to show yet").font(.lead).padding(.top, 28)
                 Text("Mileway has no parks, bridges, tunnels or passes on file for this road.").font(.reading).foregroundStyle(Look.quiet).padding(.top, 6)
             } else {
-                Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Bridges and more")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.top, 18).padding(.bottom, 8)
+                Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Bridges, tunnels")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.bottom, 6)
                 let all = shown
                 if all.isEmpty { Text("None of these along \(road.short).").font(.reading).foregroundStyle(Look.quiet).padding(.top, 16) }
                 ForEach(all.prefix(limit)) { s in SightRow(sight: s, road: road, states: detail.states(of: s).map(States.name)); Rule().padding(.leading, 52) }
@@ -368,7 +370,7 @@ struct HistoryPart: View {
                 Text("No history yet").font(.lead).padding(.top, 28)
                 Text("Mileway only tells what it can check, and it has nothing checked about this road’s past.").font(.reading).foregroundStyle(Look.quiet).padding(.top, 6)
             }
-            Heading("Where this comes from").padding(.top, 32).padding(.bottom, 4)
+            Heading("Sources").padding(.top, 32).padding(.bottom, 4)
             ForEach(story?.sources ?? [], id: \.url) { s in source(s.title, s.url) }
             // A road with a history names its article already.
             if let page = road.source { if story?.sources.contains(where: { $0.url == page.absoluteString }) != true { source("Length, ends and tolls: \(road.title), Wikipedia", page.absoluteString) } } else if road.kind == .us {

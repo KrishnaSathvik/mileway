@@ -6,22 +6,28 @@ struct RoadPage: View {
     let road: Road
     @State var part: RoadPart
     @State private var isBack = false
+    /// The stops open with the list of sights, for example from a saved one.
+    private let opensSights: Bool
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
 
-    init(road: Road, part: RoadPart) { self.road = road; _part = State(initialValue: part) }
+    init(road: Road, part: RoadPart) {
+        self.road = road
+        opensSights = part == .sights
+        _part = State(initialValue: part == .sights ? .journey : part)
+    }
 
     var body: some View {
         Group {
             if let detail = app.atlas.detail(road) {
                 if part == .journey {
-                    JourneyPart(road: road, detail: detail, isBack: $isBack, part: $part)
+                    JourneyPart(road: road, detail: detail, opensSights: opensSights, isBack: $isBack, part: $part)
                 } else {
                     VStack(spacing: 0) {
                         bar
                         ScrollView {
                             LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
-                                RoadSignHeader(road: road, detail: detail, isBack: $isBack)
+                                RoadSignHeader(road: road, detail: detail, isBack: $isBack, isShort: part != .overview)
                                 Section { content(detail).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 40).background(Look.paper) } header: { PartTabs(part: $part) }
                             }
                         }
@@ -44,9 +50,7 @@ struct RoadPage: View {
         HStack(spacing: 4) {
             Button { dismiss() } label: { Icon(.back).frame(width: 44, height: 44) }.accessibilityLabel("Back").accessibilityIdentifier("back")
             Spacer()
-            Button { app.compare(with: road) } label: { Icon(.compare).frame(width: 44, height: 44) }.accessibilityLabel("Compare")
-            SaveButton(road: road)
-            ShareRoad(road: road)
+            RoadActions(road: road)
         }
         .foregroundStyle(.white).padding(.horizontal, 10)
         .background(Look.green.ignoresSafeArea(edges: .top))
@@ -58,37 +62,47 @@ struct RoadPage: View {
         case .overview: OverviewPart(road: road, detail: d, isBack: isBack, part: $part)
         case .geography: GeographyPart(road: road, detail: d)
         case .connections: ConnectionsPart(road: road, detail: d)
-        case .sights: SightsPart(road: road, detail: d)
         case .history: HistoryPart(road: road, detail: d)
-        case .journey: EmptyView()
+        case .journey, .sights: EmptyView()
         }
     }
 }
 
-/// The six parts of a road's page.
+/// The five parts of a road's page. All of them fit side by side; only very large letters make the row slide.
 struct PartTabs: View {
     @Binding var part: RoadPart
+    @Environment(\.dynamicTypeSize) private var size
+
     var body: some View {
-        ScrollViewReader { reader in
-            ScrollView(.horizontal) {
-                HStack(spacing: 24) {
-                    ForEach(RoadPart.allCases, id: \.self) { p in
-                        Button { part = p } label: {
-                            Text(p.title).font(.sign(16.5, p == part ? .heavy : .medium)).foregroundStyle(p == part ? Look.ink : Look.quiet)
-                                .frame(minHeight: 48)
-                                .overlay(alignment: .bottom) { if p == part { Rectangle().fill(Look.greenText).frame(height: 3) } }
-                        }
-                        .buttonStyle(.plain).id(p)
-                        .accessibilityAddTraits(p == part ? .isSelected : []).accessibilityIdentifier("part-" + p.rawValue)
-                    }
+        Group {
+            if size > .xLarge {
+                ScrollViewReader { reader in
+                    ScrollView(.horizontal) { row(24) }
+                        .scrollIndicators(.hidden)
+                        .onChange(of: part, initial: true) { withAnimation { reader.scrollTo(part, anchor: .center) } }
                 }
-                .padding(.horizontal, Look.side)
-            }
-            .scrollIndicators(.hidden)
-            .onChange(of: part, initial: true) { withAnimation { reader.scrollTo(part, anchor: .center) } }
+            } else { row(nil) }
         }
         .background(Look.paper)
         .overlay(alignment: .bottom) { Rule() }
+    }
+
+    private func row(_ gap: CGFloat?) -> some View {
+        HStack(spacing: gap ?? 0) {
+            ForEach(RoadPart.named, id: \.self) { p in
+                if gap == nil, p != .overview { Spacer(minLength: 6) }
+                Button { part = p } label: {
+                    Text(p.title).font(.sign(15.5, p == part ? .heavy : .semibold)).foregroundStyle(p == part ? Look.ink : Look.quiet)
+                        .lineLimit(1).minimumScaleFactor(gap == nil ? 0.8 : 1)
+                        .frame(minHeight: 48)
+                        .overlay(alignment: .bottom) { if p == part { Rectangle().fill(Look.greenText).frame(height: 3) } }
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain).id(p)
+                .accessibilityAddTraits(p == part ? .isSelected : []).accessibilityIdentifier("part-" + p.rawValue)
+            }
+        }
+        .padding(.horizontal, Look.side)
     }
 }
 
@@ -97,27 +111,29 @@ struct RoadSignHeader: View {
     let road: Road
     let detail: RoadDetail
     @Binding var isBack: Bool
+    /// Only the name, so that the part below starts higher up.
+    var isShort = false
 
     var body: some View {
         GreenSign {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 9) {
                 HStack(spacing: 16) {
-                    let h: CGFloat = road.sign.family == "name" ? 44 : 78
+                    let h: CGFloat = road.sign.family == "name" ? 36 : isShort ? 46 : 60
                     SignView(road, height: h).scaleEffect(min(1, 112 / (h * SignArt.shape(road.sign)))).frame(width: min(112, h * SignArt.shape(road.sign)))
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(road.title).font(.sign(27, .heavy, relativeTo: .title)).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(road.title).font(.sign(26, .heavy, relativeTo: .title)).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
                         Text(under).font(.sign(16, .medium))
                     }
                 }
-                if !stops.isEmpty {
+                if !isShort, !stops.isEmpty {
                     Button { withAnimation(.snappy) { isBack.toggle() } } label: {
-                        HStack { Text("\(road.direction(reversed: isBack)) from \(from)").font(.sign(15, .medium, relativeTo: .subheadline)).multilineTextAlignment(.leading); Spacer(); Icon(.swap, size: 19) }
+                        HStack { Text("\(Settings.shared.units == .miles ? "Miles" : "Kilometers") \(road.direction(reversed: isBack).lowercased()) from \(from)").font(.sign(15, .medium, relativeTo: .subheadline)).multilineTextAlignment(.leading); Spacer(); Icon(.swap, size: 19) }
                     }
                     .buttonStyle(QuietPress()).accessibilityHint("Turns around").accessibilityIdentifier("turn")
-                    VStack(spacing: 5) {
+                    VStack(spacing: 2) {
                         ForEach(stops, id: \.name) { s in
                             HStack(alignment: .firstTextBaseline) { Text(s.name).minimumScaleFactor(0.6).lineLimit(1); Spacer(); Text(Settings.shared.units.number(s.miles)).monospacedDigit() }
-                                .font(.sign(25, .bold, relativeTo: .title)).accessibilityElement(children: .combine)
+                                .font(.sign(22, .bold, relativeTo: .title2)).accessibilityElement(children: .combine)
                         }
                     }
                     .contentTransition(.numericText())
@@ -163,7 +179,7 @@ struct OverviewPart: View {
             RoadStrip(road: road, detail: detail).frame(height: 214)
                 .overlay(alignment: .bottomLeading) {
                     Button { app.follow = FollowRequest(road: road.id, isReversed: isBack) } label: {
-                        HStack(spacing: 10) { Image(systemName: "play.fill").font(.system(size: 15)); Text("Follow the road") }
+                        HStack(spacing: 10) { Image(systemName: "play.fill").font(.system(size: 15)); Text("Ride along in 3D") }
                     }
                     .buttonStyle(MainButton(isFull: false)).padding(14).accessibilityIdentifier("follow")
                 }
@@ -185,7 +201,7 @@ struct OverviewPart: View {
             facts(units).padding(.top, 26)
             VStack(spacing: 10) {
                 Button("See every town and exit") { part = .journey }.buttonStyle(SecondButton())
-                Button("Show on the big map") {
+                Button("Show on the map") {
                     app.paths[app.tab] = []
                     app.tab = .atlas
                     NotificationCenter.default.post(name: .showOnAtlas, object: road.id)
@@ -206,15 +222,15 @@ struct OverviewPart: View {
 
     private func facts(_ u: Units) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Heading("In short").padding(.bottom, 4)
+            Heading("Quick facts").padding(.bottom, 4)
             Fact("Length", u.text(road.miles))
             if !road.isLoop { Fact(road.isEastWest ? "West end" : "South end", road.start?.full ?? ""); Fact(road.isEastWest ? "East end" : "North end", road.end?.full ?? "") }
             Fact("Kind of road", road.kind.label)
             Fact("Driving time, no stops", Describe.hours(road.miles, road.kind))
-            if road.kind.isInterstate || road.kind == .toll || road.tollMiles >= 1 || road.pay != nil { Fact("Where you pay", road.tollWords) }
+            if road.kind.isInterstate || road.kind == .toll || road.tollMiles >= 1 || road.pay != nil { Fact("Tolls", road.tollWords) }
             let names = detail.names.prefix(3).filter { $0.name != road.title }.map(\.name)
             if !names.isEmpty { Fact("Also called", names.joined(separator: ", ")) }
-            if road.gaps > 0 { Fact("In pieces", road.gaps == 1 ? "There is a gap where the road stops and starts again" : "There are gaps where the road stops and starts again") }
+            if road.gaps > 0 { Fact("Gaps", road.gaps == 1 ? "There is a gap where the road stops and starts again" : "There are gaps where the road stops and starts again") }
             Text(road.isOfficialLength ? "The length is the published one. Other distances are measured along the road." : "Length and distances are measured along the road.").font(.small).foregroundStyle(Look.quiet).padding(.top, 10)
         }
         .padding(.horizontal, Look.side)

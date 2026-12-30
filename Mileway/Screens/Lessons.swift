@@ -100,7 +100,7 @@ private struct NumberReader: View {
     var body: some View {
         let found = roads
         VStack(alignment: .leading, spacing: 0) {
-            Text("Read any number").font(.sign(20, .heavy, relativeTo: .title3))
+            Text("What does the number say?").font(.sign(20, .heavy, relativeTo: .title3))
             HStack(spacing: 16) {
                 SignView(RoadSign(family: isInterstate ? "i" : "us", text: text.isEmpty ? "?" : text), height: 84)
                 VStack(alignment: .leading, spacing: 10) {
@@ -117,7 +117,7 @@ private struct NumberReader: View {
             if let r = found.first {
                 ForEach(Numbers.clues(for: r, parent: r.parent.flatMap(app.road))) { c in clue(c.part, c.says) }
                 if found.count > 1 { Text("\(found.count) roads have this number: \(Words.list(Array(found.compactMap { $0.place?.name ?? $0.start?.name }.prefix(4))))\(found.count > 4 ? " and more" : "").").font(.sign(16, .regular)).padding(.top, 8) }
-                Button(found.count > 1 ? "Look at \(r.short) in \(r.place?.name ?? r.stateNames)" : "Look at \(r.short)") { isTyping = false; app.open(.road(r.id)) }.buttonStyle(MainButton()).padding(.top, 14)
+                Button(found.count > 1 ? "Open \(r.short) in \(r.place?.name ?? r.stateNames)" : "Open \(r.short)") { isTyping = false; app.open(.road(r.id)) }.buttonStyle(MainButton()).padding(.top, 14)
             } else if text.isEmpty {
                 Text("Type a number from a road sign.").font(.reading)
             } else {
@@ -242,7 +242,7 @@ private struct EvenLesson: View {
         LitMap(lit: lit, pale: pale).padding(.top, 14)
         Choice(options: [(true, "Even"), (false, "Odd")], value: $isEven, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.horizontal, Look.side).padding(.top, 10)
         Say("This works for Interstates and for US highways. So if you are on I-70, you are going east or west, even when the road bends for a while.")
-        Say("With three numbers it is different. There the first number counts, and the last two only name the family.")
+        Say("With three numbers it is different. There the first number counts, and the last two only tell you which main road it branches from.")
         Examples(isEven ? "East and west" : "North and south", isEven ? ["I-10", "I-40", "I-80"] : ["I-5", "I-35", "I-95"])
     }
 }
@@ -289,12 +289,12 @@ private struct ThreeLesson: View {
     @State private var first = 4
     var body: some View {
         let even = first % 2 == 0
-        Say("On an Interstate, the last two numbers name the family. The first number says what the road does.", lead: true)
+        Say("On an Interstate, the last two numbers name the main road it branches from. The first number says what the road does.", lead: true)
         HStack(spacing: 18) {
             SignView(RoadSign(family: "i", text: "\(first)70"), height: 92)
             VStack(alignment: .leading, spacing: 6) {
                 part("\(first)", even ? "Goes around the city or through it" : "Leads into the city and ends there")
-                part("70", "Belongs to I-70")
+                part("70", "A branch of I-70")
             }
         }
         .padding(.horizontal, Look.side).padding(.top, 22)

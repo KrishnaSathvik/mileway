@@ -110,7 +110,7 @@ struct AtlasScreen: View {
             }
             .buttonStyle(QuietPress())
             .accessibilityLabel("Search").accessibilityIdentifier("search")
-            Button { sheet = .settings } label: { Icon(.settings).frame(width: 50, height: 50).foregroundStyle(Look.ink).background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }
+            Button { sheet = .settings } label: { NamedIcon(.settings, "Settings").frame(width: 58, height: 50).foregroundStyle(Look.ink).background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }
                 .buttonStyle(QuietPress()).accessibilityLabel("Settings").accessibilityIdentifier("settings")
         }
         .padding(.horizontal, 16).padding(.top, 8)
@@ -128,14 +128,20 @@ struct AtlasScreen: View {
 
     private var tools: some View {
         HStack(spacing: 8) {
-            if (road.kind == .main || road.kind == .us) && !isSmall {
-                Choice(options: [(Way.across, "East to west"), (Way.up, "North to south")], value: Binding(get: { road.isEastWest ? .across : .up }, set: { turn($0) })).floats()
-            }
+            Button { sheet = .here } label: { tool(.locate, "What road am I on?") }.accessibilityIdentifier("here")
             Spacer(minLength: 0)
-            Button { sheet = .layers } label: { Icon(.layers) }.buttonStyle(MapButton()).accessibilityLabel("Choose what the map shows").accessibilityIdentifier("layers")
-            Button { sheet = .here } label: { Icon(.locate) }.buttonStyle(MapButton()).accessibilityLabel("What road am I on?").accessibilityIdentifier("here")
+            Button { sheet = .layers } label: { tool(.layers, "Map view") }.accessibilityHint("Choose what the map shows").accessibilityIdentifier("layers")
         }
+        .buttonStyle(QuietPress())
         .padding(.horizontal, 16)
+    }
+    private func tool(_ glyph: Glyph, _ name: String) -> some View {
+        HStack(spacing: 8) {
+            Icon(glyph, size: 20)
+            Text(name).font(.sign(15.5, .bold, relativeTo: .subheadline)).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .foregroundStyle(Look.ink).padding(.horizontal, 13).frame(minHeight: 46)
+        .background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats()
     }
 
     private var panel: some View {
@@ -191,23 +197,28 @@ struct AtlasScreen: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(road == app.todaysRoad ? "Today’s road" : road.kind.label).font(.sign(14.5, .bold, relativeTo: .subheadline)).foregroundStyle(Look.greenText)
-                    Text(road.title).font(.pageTitle).lineLimit(2).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                Text(sort).foregroundStyle(Look.quiet)
+                Spacer(minLength: 0)
+                if road.kind == .main || road.kind == .us {
+                    // The band holds one direction at a time. This brings the other half of the numbers.
+                    Button { turn(road.isEastWest ? .up : .across) } label: {
+                        HStack(spacing: 5) { Text(road.isEastWest ? "Show north to south roads" : "Show east to west roads"); Icon(.swap, size: 16) }.frame(minHeight: 36).contentShape(.rect)
+                    }
+                    .buttonStyle(QuietPress()).foregroundStyle(Look.greenText).accessibilityIdentifier("turn-band")
                 }
-                Spacer(minLength: 4)
-                HStack(spacing: 2) {
-                    Button { app.compare(with: road) } label: { Icon(.compare).frame(width: 40, height: 44) }.accessibilityLabel("Compare")
-                    SaveButton(road: road)
-                    ShareRoad(road: road)
-                }
-                .foregroundStyle(Look.ink).padding(.trailing, -8)
             }
-            Text(road.route).font(.sign(16.5, .regular)).padding(.top, 4)
+            .font(.sign(14.5, .bold, relativeTo: .subheadline)).lineLimit(1).minimumScaleFactor(0.75).frame(minHeight: 36)
+            HStack(spacing: 6) {
+                // A number stays on one line. Only a long name takes two.
+                Text(road.title).font(.pageTitle).lineLimit(road.digits == nil ? 2 : 1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 4)
+                RoadActions(road: road).padding(.trailing, -4)
+            }
+            Text(road.route).font(.sign(16.5, .regular)).padding(.top, 2)
             Text(facts).font(.sign(16.5, .bold)).padding(.top, 2)
             HStack(spacing: 10) {
-                Button("Follow the road") { app.follow = FollowRequest(road: road.id) }.buttonStyle(MainButton()).accessibilityIdentifier("follow")
+                Button("Ride along in 3D") { app.follow = FollowRequest(road: road.id) }.buttonStyle(MainButton()).accessibilityIdentifier("follow")
                 Button("See details") { app.open(.road(road.id)) }.buttonStyle(SecondButton()).accessibilityIdentifier("details")
             }
             .padding(.top, 16)
@@ -215,6 +226,12 @@ struct AtlasScreen: View {
         .padding(.horizontal, Look.side).padding(.bottom, 14)
         .fixedSize(horizontal: false, vertical: true)
         .animation(nil, value: road)
+    }
+
+    /// Why this road is here, or what sort of road it is.
+    private var sort: String {
+        guard road == app.todaysRoad else { return road.kind.label }
+        return app.isFirstDay ? "Try this one first" : "Today’s road"
     }
 
     private var facts: String {
@@ -272,13 +289,27 @@ struct AtlasScreen: View {
 
 extension Notification.Name { static let showOnAtlas = Notification.Name("showOnAtlas") }
 
+/// What a person can do with a road, wherever its name stands.
+struct RoadActions: View {
+    let road: Road
+    @Environment(AppModel.self) private var app
+    var body: some View {
+        HStack(spacing: 2) {
+            Button { app.compare(with: road) } label: { NamedIcon(.compare, "Compare") }.accessibilityLabel("Compare").accessibilityIdentifier("compare")
+            SaveButton(road: road)
+            ShareRoad(road: road)
+        }
+        .foregroundStyle(Look.ink)
+    }
+}
+
 /// Saves a road, or lets it go again.
 struct SaveButton: View {
     let road: Road
     @Environment(AppModel.self) private var app
     var body: some View {
         let on = app.keep.has(road)
-        Button { app.keep.toggle(road) } label: { Icon(.saved, isFilled: on).frame(width: 40, height: 44) }
+        Button { app.keep.toggle(road) } label: { NamedIcon(.saved, on ? "Saved" : "Save", isFilled: on) }
             .sensoryFeedback(.success, trigger: on) { _, new in new }
             .accessibilityLabel(on ? "Saved. Tap to remove" : "Save").accessibilityIdentifier("save")
     }
@@ -292,7 +323,7 @@ struct ShareRoad: View {
         Menu {
             Button("Make a poster", systemImage: "photo") { app.poster = road }
             ShareLink(item: "\(road.title): \(road.route). \(Settings.shared.units.text(road.miles)) through \(road.stateNames).") { Label("Share as text", systemImage: "text.alignleft") }
-        } label: { Icon(.share).frame(width: 40, height: 44) }
+        } label: { NamedIcon(.share, "Share") }
             .accessibilityLabel("Share").accessibilityIdentifier("share")
     }
 }

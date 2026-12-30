@@ -1,4 +1,5 @@
 # name, seconds to wait, what to open, more switches. In the order a person meets them.
+00-welcome 6 welcome
 01-atlas 10 atlas
 02-atlas-road 10 atlas -mwPart I-70
 03-layers 7 layers
@@ -50,3 +51,7 @@
 49-town 9 town -mwPart St._Louis
 # The hint of the first launch. The other pictures are taken as if it was closed.
 50-atlas-hint 10 atlas -mwAt hint
+51-ride-hint 16 follow -mwPart I-70 -mwAt 10 -mwExample YES
+52-collections 7 collections
+53-compare-one 6 compare -mwPart I-70
+54-discover-more 8 discover -mwDown 2

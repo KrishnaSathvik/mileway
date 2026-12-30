@@ -92,19 +92,6 @@ struct SecondButton: ButtonStyle {
     }
 }
 
-/// A square button that floats on the map.
-struct MapButton: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(Look.ink)
-            .frame(width: 46, height: 46)
-            .background(Look.raised, in: .rect(cornerRadius: Look.corner))
-            .shadow(color: .black.opacity(0.16), radius: 3, y: 1)
-            .opacity(configuration.isPressed ? 0.7 : 1)
-            .contentShape(.rect)
-    }
-}
-
 /// Rows and tiles dim a little when touched.
 struct QuietPress: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View { configuration.label.opacity(configuration.isPressed ? 0.55 : 1).contentShape(.rect) }

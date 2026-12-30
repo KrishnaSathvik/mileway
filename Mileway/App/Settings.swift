@@ -17,10 +17,19 @@ import SwiftUI
     /// The person has picked a road on the band, or closed the hint about it. The hint then stays away.
     var knowsBand: Bool { didSet { box.set(knowsBand, forKey: "knowsBand") } }
 
+    /// The day the person left the welcome screen. Nothing until then.
+    var startedOn: Date? { didSet { box.set(startedOn?.timeIntervalSince1970, forKey: "startedOn") } }
+    /// The person has seen what the hills under the ride are for.
+    var knowsRide: Bool { didSet { box.set(knowsRide, forKey: "knowsRide") } }
+
     private init() {
-        if Launch.resets { box.removeObject(forKey: "knowsBand") }
+        if Launch.resets { for key in ["knowsBand", "startedOn", "knowsRide"] { box.removeObject(forKey: key) } }
         // Pictures of the other screens are taken as they look once the hint is gone.
         knowsBand = box.bool(forKey: "knowsBand") || (Launch.open != nil && Launch.at != "hint")
+        startedOn = (box.object(forKey: "startedOn") as? Double).map(Date.init(timeIntervalSince1970:))
+        // Pictures of other screens leave the welcome out. The hint belongs to the first day.
+        if startedOn == nil, let open = Launch.open, open != "welcome" { startedOn = Launch.at == "hint" ? .now : .distantPast }
+        knowsRide = box.bool(forKey: "knowsRide") || (Launch.open != nil && !Launch.isExample)
         units = Units(rawValue: box.string(forKey: "units") ?? "") ?? .miles
         look = Look(rawValue: box.string(forKey: "look") ?? "") ?? .system
         var m = MapShows()

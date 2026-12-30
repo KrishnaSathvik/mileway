@@ -3,18 +3,21 @@ import Network
 import SwiftUI
 
 enum AppTab: String, CaseIterable { case atlas, discover, compare, saved
-    var title: String { rawValue.capitalized }
+    /// The first tab was called Atlas once. Tests and saved switches still know it by that name.
+    var title: String { self == .atlas ? "Map" : rawValue.capitalized }
     var glyph: Glyph { switch self { case .atlas: .atlas; case .discover: .discover; case .compare: .compare; case .saved: .saved } }
 }
 
-enum RoadPart: String, CaseIterable, Hashable { case overview, journey, geography, connections, sights, history
+enum RoadPart: String, CaseIterable, Hashable { case overview, journey, geography, connections, history, sights
+    /// The five parts with a name on the page. The sights are among the stops.
+    static let named: [RoadPart] = [.overview, .journey, .geography, .connections, .history]
     var title: String {
         switch self {
         case .overview: "Overview"
-        case .journey: "Journey"
-        case .geography: "Hills and miles"
+        case .journey: "Stops"
+        case .geography: "Hills"
         case .connections: "Connections"
-        case .sights: "Along the way"
+        case .sights: "Sights"
         case .history: "History"
         }
     }
@@ -27,7 +30,7 @@ enum Page: Hashable {
     case city(String), cities
     case town(Atlas.TownEntry)
     case kind(RoadKind)
-    case collection(String)
+    case collections, collection(String)
     case rankings(RoadKind = .main, Ranking = .longest)
     case lessons, lesson(String), signs, timeMachine
     case ways(Atlas.TownEntry, Atlas.TownEntry), crossing(String, String)
@@ -63,6 +66,8 @@ struct FollowRequest: Identifiable, Hashable { let road: String; var mile = 0.0;
         content = try! Content(folder: folder)
         finder = try! WayFinder(atlas: atlas, folder: folder)
         search = Search(atlas)
+        // Someone who used Mileway before there was a welcome screen has been welcomed already.
+        if Settings.shared.startedOn == nil, Launch.open != "welcome", keep.all != Keepsakes() || Settings.shared.knowsBand { Settings.shared.startedOn = .distantPast }
         if Launch.isOffline { isOnline = false; return }
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status != .unsatisfied
@@ -80,8 +85,12 @@ struct FollowRequest: Identifiable, Hashable { let road: String; var mile = 0.0;
     }
     func road(_ id: String) -> Road? { atlas[id] }
 
+    /// On the first day the map opens with the road that crosses the most of the country and the highest mountains.
+    var isFirstDay: Bool { Settings.shared.startedOn.map(Calendar.current.isDateInToday) ?? true }
+
     /// The same road all day, a different one tomorrow.
     var todaysRoad: Road {
+        if isFirstDay, let first = atlas["I-70"] { return first }
         let day = Calendar.current.ordinality(of: .day, in: .era, for: .now) ?? 0
         let famous = atlas.roads.filter { $0.kind == .main && $0.miles > 250 }
         return famous[(day * 7 + 3) % famous.count]

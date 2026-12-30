@@ -39,7 +39,7 @@ if [[ "$what" != audit-pace ]]; then
     xcrun simctl ui "$small" appearance dark
     { pages "$small" "$here/scripts/audit-small.txt" -se-dark
       xcrun simctl ui "$small" appearance light
-      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } & other=$!
+      only="(welcome|hint|I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } & other=$!
   }
   [[ "$what" == audit-small ]] || pages "$big" "$here/scripts/audit-pages.txt" ""
   [[ "$what" == audit-big* ]] || wait $other

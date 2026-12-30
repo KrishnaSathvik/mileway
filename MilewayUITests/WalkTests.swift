@@ -2,12 +2,20 @@ import XCTest
 
 /// Goes through the app the way a new person would.
 @MainActor final class WalkTests: XCTestCase {
-    private func start(_ more: [String] = []) -> XCUIApplication {
+    private func start(_ more: [String] = [], isNew: Bool = false) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-mwReset", "YES", "-AppleLanguages", "(en-US)", "-AppleLocale", "en_US"] + more
         app.launch()
+        // Everyone sees the welcome first. The tests that go straight to a screen skip it.
+        if !isNew, !more.contains("-mwOpen") { begin(app) }
         return app
+    }
+    private func begin(_ app: XCUIApplication, line: UInt = #line) {
+        let b = app.buttons["start"].firstMatch
+        XCTAssert(b.waitForExistence(timeout: 40), "The welcome is missing", line: line)
+        b.tap()
+        XCTAssert(b.waitForNonExistence(timeout: 10), "Start does not start", line: line)
     }
     private func tap(_ e: XCUIElement, _ name: String, in app: XCUIApplication, line: UInt = #line) {
         XCTAssert(e.waitForExistence(timeout: 20), "\(name) is missing", line: line)
@@ -40,26 +48,73 @@ import XCTest
         XCTFail("\u{201C}\(text)\u{201D} is not on the screen. It shows: " + app.staticTexts.allElementsBoundByIndex.prefix(24).map(\.label).joined(separator: " | "), line: line)
     }
 
-    /// Map, follow a road, stop, jump, close, and the road's own page with all six parts.
+    /// The first launch says what the app is and what to try. After Start it is gone for good, but Settings brings it back.
+    func testWelcome() {
+        let app = start(isNew: true)
+        see("Explore every major US highway", app)
+        for t in ["See where any highway goes", "Ride along in 3D", "Find out what road you"] { see(t, app) }
+        XCTAssertFalse(app.buttons["follow"].exists, "The map must wait behind the welcome")
+        begin(app)
+        // The first road is always the same, and what can be done with it has a name.
+        see("Interstate 70", app)
+        see("Try this one first", app)
+        for word in ["What road am I on?", "Map view", "Settings", "Compare", "Save", "Share", "Ride along in 3D", "See details"] {
+            XCTAssert(app.buttons[word].firstMatch.waitForExistence(timeout: 10), "\(word) has no name on the map")
+        }
+        XCTAssertEqual(app.alerts.count, 0, "Nothing is asked on the first day")
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-mwReset" || $0 == "YES" }
+        app.launch()
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["start"].exists, "The welcome came back")
+        button("settings", app)
+        button("what-it-does", app)
+        see("Explore every major US highway", app)
+        button("start", app)
+        button("close", app)
+        XCTAssert(app.buttons["follow"].waitForExistence(timeout: 10))
+    }
+
+    /// Map, a ride, stop, places, close, and the road's own page with all five parts.
     func testMapAndRoad() {
         let app = start()
         XCTAssert(app.buttons["search"].waitForExistence(timeout: 30))
         button("follow", app)
         XCTAssert(app.buttons["play"].waitForExistence(timeout: 30))
+        button("close-ride-hint", app)
+        XCTAssert(app.staticTexts["ride-hint"].waitForNonExistence(timeout: 10))
         sleep(4)
         button("play", app)
         button("flat", app)
         sleep(1)
         button("next-stop", app)
+        button("jump", app)
+        see("Cities and sights", app)
+        button("close", app)
         button("close-follow", app)
         button("details", app)
-        for part in ["geography", "connections", "sights", "history", "overview"] { button("part-" + part, app) }
+        XCTAssert(app.buttons["part-overview"].waitForExistence(timeout: 20))
+        // All five parts are on the screen at once, side by side.
+        for part in ["overview", "journey", "geography", "connections", "history"] {
+            let f = app.buttons["part-" + part].firstMatch.frame
+            XCTAssert(f.minX >= 0 && f.maxX <= app.frame.width + 1, "\(part) hangs over the edge: \(f)")
+        }
+        for part in ["geography", "connections", "history", "overview"] { button("part-" + part, app) }
         button("save", app)
         button("part-journey", app)
-        sleep(2)
+        // The sights are among the stops, and each can be saved.
+        tap(app.buttons["Sights"].firstMatch, "sights", in: app)
+        button("as-list", app)
+        let mark = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Save '")).firstMatch
+        XCTAssert(mark.waitForExistence(timeout: 20))
+        let sight = String(mark.label.dropFirst(5))
+        mark.tap()
+        button("as-map", app)
         button("back", app)
         button("tab-saved", app)
-        see("Interstate", app)
+        see("Interstate 70", app)
+        tap(app.staticTexts[sight].firstMatch, sight, in: app)
+        XCTAssert(app.buttons["as-map"].waitForExistence(timeout: 20), "A saved sight opens the list it is in")
     }
 
     /// The card under the map names a road that can be seen there, and is gone where there is none.
@@ -152,9 +207,18 @@ import XCTest
     func testDiscover() {
         let app = start()
         button("tab-discover", app)
-        button("another", app)
-        button("open-surprise", app)
+        button("tile-States", app)
+        see("Colorado", app)
         button("back", app)
+        button("tile-Road collections", app)
+        button("collection-rockies", app)
+        see("Interstate 70", app)
+        button("back", app)
+        button("back", app)
+        button("tile-Records", app)
+        see("Interstate 90", app)
+        button("back", app)
+        button("tile-Cities", app)
         tap(app.staticTexts["Denver"].firstMatch, "Denver", in: app)
         button("explain", app)
         see("Road 1 of", app)
@@ -162,15 +226,19 @@ import XCTest
         see("Road 2 of", app)
         button("done", app)
         button("back", app)
-        tap(app.staticTexts["How road numbers work"].firstMatch, "lessons", in: app)
+        button("back", app)
+        button("tile-Road numbers", app)
         button("lesson-even", app)
         for _ in 0..<11 { button("next-lesson", app) }
         see("break the rules", app)
         button("back", app)
         button("back", app)
-        tap(app.staticTexts["Signs and what they mean"].firstMatch, "signs", in: app)
+        button("tile-Road signs", app)
         button("sign-town", app)
         see("A large place further along", app)
+        button("back", app)
+        button("another", app)
+        button("open-surprise", app)
         button("back", app)
         tap(app.staticTexts["How the highways were built"].firstMatch, "time", in: app)
         button("later", app)
@@ -206,7 +274,7 @@ import XCTest
         let name = app.alerts.textFields.firstMatch
         XCTAssert(name.waitForExistence(timeout: 10))
         name.typeText("Summer trip")
-        app.alerts.buttons["Make it"].tap()
+        app.alerts.buttons["Create"].tap()
         see("This list is empty", app)
         button("add-roads", app)
         button("pick-US-50", app)
@@ -247,6 +315,7 @@ import XCTest
         button("close", app)
         button("follow", app)
         XCTAssert(app.buttons["play"].waitForExistence(timeout: 30))
+        see("here is the flat map", app)
         button("close-follow", app)
         button("details", app)
         button("part-history", app)
@@ -256,6 +325,7 @@ import XCTest
     func testLargeText() {
         let app = start(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
         XCTAssert(app.buttons["close-hint"].waitForExistence(timeout: 30))
+        reach("here", app)
         // The hint has room at the largest letters too.
         for id in ["close-hint", "layers"] { reach(id, app) }
         button("details", app)

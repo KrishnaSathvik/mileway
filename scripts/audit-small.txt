@@ -1,4 +1,5 @@
 # The same for the smallest iPhone.
+welcome 2 welcome
 atlas 1 atlas
 denver-map 1 map -mwAt W105,39.75,9.2
 here 2 here -mwAt W106.0288,39.6451,234
@@ -13,7 +14,7 @@ I-90-3 3 road -mwPart I-90/geography
 I-90-4 3 road -mwPart I-90/connections
 I-90-5 3 road -mwPart I-90/sights
 I-90-6 3 road -mwPart I-90/history
-disc 8 discover
+disc 5 discover
 city-denver 3 city -mwPart denver
 step-denver 1 city -mwPart denver -mwAt 7
 compare-r 5 compare -mwPart I-70/I-80

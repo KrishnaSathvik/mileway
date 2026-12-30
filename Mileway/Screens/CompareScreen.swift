@@ -58,7 +58,7 @@ struct CompareScreen: View {
                 }
             }
             .padding(.horizontal, Look.side).padding(.top, 20)
-            Heading("Good ones to start with").padding(.horizontal, Look.side).padding(.top, 34).padding(.bottom, 4)
+            Heading("Try these").padding(.horizontal, Look.side).padding(.top, 34).padding(.bottom, 4)
             ForEach([(["I-70", "I-80"], "Two ways across the Rockies"), (["I-90", "US-20"], "The longest Interstate and the longest road"), (["I-5", "US-101", "pch"], "Three ways along the Pacific"), (["I-95", "US-1"], "New and old down the East Coast"), (["route-66", "I-40", "I-44"], "Route 66 and what replaced it"), (["I-435", "I-275-IN", "I-285-GA"], "Rings around three cities")], id: \.1) { ids, text in
                 Button { withAnimation(.snappy) { app.comparing = ids } } label: {
                     HStack(spacing: 14) {
@@ -119,7 +119,7 @@ private struct CompareResult: View {
                 row("Big cities") { "\($0.bigCities)" }
                 row("Highest point") { u.up($0.topFeet) }
                 row("Tolls") { $0.tollMiles >= 1 ? u.text($0.tollMiles.rounded()) : $0.pay == "bridge" ? "On a bridge" : $0.pay == "lanes" ? "Fast lanes" : $0.pay == "part" ? "A part" : "None known" }
-                row("Without a stop") { Describe.hours($0.miles, $0.kind) }
+                row("Driving time, no stops") { Describe.hours($0.miles, $0.kind) }
             }
             .padding(.horizontal, Look.side)
             together(u)
@@ -207,7 +207,7 @@ private struct CompareResult: View {
     /// States they have in common, and where they meet.
     @ViewBuilder private func together(_ u: Units) -> some View {
         let common = roads.dropFirst().reduce(roads[0].states) { a, r in a.filter { s in r.states.contains(s) } }
-        Heading("Together").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 6)
+        Heading("Where they meet").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 6)
         VStack(alignment: .leading, spacing: 0) {
             Fact("States in common", common.isEmpty ? "None" : common.count > 5 ? "\(common.count)" : common.map(States.name).joined(separator: ", "))
             ForEach(pairs, id: \.self) { p in

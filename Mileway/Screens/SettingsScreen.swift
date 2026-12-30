@@ -5,6 +5,7 @@ struct SettingsScreen: View {
     @Environment(AppModel.self) private var app
     @State private var isErasing = false
     @State private var showsThanks = false
+    @State private var showsWelcome = false
 
     var body: some View {
         @Bindable var settings = Settings.shared
@@ -19,12 +20,14 @@ struct SettingsScreen: View {
                     title("The map")
                     Choice(options: MapLook.allCases.map { ($0, $0.label) }, value: $settings.mapShows.look, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner))
 
-                    title("What stays on this iPhone")
+                    title("Your privacy")
                     Text("Everything you save, your lists and your passport stay on this iPhone. There is no account, and nobody else can see them. If you delete the app, they are gone.").font(.reading).lineSpacing(3)
-                    Text("All the roads work without a connection. The smallest streets, the satellite pictures and the mountains in Follow the road come from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
-                    Text("Your location is used only while you ask what road you are on. Mileway doesn’t keep it or pass it on. The map of the place you look at may be loaded from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
+                    Text("All the roads work without a connection. The smallest streets, the satellite pictures and the 3D mountains come from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
+                    Text("Your location is used only while “What road am I on?” is open. Mileway doesn’t keep it or pass it on. The map of the place you look at may be loaded from the internet.").font(.reading).lineSpacing(3).padding(.top, 10)
 
-                    Button { showsThanks = true } label: { HStack { Text("Where the facts and maps come from").font(.strong); Spacer(); Icon(.next, size: 18).foregroundStyle(Look.quiet) }.foregroundStyle(Look.ink).frame(minHeight: 54) }.buttonStyle(QuietPress()).padding(.top, 24).accessibilityIdentifier("thanks")
+                    Button { showsWelcome = true } label: { HStack { Text("What Mileway does").font(.strong); Spacer(); Icon(.next, size: 18).foregroundStyle(Look.quiet) }.foregroundStyle(Look.ink).frame(minHeight: 54) }.buttonStyle(QuietPress()).padding(.top, 24).accessibilityIdentifier("what-it-does")
+                    Rule()
+                    Button { showsThanks = true } label: { HStack { Text("Where the facts and maps come from").font(.strong); Spacer(); Icon(.next, size: 18).foregroundStyle(Look.quiet) }.foregroundStyle(Look.ink).frame(minHeight: 54) }.buttonStyle(QuietPress()).accessibilityIdentifier("thanks")
                     Rule()
                     Button { isErasing = true } label: { HStack { Text("Erase everything I saved").font(.strong).foregroundStyle(Color(light: 0xAF1E2D, dark: 0xF08A93)); Spacer() }.frame(minHeight: 54) }.buttonStyle(QuietPress()).accessibilityIdentifier("erase")
                     Rule()
@@ -37,6 +40,7 @@ struct SettingsScreen: View {
         .preferredColorScheme(settings.look.scheme)
         .presentationDragIndicator(.visible)
         .sheet(isPresented: $showsThanks) { ThanksPage() }
+        .sheet(isPresented: $showsWelcome) { WelcomeScreen(isAgain: true) { showsWelcome = false } }
         .confirmationDialog("Erase everything you saved?", isPresented: $isErasing, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) { app.keep.eraseAll() }
         } message: { Text("Saved roads, lists, your passport and past searches will be gone. This can’t be undone.") }
@@ -124,6 +128,7 @@ private struct LicensesPage: View {
         case "cities": go(.discover, .cities)
         case "town": if let t = town(part) { go(.discover, .town(t)) }
         case "kind": go(.discover, .kind(RoadKind(rawValue: part) ?? .main))
+        case "collections": go(.discover, .collections)
         case "collection": go(.discover, .collection(part))
         case "rankings": go(.discover, .rankings(.main, Ranking(rawValue: part) ?? .longest))
         case "lessons": go(.discover, .lessons)

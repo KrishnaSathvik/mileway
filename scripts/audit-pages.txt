@@ -3,39 +3,41 @@ I-70-1 5 road -mwPart I-70
 I-70-2 5 road -mwPart I-70/journey
 I-70-3 3 road -mwPart I-70/geography
 I-70-4 4 road -mwPart I-70/connections
-I-70-5 3 road -mwPart I-70/sights
+I-70-5 4 road -mwPart I-70/sights
 I-70-6 3 road -mwPart I-70/history
 I-375-MI-1 5 road -mwPart I-375-MI
 I-375-MI-2 5 road -mwPart I-375-MI/journey
 I-375-MI-3 3 road -mwPart I-375-MI/geography
 I-375-MI-4 4 road -mwPart I-375-MI/connections
-I-375-MI-5 3 road -mwPart I-375-MI/sights
+I-375-MI-5 4 road -mwPart I-375-MI/sights
 I-375-MI-6 3 road -mwPart I-375-MI/history
 US-163-1 5 road -mwPart US-163
 US-163-2 5 road -mwPart US-163/journey
 US-163-3 3 road -mwPart US-163/geography
 US-163-4 4 road -mwPart US-163/connections
-US-163-5 3 road -mwPart US-163/sights
+US-163-5 4 road -mwPart US-163/sights
 US-163-6 3 road -mwPart US-163/history
 nj-turnpike-1 5 road -mwPart nj-turnpike
 nj-turnpike-2 5 road -mwPart nj-turnpike/journey
 nj-turnpike-3 3 road -mwPart nj-turnpike/geography
 nj-turnpike-4 4 road -mwPart nj-turnpike/connections
-nj-turnpike-5 3 road -mwPart nj-turnpike/sights
+nj-turnpike-5 4 road -mwPart nj-turnpike/sights
 nj-turnpike-6 3 road -mwPart nj-turnpike/history
 I-H1-1 5 road -mwPart I-H1
 I-H1-2 5 road -mwPart I-H1/journey
 I-H1-3 3 road -mwPart I-H1/geography
 I-H1-4 4 road -mwPart I-H1/connections
-I-H1-5 3 road -mwPart I-H1/sights
+I-H1-5 4 road -mwPart I-H1/sights
 I-H1-6 3 road -mwPart I-H1/history
 US-400-1 5 road -mwPart US-400
 US-400-2 5 road -mwPart US-400/journey
 US-400-3 3 road -mwPart US-400/geography
 US-400-4 4 road -mwPart US-400/connections
-US-400-5 3 road -mwPart US-400/sights
+US-400-5 4 road -mwPart US-400/sights
 US-400-6 3 road -mwPart US-400/history
-disc 9 discover
+welcome 2 welcome
+disc 5 discover
+collections 3 collections
 states 6 states
 state-CO 6 state -mwPart CO
 state-HI 5 state -mwPart HI

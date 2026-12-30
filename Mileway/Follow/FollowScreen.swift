@@ -30,6 +30,8 @@ private struct FollowView: View {
     @State private var isFlat = false
     @State private var isJumping = false
     @State private var note: String?
+    /// Said on the first ride only.
+    @State private var showsHint = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -40,7 +42,9 @@ private struct FollowView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .clipped()
+            .overlay(alignment: .bottom) { if showsHint { hint.transition(.opacity) } }
             Dashboard(drive: drive, line: line) { isJumping = true }
+                .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if showsHint { withAnimation { showsHint = false } } })
         }
         .background(alignment: .bottom) { Look.night.frame(height: 200).ignoresSafeArea() }
         .background(Look.green.ignoresSafeArea())
@@ -48,10 +52,11 @@ private struct FollowView: View {
         .sheet(isPresented: $isJumping) { JumpSheet(drive: drive).presentationDetents([.medium, .large]) }
         .sensoryFeedback(.impact(weight: .medium), trigger: drive.entered?.id) { _, new in new != nil }
         .onAppear {
-            if !app.isOnline { isFlat = true; note = "No connection, so here is the flat map. The mountains come back when you’re online." }
+            if !app.isOnline { isFlat = true; note = "No connection, so here is the flat map. The 3D view comes back when you’re online." }
             if let t = Launch.at, Launch.open == "follow", let m = Double(t) { drive.go(to: m) }
             if !still, Launch.open != "follow" { drive.play() }
             drive.isHeld = !isFlat
+            if !Settings.shared.knowsRide { showsHint = true; Settings.shared.knowsRide = true }
         }
         .onChange(of: report.isReady) { if report.isReady { drive.isHeld = false; note = nil } }
         .onChange(of: isFlat) { drive.isHeld = !isFlat && !report.isReady }
@@ -59,7 +64,12 @@ private struct FollowView: View {
             // If the land doesn't come, don't leave the person waiting.
             guard !isFlat, Launch.open != "follow" else { return }
             try? await Task.sleep(for: .seconds(12))
-            if !Task.isCancelled, !isFlat, !report.isReady { isFlat = true; note = "The mountain view is slow to load, so here is the flat map." }
+            if !Task.isCancelled, !isFlat, !report.isReady { isFlat = true; note = "The 3D view is slow to load, so here is the flat map." }
+        }
+        .task {
+            guard showsHint, !Launch.isExample else { return }
+            try? await Task.sleep(for: .seconds(30))
+            withAnimation { showsHint = false }
         }
         .onChange(of: phase) { if phase != .active { drive.pause() } }
         .onDisappear { drive.pause(); app.keep.change { $0.followed(drive.road.id, to: drive.done) } }
@@ -77,7 +87,7 @@ private struct FollowView: View {
                 Button { drive.turn() } label: { HStack(spacing: 8) { Text(drive.road.direction(reversed: drive.isBack)).font(.sign(18, .bold)).lineLimit(1).minimumScaleFactor(0.7); Icon(.swap, size: 19) } }.accessibilityHint("Turns around")
                 Spacer(minLength: 0)
                 Button { note = nil; isFlat.toggle() } label: {
-                    Text(isFlat ? "Mountains" : "Flat map").font(.sign(15, .bold, relativeTo: .subheadline)).padding(.horizontal, 12).frame(minHeight: 36).overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.white, lineWidth: 2) }
+                    Text(isFlat ? "3D view" : "Flat map").font(.sign(15, .bold, relativeTo: .subheadline)).padding(.horizontal, 12).frame(minHeight: 36).overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.white, lineWidth: 2) }
                 }
                 .accessibilityIdentifier("flat")
             }
@@ -85,6 +95,18 @@ private struct FollowView: View {
             NextSign(drive: drive).padding(.horizontal, 12)
         }
         .foregroundStyle(.white).padding(.bottom, 8).background(Look.green)
+    }
+
+    private var hint: some View {
+        HStack(spacing: 4) {
+            Text("Slide along the hills below to go anywhere on the road").font(.sign(15.5, .bold, relativeTo: .subheadline)).fixedSize(horizontal: false, vertical: true).padding(.vertical, 10).accessibilityIdentifier("ride-hint")
+            Spacer(minLength: 0)
+            Button { withAnimation { showsHint = false } } label: { Icon(.close, size: 18).frame(width: 44, height: 44) }.accessibilityLabel("Close this hint").accessibilityIdentifier("close-ride-hint")
+        }
+        .foregroundStyle(Look.ink).padding(.leading, 16).padding(.trailing, 2)
+        .background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats()
+        .padding(.horizontal, 16).padding(.bottom, 30)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     // MARK: Land
@@ -115,7 +137,7 @@ private struct FollowView: View {
                     }
                 }
                 Text("The whole road is \(u.text(r.miles)) long\(r.states.count > 1 ? " and goes through \(r.states.count) states" : ""). Without stops the real drive takes \(Describe.hours(r.miles, r.kind)).").font(.reading)
-                Button("Go back the other way") { drive.turn(); drive.play() }.buttonStyle(MainButton())
+                Button("Ride back the other way") { drive.turn(); drive.play() }.buttonStyle(MainButton())
                 Button("See details") { dismiss(); app.open(.road(r.id)) }.buttonStyle(SecondButton())
                 Button("Close") { dismiss() }.font(.strong).foregroundStyle(Look.ink).frame(maxWidth: .infinity, minHeight: 44)
             }
@@ -201,14 +223,14 @@ private struct Dashboard: View {
         VStack(spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(u.upNumber(drive.detail.height(at: drive.calmMile, of: drive.road.miles))).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
-                Text("\(u.upWord) up").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75))
+                Text("\(u.upWord) above sea level").font(.sign(15, .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer()
                 Text(u == .miles ? "Mile" : "Kilometer").font(.sign(16, .medium)).foregroundStyle(.white.opacity(0.75))
                 Text(u.number(drive.done.rounded())).font(.sign(25, .heavy, relativeTo: .title)).monospacedDigit().lineLimit(1).fixedSize()
             }
             HillTimeline(drive: drive).frame(height: 104)
             HStack {
-                Button { drive.pace = drive.pace >= 8 ? 1 : drive.pace * 2 } label: { Text("\(Int(drive.pace))x").font(.sign(18, .bold)).frame(width: 56, height: 50) }.accessibilityLabel("Speed \(Int(drive.pace))").accessibilityIdentifier("speed")
+                Button { drive.pace = drive.pace >= 8 ? 1 : drive.pace * 2 } label: { word("Speed") { Text("\(Int(drive.pace))x").font(.sign(18, .bold)) } }.accessibilityLabel("Speed \(Int(drive.pace))").accessibilityIdentifier("speed")
                 Spacer()
                 Button { drive.next(false) } label: { Image(systemName: "backward.end.fill").font(.system(size: 22)).frame(width: 52, height: 50) }.accessibilityLabel("Previous stop")
                 Spacer()
@@ -216,7 +238,7 @@ private struct Dashboard: View {
                 Spacer()
                 Button { drive.next(true) } label: { Image(systemName: "forward.end.fill").font(.system(size: 22)).frame(width: 52, height: 50) }.accessibilityLabel("Next stop").accessibilityIdentifier("next-stop")
                 Spacer()
-                Button(action: jump) { Text("Jump").font(.sign(18, .bold)).lineLimit(1).minimumScaleFactor(0.6).frame(width: 56, height: 50) }.accessibilityIdentifier("jump")
+                Button(action: jump) { word("Places") { Icon(.list, size: 21) } }.accessibilityLabel("Places").accessibilityHint("Go straight to a state, a city or a sight").accessibilityIdentifier("jump")
             }
         }
         .foregroundStyle(.white)
@@ -225,6 +247,11 @@ private struct Dashboard: View {
         .padding(.top, -20)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .buttonStyle(QuietPress())
+    }
+
+    /// A control with its name under it.
+    private func word<V: View>(_ name: String, @ViewBuilder _ what: () -> V) -> some View {
+        VStack(spacing: 2) { what().frame(height: 25); Text(name).font(.fixedSign(11, .semibold)).foregroundStyle(.white.opacity(0.75)) }.frame(width: 56, height: 50).contentShape(.rect)
     }
 }
 
@@ -294,7 +321,7 @@ private struct JumpSheet: View {
         let u = Settings.shared.units, d = drive.detail
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                SheetTop("Jump to")
+                SheetTop("Go to")
                 row("The start", drive.start?.full ?? "", 0) { drive.restart() }
                 if d.states.count > 1 {
                     Heading("States").padding(.horizontal, Look.side).padding(.top, 20)
@@ -305,7 +332,7 @@ private struct JumpSheet: View {
                 }
                 let stops = (drive.isBack ? drive.ahead.reversed() : drive.ahead).filter { $0.kind != .state }
                 if !stops.isEmpty {
-                    Heading("Cities and landmarks").padding(.horizontal, Look.side).padding(.top, 20)
+                    Heading("Cities and sights").padding(.horizontal, Look.side).padding(.top, 20)
                     ForEach(stops) { a in row(a.name, "\(u == .miles ? "Mile" : "Kilometer") \(u.number((drive.isBack ? drive.road.miles - a.mile : a.mile).rounded()))", nil) { drive.go(to: a.mile - drive.way * min(2, drive.road.miles / 40)) } }
                 }
             }

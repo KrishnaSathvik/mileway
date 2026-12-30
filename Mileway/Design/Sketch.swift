@@ -18,6 +18,8 @@ struct Sketch: View {
     var states: [String]?
     /// West, south, east, north. Nil fits what is drawn.
     var box: [Double]?
+    /// States drawn in green.
+    var strong: Set<String> = []
     var land = Look.land
     var border = Look.paper
     var pad: CGFloat = 4
@@ -27,7 +29,7 @@ struct Sketch: View {
         self.states = states
         self.box = box
     }
-    init(lines: [Line], states: [String]? = nil, box: [Double]? = nil) { (self.lines, self.states, self.box) = (lines, states, box) }
+    init(lines: [Line], strong: Set<String> = [], states: [String]? = nil, box: [Double]? = nil) { (self.lines, self.strong, self.states, self.box) = (lines, strong, states, box) }
 
     var body: some View {
         Canvas { c, size in
@@ -36,7 +38,7 @@ struct Sketch: View {
             let mid = (b[1] + b[3]) / 2, k = cos(mid * .pi / 180), w = (b[2] - b[0]) * k, h = b[3] - b[1]
             let s = min((size.width - 2 * pad) / w, (size.height - 2 * pad) / h), ox = (size.width - w * s) / 2, oy = (size.height - h * s) / 2
             func path(_ p: [Coordinate]) -> Path { Path { q in q.addLines(p.map { CGPoint(x: ox + ($0.lon - b[0]) * k * s, y: oy + (b[3] - $0.lat) * s) }) } }
-            for code in codes { for ring in Outlines.states[code] ?? [] { let p = path(ring); c.fill(p, with: .color(land)); c.stroke(p, with: .color(border), lineWidth: 0.8) } }
+            for code in codes { for ring in Outlines.states[code] ?? [] { let p = path(ring); c.fill(p, with: .color(strong.contains(code) ? Look.greenText : land)); c.stroke(p, with: .color(border), lineWidth: 0.8) } }
             for l in lines { for p in l.points { c.stroke(path(p), with: .color(l.color), style: StrokeStyle(lineWidth: l.width, lineCap: .round, lineJoin: .round)) } }
         }
         .accessibilityHidden(true)

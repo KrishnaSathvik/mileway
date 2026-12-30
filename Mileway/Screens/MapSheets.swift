@@ -22,7 +22,7 @@ struct LayersSheet: View {
         @Bindable var settings = Settings.shared
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                SheetTop("On the map")
+                SheetTop("Map view")
                 Choice(options: MapLook.allCases.map { ($0, $0.label) }, value: $settings.mapShows.look, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.horizontal, Look.side).padding(.vertical, 12)
                 row("Interstates", "The main roads between cities", RoadSign(family: "i", text: "70"), [.main])
                 row("City Interstates", "Three numbers, mostly around cities", RoadSign(family: "i", text: "270"), [.city])
@@ -33,7 +33,7 @@ struct LayersSheet: View {
                 Toggle(isOn: $settings.mapShows.tolls) {
                     HStack(spacing: 14) {
                         Capsule().fill(Look.greenText).frame(width: 40, height: 6).frame(width: 50)
-                        words("Show where you pay", "Marks toll stretches in green")
+                        words("Tolls", "Shows in green where you pay")
                     }
                 }
                 .tint(Look.green).padding(.horizontal, Look.side).padding(.vertical, 10)
@@ -113,7 +113,7 @@ struct HereSheet: View {
     }
 
     private var ask: some View {
-        words("See which highway you’re on, where it goes and what comes next.", "Your iPhone will ask if Mileway may see your location. Mileway doesn’t keep it or pass it on, and only uses it while you look at this page. Leave this to a passenger, or stop first.") {
+        words("See which highway you’re on, where it goes and what comes next.", "Your iPhone will ask if Mileway may use your location. Mileway doesn’t keep it or pass it on, and only uses it while this page is open. Leave this to a passenger, or stop first.") {
             Button("Find my road") { app.here.look() }.buttonStyle(MainButton()).accessibilityIdentifier("find-my-road")
         }
     }
@@ -151,8 +151,8 @@ struct HereSheet: View {
                     if let line = border(detail, state, back) { fact("Next state", "\(line.name) in \(units.text(line.away(n.mile)))") }
                 }
                 if !r.isLoop {
-                    fact("Mile of the road", "\(units.number(n.mile)) of \(units.number(r.miles)) from \(r.isEastWest ? "the west" : "the south")")
-                    fact("Left to the end", "\(units.text(togo)) to \((back ? r.start : r.end)?.name ?? "the end")")
+                    fact("\(units == .miles ? "Miles" : "Kilometers") from the \(r.isEastWest ? "west" : "south") end", "\(units.number(n.mile)) of \(units.number(r.miles))")
+                    fact("\(units == .miles ? "Miles" : "Kilometers") left", "\(units.number(togo)) to \((back ? r.start : r.end)?.name ?? "the end")")
                 }
                 if let m = next(detail, n.mile, back, r) { fact("Next highway", "\(m.road.short) in \(units.text(m.away))") }
             }
@@ -163,11 +163,11 @@ struct HereSheet: View {
             let others = near.dropFirst().filter { $0.away < 0.12 }
             if !others.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("This stretch also carries").font(.small).foregroundStyle(Look.quiet)
+                    Text("Also on this stretch of road").font(.small).foregroundStyle(Look.quiet)
                     HStack(spacing: 8) { ForEach(others.prefix(5), id: \.road.id) { SignView($0.road, height: 34) } }
                 }
             }
-            Text("Worked out from your location and may be off by a little. Keep your eyes on the road and leave this to a passenger.").font(.small).foregroundStyle(Look.quiet)
+            Text("Based on your location, so it can be off by a little. Leave this to a passenger, or stop first.").font(.small).foregroundStyle(Look.quiet)
         }
         .padding(Look.side)
     }

@@ -20,6 +20,7 @@ struct JourneyPart: View {
     enum Detail: Hashable { case cities, towns, exits, sights }
     let road: Road
     let detail: RoadDetail
+    var opensSights = false
     @Binding var isBack: Bool
     @Binding var part: RoadPart
     @State private var show = Detail.cities
@@ -50,6 +51,7 @@ struct JourneyPart: View {
         }
         .onAppear {
             if road.miles < 60 { show = .exits; if stops(.exits).isEmpty { show = .towns } }
+            if opensSights { show = .sights; isList = true }
             switch Launch.at { case "towns": show = .towns; case "exits": show = .exits; case "sights": show = .sights; case "list": isList = true; show = .towns; default: break }
             if Launch.open == "road", Launch.at == "towns" { mile = 330; jump += 1; picked = stops(.towns).min { abs($0.mile - 348) < abs($1.mile - 348) } }
             if Launch.open == "road", Launch.at == "exits" { mile = 505; jump += 1 }
@@ -68,7 +70,7 @@ struct JourneyPart: View {
             VStack(spacing: 10) {
                 HStack {
                     if let picked { card(picked).transition(.move(edge: .bottom).combined(with: .opacity)) } else { Spacer() }
-                    if picked == nil { Button { isList = true } label: { Icon(.list) }.buttonStyle(MapButton()).accessibilityLabel("Show as a list").accessibilityIdentifier("as-list") }
+                    if picked == nil { Button { isList = true } label: { mode(.list, "List").background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }.buttonStyle(QuietPress()).accessibilityLabel("Show as a list").accessibilityIdentifier("as-list") }
                 }
                 choice.floats()
             }
@@ -79,6 +81,10 @@ struct JourneyPart: View {
 
     private var choice: some View {
         Choice(options: [(Detail.cities, "Big cities"), (.towns, "Towns"), (.exits, "Exits"), (.sights, "Sights")], value: Binding(get: { show }, set: { show = $0; picked = nil }), isFull: true)
+    }
+
+    private func mode(_ glyph: Glyph, _ name: String) -> some View {
+        HStack(spacing: 7) { Icon(glyph, size: 20); Text(name).font(.sign(15.5, .bold, relativeTo: .subheadline)) }.foregroundStyle(Look.ink).padding(.horizontal, 13).frame(minHeight: 46)
     }
 
     private func card(_ s: JourneyStop) -> some View {
@@ -93,6 +99,7 @@ struct JourneyPart: View {
                 if !road.isLoop { Text("\(u.text(road.miles - go(s.mile))) left to \((isBack ? road.start : road.end)?.name ?? "the end")").font(.small) }
             }
             Spacer(minLength: 0)
+            if case .sight = s.kind { KeepButton(item: .init(kind: .sight, ref: s.name, road: road.id, mile: s.mile), name: s.name).foregroundStyle(Look.greenText) }
             Button { picked = nil } label: { Icon(.close, size: 16).frame(width: 36, height: 36) }.foregroundStyle(Look.quiet).accessibilityLabel("Close")
         }
         .padding(.leading, 14).padding(.trailing, 6).padding(.vertical, 12).background(Look.raised, in: .rect(cornerRadius: 14)).floats()
@@ -103,8 +110,9 @@ struct JourneyPart: View {
         let u = Settings.shared.units, go = { (m: Double) in isBack ? road.miles - m : m }
         let parts = isBack ? detail.states.reversed() : detail.states, all = stops(show).sorted { go($0.mile) < go($1.mile) }
         return VStack(spacing: 0) {
-            HStack(spacing: 8) { choice.background(Look.tint, in: .rect(cornerRadius: Look.corner)); if !typeSize.isAccessibilitySize && !speaks { Button { isList = false } label: { Icon(.atlas).frame(width: 46, height: 46).background(Look.tint, in: .rect(cornerRadius: Look.corner)) }.foregroundStyle(Look.ink).accessibilityLabel("Show on the map").accessibilityIdentifier("as-map") } }.padding(12)
+            choice.background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(12)
             ScrollView {
+                if show == .sights { SightsPart(road: road, detail: detail, isBack: isBack).padding(.bottom, 80) } else {
                 LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
                     ForEach(parts) { s in
                         Section {
@@ -124,7 +132,14 @@ struct JourneyPart: View {
                         }
                     }
                 }
-                .padding(.bottom, 40)
+                .padding(.bottom, 80)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if !typeSize.isAccessibilitySize && !speaks {
+                    Button { isList = false } label: { mode(.atlas, "Map").background(Look.raised, in: .rect(cornerRadius: Look.corner)).floats() }
+                        .buttonStyle(QuietPress()).padding(.bottom, 14).accessibilityLabel("Show on the map").accessibilityIdentifier("as-map")
+                }
             }
         }
     }

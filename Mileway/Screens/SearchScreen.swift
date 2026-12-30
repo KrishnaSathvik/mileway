@@ -58,14 +58,14 @@ struct SearchScreen: View {
 
     @ViewBuilder private var ideas: some View {
         if !app.keep.all.searches.isEmpty {
-            Heading("Searched before").padding(.horizontal, Look.side).padding(.top, 24).padding(.bottom, 6)
+            Heading("Recent searches").padding(.horizontal, Look.side).padding(.top, 24).padding(.bottom, 6)
             ForEach(app.keep.all.searches, id: \.self) { s in
                 Button { text = s; isTyping = false } label: {
                     HStack(spacing: 14) { Icon(.clock, size: 20).foregroundStyle(Look.quiet); Text(s).font(.reading); Spacer() }.padding(.horizontal, Look.side).frame(minHeight: 48)
                 }.buttonStyle(QuietPress())
             }
         }
-        Heading("Try one of these").padding(.horizontal, Look.side).padding(.top, 24).padding(.bottom, 6)
+        Heading("Try these").padding(.horizontal, Look.side).padding(.top, 24).padding(.bottom, 6)
         ForEach([("470", "Five roads, one number"), ("Denver", "A city and all its highways"), ("Chicago to St. Louis", "The ways between two cities"), ("Colorado and Kansas", "Roads that cross both states"), ("Pacific Coast Highway", "A road by its name")], id: \.0) { idea in
             Button { text = idea.0; isTyping = false } label: {
                 HStack(spacing: 14) {

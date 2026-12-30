@@ -4,6 +4,9 @@ import XCTest
 @MainActor final class AuditTests: XCTestCase {
     private var given: [String: String] { ProcessInfo.processInfo.environment }
 
+    /// The first launch begins with the welcome.
+    private func begin(_ app: XCUIApplication) { if app.buttons["start"].waitForExistence(timeout: 40) { app.buttons["start"].tap() } }
+
     /// How long the app takes to open.
     func testOpeningTime() throws {
         guard given["AUDIT_PACE"] != nil else { throw XCTSkip("Only on request") }
@@ -16,8 +19,10 @@ import XCTest
         let app = XCUIApplication()
         app.launchArguments = ["-mwReset", "YES"]
         app.launch()
+        begin(app)
         XCTAssert(app.buttons["tab-discover"].waitForExistence(timeout: 30))
         app.buttons["tab-discover"].tap()
+        for _ in 0..<4 where !app.buttons["another"].firstMatch.isHittable { app.swipeUp(velocity: .slow) }
         for n in 0..<24 {
             if n % 6 == 0 { print("Typed: visit \(n)") }
             app.buttons["another"].firstMatch.tap()
@@ -45,6 +50,7 @@ import XCTest
         let app = XCUIApplication()
         app.launchArguments = ["-mwReset", "YES"]
         app.launch()
+        begin(app)
         XCTAssert(app.buttons["follow"].firstMatch.waitForExistence(timeout: 30))
         app.buttons["follow"].firstMatch.tap()
         XCTAssert(app.buttons["speed"].waitForExistence(timeout: 30))
@@ -59,6 +65,7 @@ import XCTest
         let app = XCUIApplication()
         app.launchArguments = ["-mwReset", "YES"]
         app.launch()
+        begin(app)
         if app.buttons["close-hint"].waitForExistence(timeout: 30) { app.buttons["close-hint"].tap() }
         app.buttons["details"].firstMatch.tap()
         XCTAssert(app.buttons["save"].firstMatch.waitForExistence(timeout: 20))
@@ -69,7 +76,7 @@ import XCTest
         let name = app.alerts.textFields.firstMatch
         XCTAssert(name.waitForExistence(timeout: 10))
         name.typeText("Summer trip")
-        app.alerts.buttons["Make it"].tap()
+        app.alerts.buttons["Create"].tap()
         XCTAssert(app.staticTexts["Summer trip"].firstMatch.waitForExistence(timeout: 10))
     }
     func testThingsAreStillThere() throws {

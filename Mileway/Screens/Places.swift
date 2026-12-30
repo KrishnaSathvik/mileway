@@ -15,6 +15,7 @@ struct PageView: View {
             case .cities: CitiesPage()
             case .town(let t): TownPage(town: t)
             case .kind(let k): KindPage(kind: k)
+            case .collections: CollectionsPage()
             case .collection(let id): if let c = app.content.collections.first(where: { $0.id == id }) { CollectionPage(collection: c) }
             case .rankings(let k, let r): RankingsPage(kind: k, ranking: r)
             case .lessons: LessonsPage()
@@ -55,6 +56,7 @@ struct StatesPage: View {
             PageBar("States")
             ScrollView {
                 LazyVStack(spacing: 0) {
+                    StatePicker { app.open(.state($0)) }.padding(.horizontal, Look.side).padding(.top, 6).padding(.bottom, 18)
                     ForEach(States.codes, id: \.self) { s in
                         Button { app.open(.state(s)) } label: {
                             HStack(spacing: 14) {
@@ -118,7 +120,7 @@ struct StatePage: View {
                         if !only.isEmpty { Fact(only.count == 1 ? "Interstate only in this state" : "Interstates only in this state", only.prefix(5).joined(separator: ", ")) }
                         let cities = app.content.cities.filter { $0.state == code }
                         if !cities.isEmpty {
-                            ForEach(cities) { c in Button { app.open(.city(c.id)) } label: { Fact("City explained", c.name) }.buttonStyle(QuietPress()) }
+                            ForEach(cities) { c in Button { app.open(.city(c.id)) } label: { Fact("City guide", c.name) }.buttonStyle(QuietPress()) }
                         }
                     }
                     .padding(.horizontal, Look.side).padding(.top, 12)
@@ -141,7 +143,7 @@ struct StatePage: View {
                     }
                     let next = neighbors(all.map(\.road))
                     if !next.isEmpty {
-                        Heading("Drive on into").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 4)
+                        Heading("Continues into").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 4)
                         ForEach(next, id: \.0) { n in Button { app.open(.state(n.0)) } label: { Fact(States.name(n.0), "by " + (n.1.count > 4 ? n.1.prefix(3).joined(separator: ", ") + " and \(n.1.count - 3) more" : Words.list(n.1))).padding(.horizontal, Look.side) }.buttonStyle(QuietPress()) }
                     }
                 }
@@ -204,8 +206,8 @@ struct KeepButton: View {
     let name: String
     @Environment(AppModel.self) private var app
     var body: some View {
-        let on = app.keep.all.has(item.kind, item.ref)
-        Button { app.keep.change { $0.toggle(item) } } label: { Icon(.saved, isFilled: on).frame(width: 44, height: 44) }
+        let on = app.keep.all.has(item.kind, item.ref, on: item.road)
+        Button { app.keep.change { $0.toggle(item) } } label: { NamedIcon(.saved, on ? "Saved" : "Save", isFilled: on) }
             .sensoryFeedback(.success, trigger: on) { _, new in new }
             .accessibilityLabel(on ? "Saved. Tap to remove" : "Save \(name)")
     }
@@ -217,7 +219,7 @@ struct CitiesPage: View {
     @Environment(AppModel.self) private var app
     var body: some View {
         VStack(spacing: 0) {
-            PageBar("Cities explained")
+            PageBar("Cities")
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 158), spacing: 14)], spacing: 22) {
                     ForEach(app.content.cities) { c in Button { app.open(.city(c.id)) } label: { CityTile(city: c) }.buttonStyle(QuietPress()) }
@@ -374,6 +376,25 @@ struct KindPage: View {
     }
 }
 
+struct CollectionsPage: View {
+    @Environment(AppModel.self) private var app
+    var body: some View {
+        VStack(spacing: 0) {
+            PageBar("Road collections")
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(app.content.collections) { c in
+                        Button { app.open(.collection(c.id)) } label: { CollectionRow(collection: c) }.buttonStyle(QuietPress()).accessibilityIdentifier("collection-" + c.id)
+                        Rule().padding(.leading, 126)
+                    }
+                }
+                .padding(.bottom, 30)
+            }
+        }
+        .page()
+    }
+}
+
 struct CollectionPage: View {
     let collection: RoadCollection
     @Environment(AppModel.self) private var app
@@ -409,7 +430,7 @@ struct RankingsPage: View {
     var body: some View {
         let options = Ranking.all(for: kind), order = ranking.order(app.atlas.roads.filter { $0.kind == kind }), most = order.map(ranking.value).max() ?? 1
         VStack(spacing: 0) {
-            PageBar("Rankings") {
+            PageBar("Records") {
                 Menu { ForEach([RoadKind.main, .city, .us, .state, .toll, .scenic], id: \.self) { k in Button(k.plural) { kind = k; if !Ranking.all(for: k).contains(ranking) { ranking = .longest } } } } label: { HStack(spacing: 4) { Text(kind.plural).font(.sign(15, .bold, relativeTo: .subheadline)); Icon(.down, size: 16) }.foregroundStyle(Look.greenText).frame(minHeight: 44) }
                     .accessibilityIdentifier("ranking-kind")
             }

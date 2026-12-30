@@ -21,8 +21,10 @@ struct PageBar<Trailing: View>: View {
 }
 extension PageBar where Trailing == EmptyView { init(_ title: String) { self.init(title) { EmptyView() } } }
 
+/// Six doors, each with a picture of what is behind it. Below them a road by chance and the lists.
 struct DiscoverScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var size
     @State private var surprise: Road?
 
     var body: some View {
@@ -31,54 +33,29 @@ struct DiscoverScreen: View {
                 HStack {
                     Text("Discover").font(.pageTitle).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    Button { app.isSearching = true } label: { Icon(.search).frame(width: 44, height: 44) }.foregroundStyle(Look.ink).accessibilityLabel("Search").accessibilityIdentifier("search-discover")
+                    Button { app.isSearching = true } label: { NamedIcon(.search, "Search") }.foregroundStyle(Look.ink).accessibilityLabel("Search").accessibilityIdentifier("search-discover")
                 }
-                .padding(.horizontal, Look.side).padding(.top, 6)
-                if let r = surprise { SurpriseRoad(road: r) { withAnimation(.snappy) { surprise = app.randomRoad(besides: r.id) } }.padding(.top, 10) }
-
-                title("Cities and their highways", "Why does one city need so many numbers? Each road, explained.") { app.open(.cities) }
-                ScrollView(.horizontal) {
-                    HStack(spacing: 12) { ForEach(featured) { c in Button { app.open(.city(c.id)) } label: { CityTile(city: c) }.buttonStyle(QuietPress()) } }.padding(.horizontal, Look.side)
+                .padding(.leading, Look.side).padding(.trailing, 14).padding(.top, 6)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: size.isAccessibilitySize ? 1 : 2), spacing: 20) {
+                    tile("Cities", "\(app.content.cities.count) cities, road by road", .cities) { if let c = app.content.city("kansas-city") { CityDrawing(city: c).padding(4) } }
+                    tile("States", "Every highway in your state", .states) { Sketch(lines: [], strong: ["CO"]).landColors(Look.bar, Look.land).padding(.horizontal, 6) }
+                    tile("Road collections", "Coast to coast, road trips and more", .collections) { Sketch(coast, color: Look.greenText, width: 2.6).landColors(Look.bar, Look.land).padding(.horizontal, 6) }
+                    tile("Records", "The longest, the highest and more", .rankings()) { bars }
+                    tile("Road numbers", "What 70, 95 or 435 tells you", .lessons) { numbers }
+                    tile("Road signs", "What the shapes and colors mean", .signs) { sign }
                 }
-                .scrollIndicators(.hidden)
+                .padding(.horizontal, Look.side).padding(.top, 10)
 
-                title("Roads that belong together", nil, nil)
-                ForEach(app.content.collections) { c in
-                    Button { app.open(.collection(c.id)) } label: { CollectionRow(collection: c) }.buttonStyle(QuietPress())
-                    Rule().padding(.leading, 126)
-                }
+                Heading("A road by chance").padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 12)
+                if let r = surprise { SurpriseRoad(road: r) { withAnimation(.snappy) { surprise = app.randomRoad(besides: r.id) } } }
 
-                title("State by state", nil) { app.open(.states) }
-                StatePicker { app.open(.state($0)) }.padding(.horizontal, Look.side)
+                Heading("Through the years").padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 4)
+                row(RoadSign(family: "hist", text: "66"), "How the highways were built", "Slide from 1926 to today") { app.open(.timeMachine) }
 
-                title("The longest, the highest, the most states", nil) { app.open(.rankings()) }
-                ForEach([(RoadKind.main, Ranking.longest), (.main, .highest), (.main, .states), (.us, .longest), (.main, .shortest)], id: \.1.title) { kind, rank in
-                    if let top = rank.order(app.atlas.roads.filter { $0.kind == kind }).first {
-                        Button { app.open(.rankings(kind, rank)) } label: { RoadRow(road: top, note: rank == .states ? "\(kind.label) in the most states" : "\(rank.title) \(kind.label)", figure: rank.figure(top)) }.buttonStyle(QuietPress())
-                        Rule().padding(.leading, 84)
-                    }
-                }
-
-                title("Learn to read the road", nil, nil)
-                lesson("How road numbers work", "Odd, even, two numbers or three", RoadSign(family: "i", text: "95")) { app.open(.lessons) }
-                lesson("Signs and what they mean", "From the red and blue shield to the green ones", RoadSign(family: "us", text: "50")) { app.open(.signs) }
-                lesson("How the highways were built", "Slide from 1926 to today", RoadSign(family: "hist", text: "66")) { app.open(.timeMachine) }
-
-                title("Every road by its kind", nil, nil)
+                Heading("All roads").padding(.horizontal, Look.side).padding(.top, 34).padding(.bottom, 4)
                 ForEach(RoadKind.allCases.filter { $0 != .historic }, id: \.self) { k in
                     let all = app.atlas.roads.filter { $0.kind == k }
-                    Button { app.open(.kind(k)) } label: {
-                        HStack(spacing: 14) {
-                            if let r = all.max(by: { $0.miles < $1.miles }) { SignView(r, height: r.sign.family == "name" ? 20 : 32).frame(width: 50) }
-                            Text(k.plural).font(.strong)
-                            Spacer()
-                            Text("\(all.count)").font(.strong).foregroundStyle(Look.quiet)
-                            Icon(.next, size: 18).foregroundStyle(Look.quiet)
-                        }
-                        .padding(.horizontal, Look.side).frame(minHeight: 54)
-                    }
-                    .buttonStyle(QuietPress())
-                    Rule().padding(.leading, 84)
+                    if let r = all.max(by: { $0.miles < $1.miles }) { row(r.sign, k.plural, nil, "\(all.count)") { app.open(.kind(k)) } }
                 }
             }
             .padding(.bottom, 36)
@@ -87,29 +64,71 @@ struct DiscoverScreen: View {
         .onAppear { if surprise == nil { surprise = Launch.open == "discover" ? app.road("US-50") : app.randomRoad() } }
     }
 
-    private var featured: [City] { ["denver", "kansas-city", "chicago", "new-york", "los-angeles", "atlanta", "houston", "washington", "st-louis", "dallas"].compactMap(app.content.city) }
-
-    @ViewBuilder private func title(_ text: String, _ under: String?, _ all: (() -> Void)?) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Heading(text)
-                if let all { Button("See all", action: all).font(.sign(15.5, .bold)).foregroundStyle(Look.greenText).fixedSize() }
+    private func tile<Picture: View>(_ title: String, _ under: String, _ page: Page, @ViewBuilder _ picture: () -> Picture) -> some View {
+        Button { app.open(page) } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                picture().frame(maxWidth: .infinity).frame(height: 112).background(Look.land).clipShape(.rect(cornerRadius: 12)).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.strong)
+                    Text(under).font(.small).foregroundStyle(Look.quiet)
+                }
+                .multilineTextAlignment(.leading)
             }
-            if let under { Text(under).font(.sign(15.5, .regular)).foregroundStyle(Look.quiet) }
+            .foregroundStyle(Look.ink)
         }
-        .padding(.horizontal, Look.side).padding(.top, 38).padding(.bottom, 12)
+        .buttonStyle(QuietPress()).accessibilityIdentifier("tile-" + title)
     }
 
-    private func lesson(_ title: String, _ under: String, _ sign: RoadSign, _ open: @escaping () -> Void) -> some View {
+    private var coast: [Road] { (app.content.collections.first?.roads ?? []).compactMap { app.road($0.road) } }
+
+    /// Three roads as long as they are, next to each other.
+    private var bars: some View {
+        let long = Ranking.longest.order(app.atlas.roads.filter { $0.kind == .main }).prefix(3), most = long.first?.miles ?? 1
+        return VStack(alignment: .leading, spacing: 9) {
+            ForEach(Array(long)) { r in
+                HStack(spacing: 8) {
+                    SignView(r, height: 24).frame(width: 27)
+                    GeometryReader { g in RoundedRectangle(cornerRadius: 3).fill(r == long.first ? Look.greenText : Look.asphalt).frame(width: g.size.width * r.miles / most) }.frame(height: 14)
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+    }
+
+    /// An even number runs across, an odd one up and down.
+    private var numbers: some View {
+        HStack(spacing: 18) {
+            VStack(spacing: 7) { SignView(RoadSign(family: "i", text: "70"), height: 46); arrow }
+            VStack(spacing: 7) { SignView(RoadSign(family: "i", text: "95"), height: 46); arrow.rotationEffect(.degrees(90)) }
+        }
+        .foregroundStyle(Look.greenText)
+    }
+    private var arrow: some View { Image(systemName: "arrow.left.and.right").font(.system(size: 22, weight: .bold)).frame(width: 30, height: 30) }
+
+    private var sign: some View {
+        VStack(alignment: .trailing, spacing: 0) {
+            Text("EXIT 261").font(.fixedSign(11, .heavy)).padding(.horizontal, 8).padding(.vertical, 3).background(Look.green, in: .rect(cornerRadius: 4)).overlay { RoundedRectangle(cornerRadius: 3).strokeBorder(.white, lineWidth: 1).padding(1.5) }.padding(.trailing, 6)
+            HStack(spacing: 9) {
+                SignView(RoadSign(family: "i", text: "25"), height: 32)
+                Text("NORTH").font(.fixedSign(20, .bold))
+                Image(systemName: "arrow.up.right").font(.system(size: 19, weight: .heavy))
+            }
+            .padding(.horizontal, 12).padding(.vertical, 10).background(Look.green, in: .rect(cornerRadius: 7)).overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(.white, lineWidth: 1.5).padding(2) }
+        }
+        .foregroundStyle(.white)
+    }
+
+    private func row(_ sign: RoadSign, _ title: String, _ under: String?, _ figure: String? = nil, _ open: @escaping () -> Void) -> some View {
         VStack(spacing: 0) {
             Button(action: open) {
                 HStack(spacing: 14) {
-                    SignView(sign, height: 38).frame(width: 50)
-                    VStack(alignment: .leading, spacing: 2) { Text(title).font(.strong); Text(under).font(.small).foregroundStyle(Look.quiet) }
+                    SignView(sign, height: sign.family == "name" ? 20 : 36).frame(width: 50)
+                    VStack(alignment: .leading, spacing: 2) { Text(title).font(.strong); if let under { Text(under).font(.small).foregroundStyle(Look.quiet) } }
                     Spacer(minLength: 0)
+                    if let figure { Text(figure).font(.strong).foregroundStyle(Look.quiet) }
                     Icon(.next, size: 18).foregroundStyle(Look.quiet)
                 }
-                .padding(.horizontal, Look.side).padding(.vertical, 12)
+                .foregroundStyle(Look.ink).padding(.horizontal, Look.side).padding(.vertical, 8).frame(minHeight: 54)
             }
             .buttonStyle(QuietPress())
             Rule().padding(.leading, 84)
@@ -197,7 +216,7 @@ struct CityDrawing: View {
     }
 }
 
-private struct CollectionRow: View {
+struct CollectionRow: View {
     let collection: RoadCollection
     @Environment(AppModel.self) private var app
     var body: some View {

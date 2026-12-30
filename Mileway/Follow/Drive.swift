@@ -113,14 +113,14 @@ struct Ahead: Hashable, Identifiable {
             let top = abs(s.mile - r.highestMile) < 2 && r.highestFeet > 3000 ? "Near the highest point of the road, \(u.up(r.topFeet))" : nil
             switch s.kind {
             case .tunnel: all.append((Ahead(kind: .tunnel, name: s.name, text: top ?? "The road goes through a tunnel here", mile: s.mile), 2))
-            case .pass: all.append((Ahead(kind: .pass, name: s.name, text: top ?? "\(u.up(Describe.round10(d.height(at: s.mile, of: r.miles)))) above the sea", mile: s.mile), 2))
+            case .pass: all.append((Ahead(kind: .pass, name: s.name, text: top ?? "\(u.up(Describe.round10(d.height(at: s.mile, of: r.miles)))) above sea level", mile: s.mile), 2))
             case .bridge where s.size > 0.4: all.append((Ahead(kind: .bridge, name: s.name, text: "A long bridge carries the road here", mile: s.mile), 2.5))
             case .np: all.append((Ahead(kind: .park, name: s.name, text: s.away < 1 ? "The road goes through the park" : "\(u.text(s.away.rounded())) from the road, in a straight line", mile: s.mile), 2.2))
             default: break
             }
         }
         if r.highestFeet > 2000, !all.contains(where: { abs($0.0.mile - r.highestMile) < 2 && [.tunnel, .pass].contains($0.0.kind) }) {
-            all.append((Ahead(kind: .top, name: "Highest point", text: "\(u.up(r.topFeet)) above the sea", mile: r.highestMile), 1.5))
+            all.append((Ahead(kind: .top, name: "Highest point", text: "\(u.up(r.topFeet)) above sea level", mile: r.highestMile), 1.5))
         }
         // The important things first; the rest only where there is room between them.
         var picks: [Ahead] = []

@@ -28,6 +28,9 @@ struct RootView: View {
     @Environment(AppModel.self) private var app
     @State private var opened: Set<AppTab> = [.atlas]
 
+    /// Nobody has pressed Start on this phone yet.
+    private var isNew: Bool { Settings.shared.startedOn == nil }
+
     var body: some View {
         @Bindable var app = app
         VStack(spacing: 0) {
@@ -53,6 +56,8 @@ struct RootView: View {
         .fullScreenCover(item: $app.follow) { FollowScreen(request: $0) }
         .sheet(item: $app.poster) { PosterScreen(road: $0) }
         .fullScreenCover(isPresented: $app.isSearching) { SearchScreen() }
+        .accessibilityHidden(isNew)
+        .overlay { if isNew { WelcomeScreen { withAnimation(.easeOut(duration: 0.3)) { Settings.shared.startedOn = .now } }.transition(.opacity) } }
         .task { Opener.run(app); await Launch.goDown() }
     }
 

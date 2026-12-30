@@ -7,14 +7,14 @@ Written Dec 29, 2026, before the first line of the app.
 Open the app and you are looking at the country's roads. Pick one, see where it goes, and follow it from end to end.
 No sign-up, no questions, no permission prompts on the way in.
 
-Four tabs: **Atlas**, **Discover**, **Compare**, **Saved**. Search is reachable from all of them.
+A welcome screen on the first launch says what the app is. Then four tabs: **Map**, **Discover**, **Compare**, **Saved**. Search is reachable from all of them.
 
 ## Screens
 
-1. Atlas: home map, map layers, road preview, what road am I on
+1. Map: home map, map layers, road preview, what road am I on
 2. Search: results for a number that several roads share (470), roads between two cities
-3. Road page: overview, journey, geography, connections, along the way, history
-4. Follow the Road: driving, mountains in 3D, crossing a state line
+3. Road page: overview, stops (with the sights), hills, connections, history
+4. Ride along in 3D: driving, mountains in 3D, crossing a state line
 5. Discover: home, collection, rankings, a state, a city, a city's roads explained, how numbers work, signs
 6. Compare: pick roads, results
 7. Saved: saved roads and places, passport
@@ -40,7 +40,7 @@ pictures load while you look at them. Without a connection the app still opens, 
 
 **Hills:** Terrain Tiles on AWS, printed in one green ink. The same data gives the climb of each road and the mountains in 3D.
 
-**Follow the Road in 3D: Metal**, which comes with iOS. Mountains are built on the phone from the height data. In the first
+**Ride along in 3D: Metal**, which comes with iOS. Mountains are built on the phone from the height data. In the first
 drawing they were too smooth and the road stopped. Three changes fix that: finer heights, shading computed from heights twice as fine
 as the shape itself, and a road that is laid over the land all the way to the horizon.
 
@@ -49,8 +49,8 @@ as the shape itself, and a road that is laid over the land all the way to the ho
 ## The look
 
 Highway signs, not a travel app. White, asphalt, sign green as the one accent. Yellow only ever means "you are here".
-Overpass, a free font drawn from US highway lettering. The black road band is how you move: it picks a road on the Atlas,
-steps through a city, and is the timeline in Follow the Road. Dark mode keeps the same roles.
+Overpass, a free font drawn from US highway lettering. The black road band is how you move: it picks a road on the map,
+steps through a city, and is the timeline of the ride. Dark mode keeps the same roles.
 
 Words: no term that a first-time user would have to look up. Road words (like "beltway") are only used where the app explains them.
 

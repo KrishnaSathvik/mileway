@@ -15,7 +15,7 @@ struct SavedScreen: View {
                 HStack {
                     Text("Saved").font(.pageTitle).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    Button { showsSettings = true } label: { Icon(.settings).frame(width: 44, height: 44) }.foregroundStyle(Look.ink).accessibilityLabel("Settings").accessibilityIdentifier("settings")
+                    Button { showsSettings = true } label: { NamedIcon(.settings, "Settings") }.foregroundStyle(Look.ink).accessibilityLabel("Settings").accessibilityIdentifier("settings")
                 }
                 .padding(.horizontal, Look.side).padding(.top, 6)
                 Button { app.open(.passport) } label: { PassportStrip() }.buttonStyle(QuietPress()).padding(.horizontal, 12).padding(.top, 10).accessibilityIdentifier("passport")
@@ -26,9 +26,9 @@ struct SavedScreen: View {
                         Heading("Nothing saved yet")
                         HStack(alignment: .top, spacing: 14) {
                             Icon(.saved, size: 28).foregroundStyle(Look.greenText)
-                            Text("Tap this mark on any road, state, city or sight, and you’ll find it here.").font(.reading).lineSpacing(3)
+                            Text("Tap Save on any road, state, city or sight, and you’ll find it here.").font(.reading).lineSpacing(3)
                         }
-                        Button("Look at the map") { app.tab = .atlas }.buttonStyle(MainButton()).padding(.top, 12)
+                        Button("Open the map") { app.tab = .atlas }.buttonStyle(MainButton()).padding(.top, 12)
                     }
                     .padding(.horizontal, Look.side).padding(.top, 34)
                 }
@@ -67,7 +67,7 @@ struct SavedScreen: View {
 
                 let recent = k.recent.compactMap(app.road)
                 if !recent.isEmpty {
-                    Heading("Looked at lately").padding(.horizontal, Look.side).padding(.top, 34).padding(.bottom, 10)
+                    Heading("Recently viewed").padding(.horizontal, Look.side).padding(.top, 34).padding(.bottom, 10)
                     ScrollView(.horizontal) {
                         HStack(spacing: 10) {
                             ForEach(recent) { r in
@@ -85,7 +85,7 @@ struct SavedScreen: View {
         .alert("New list", isPresented: $isNaming) {
             TextField("Name", text: $name)
             Button("Cancel", role: .cancel) {}
-            Button("Make it") {
+            Button("Create") {
                 let l = Keepsakes.List(name: name.trimmingCharacters(in: .whitespaces).isEmpty ? "My roads" : name.trimmingCharacters(in: .whitespaces))
                 app.keep.change { $0.lists.insert(l, at: 0) }
                 app.open(.list(l.id))
@@ -123,7 +123,7 @@ private struct PassportStrip: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack { Text("Road passport").font(.sign(20, .heavy, relativeTo: .title3)); Spacer(); Icon(.next, size: 18).opacity(0.7) }
             if driven.isEmpty && seen.isEmpty {
-                Text("Collect the signs of the roads you explore here and the ones you drive for real.").font(.sign(16, .regular)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Text("Collect the signs of the roads you open in the app and of those you have really driven.").font(.sign(16, .regular)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             } else {
                 HStack(spacing: 28) {
                     figure(driven.count, "driven"); figure(seen.count, "explored")
@@ -233,7 +233,7 @@ struct PassportPage: View {
                         Text("\(mine.count)").font(.sign(62, .heavy, relativeTo: .largeTitle)).foregroundStyle(Look.greenText).contentTransition(.numericText())
                         Text(showsDriven ? (mine.count == 1 ? "road driven" : "roads driven") : (mine.count == 1 ? "road explored" : "roads explored")).font(.sign(22, .bold, relativeTo: .title2))
                     }
-                    Text(showsDriven ? "Roads you have been on in real life. You mark them yourself, and one trip on a part of the road is enough." : "Roads you have opened or followed here in the app.").font(.reading).foregroundStyle(Look.quiet).lineSpacing(3)
+                    Text(showsDriven ? "Roads you have been on in real life. You mark them yourself, and one trip on a part of the road is enough." : "Roads you have opened here in the app.").font(.reading).foregroundStyle(Look.quiet).lineSpacing(3)
                     // While marking, the signs come right to the top.
                     if !mine.isEmpty, !isMarking {
                         let states = Set(mine.flatMap(\.states))

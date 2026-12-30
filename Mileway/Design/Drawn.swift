@@ -97,7 +97,7 @@ enum Glyph: String {
     case bridge = "M2 17H22M2 12C7 12 7 5 7 5V20M22 12C17 12 17 5 17 5V20M7 5C7 14 17 14 17 5"
     case river = "M3 8C6 5 9 11 12 8C15 5 18 5 21 8M3 14C6 11 9 17 12 14C15 11 18 11 21 14"
     case tree = "M12 21V16M12 3 18 11H15L19 16H5L9 11H6Z"
-    case settings = "M3 7H13M18 7H21M18 7A2.5 2.5 0 1 1 13 7A2.5 2.5 0 1 1 18 7M3 17H6M11 17H21M11 17A2.5 2.5 0 1 1 6 17A2.5 2.5 0 1 1 11 17"
+    case settings = "M10.0 5.4 10.4 2.8 13.6 2.8 14.0 5.4 15.2 5.9 17.4 4.4 19.6 6.6 18.1 8.8 18.6 10.0 21.2 10.4 21.2 13.6 18.6 14.0 18.1 15.2 19.6 17.4 17.4 19.6 15.2 18.1 14.0 18.6 13.6 21.2 10.4 21.2 10.0 18.6 8.8 18.1 6.6 19.6 4.4 17.4 5.9 15.2 5.4 14.0 2.8 13.6 2.8 10.4 5.4 10.0 5.9 8.8 4.4 6.6 6.6 4.4 8.8 5.9ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12"
     case clock = "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12.5L15.5 14.5"
 }
 
@@ -123,5 +123,19 @@ struct Icon: View {
             .background { if isFilled { GlyphShape(glyph: glyph).fill() } }
             .frame(width: s, height: s)
             .accessibilityHidden(true)
+    }
+}
+
+/// A drawing with its name under it, so that nobody has to guess what it does.
+struct NamedIcon: View {
+    let glyph: Glyph, name: String
+    var isFilled = false
+    init(_ glyph: Glyph, _ name: String, isFilled: Bool = false) { self.glyph = glyph; self.name = name; self.isFilled = isFilled }
+    var body: some View {
+        VStack(spacing: 3) {
+            Icon(glyph, size: 21, isFilled: isFilled)
+            Text(name).font(.fixedSign(11, .semibold)).lineLimit(1).fixedSize()
+        }
+        .frame(minWidth: 48, minHeight: 46).contentShape(.rect)
     }
 }

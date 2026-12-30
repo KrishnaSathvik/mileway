@@ -23,7 +23,7 @@ public enum Numbers {
         case .city where n > 99:
             let family = road.states == ["HI"] ? "H-\(n % 100)" : parent.map(\.short) ?? "I-\(n % 100)", first = n / 100
             if n == 238 { return [Clue(part: "238", says: "This number breaks the rule, since there is no I-38. California asked for it because the road already was State Route 238.")] }
-            var result = [Clue(part: String(format: "%02d", n % 100), says: "It belongs to the \(family) family.")]
+            var result = [Clue(part: String(format: "%02d", n % 100), says: "The last two numbers mean that it branches off \(family).")]
             result.append(Clue(part: "\(first)", says: first % 2 == 0 ? "An even first number usually means it goes around or through a city and joins an Interstate at both ends." : "An odd first number usually means it leads into a city or out to one place and ends there."))
             return result
         case .us where n <= 101:
