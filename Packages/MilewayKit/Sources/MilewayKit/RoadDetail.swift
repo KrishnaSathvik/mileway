@@ -36,6 +36,8 @@ public struct RoadDetail: Sendable {
         /// Miles away from the road. 0 means on the road.
         public let away: Double
         public let size: Double
+        /// States it lies in, where that is not simply the state the road is in at that mile.
+        public let states: [String]
         public var id: String { "\(name)|\(mile)" }
         public var isOnTheRoad: Bool { away < 0.6 || kind == .tunnel || kind == .bridge || kind == .pass || kind == .river }
     }
@@ -66,7 +68,7 @@ public struct RoadDetail: Sendable {
         exits = rows("exits").map { Exit(number: s($0[0]), mile: d($0[1]), toward: $0[2] as? [String] ?? [], roads: $0[3] as? [String] ?? []) }
         meetings = rows("meets").map { Meeting(road: s($0[0]), mile: d($0[1])) }
         shared = rows("shares").map { Shared(road: s($0[0]), from: d($0[1]), to: d($0[2])) }
-        sights = rows("sights").compactMap { r in SightKind(rawValue: s(r[0])).map { Sight(kind: $0, name: s(r[1]), mile: d(r[2]), away: d(r[3]), size: d(r[4])) } }.sorted { $0.mile < $1.mile }
+        sights = rows("sights").compactMap { r in SightKind(rawValue: s(r[0])).map { Sight(kind: $0, name: s(r[1]), mile: d(r[2]), away: d(r[3]), size: d(r[4]), states: r.count > 5 ? r[5] as? [String] ?? [] : []) } }.sorted { $0.mile < $1.mile }
         heights = (o["prof"] as? [Any] ?? []).map(d)
         tolls = rows("toll").map { d($0[0])...max(d($0[0]), d($0[1])) }
         names = rows("names").map { (s($0[0]), d($0[1])) }
@@ -75,6 +77,12 @@ public struct RoadDetail: Sendable {
     }
 
     public func state(at mile: Double) -> StatePart? { states.first { mile >= $0.from && mile <= $0.to } ?? (mile < 1 ? states.first : states.last) }
+
+    /// The states a sight is in. Two for a bridge across a state line, or a park on both sides of one.
+    public func states(of sight: Sight) -> [String] { sight.states.isEmpty ? [state(at: sight.mile)?.code].compactMap { $0 } : sight.states }
+
+    /// True where the road stops and starts again somewhere else.
+    public func isBroken(at mile: Double) -> Bool { partMiles.dropFirst().dropLast().contains { abs($0 - mile) < 0.3 } }
 
     public func height(at mile: Double, of total: Double) -> Double {
         guard heights.count > 1, total > 0 else { return heights.first ?? 0 }

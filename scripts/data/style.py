@@ -33,7 +33,7 @@ def build(dark):
     def places(id,f):
         L.append(dict(id=id,filter=f,type='symbol',source='atlas',**{'source-layer':'places'},layout={'icon-image':'place','icon-allow-overlap':False,'text-optional':False,'text-field':['get','name'],'text-font':['OverpassBold'],'text-size':zl(3,11.5,6,['case',['>=',['get','p'],400000],14.5,12.5],10,['case',['>=',['get','p'],50000],17,13.5]),'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.55,'text-justify':'auto','text-max-width':8,'text-padding':3,'symbol-sort-key':['-',0,['get','p']]},paint={'text-color':C['ink'],'text-halo-color':C['halo'],'text-halo-width':1.7}))
     places('places',['<',['get','p'],250000])
-    L+=[shield('state-signs',['state'],.8,320,7.5),shield('us-signs',['us','scenic','historic'],.8,360,5.6),shield('city-signs',['city','toll'],.82,300,6.6),shield('interstate-signs',['main'],zl(2.2,.62,3.5,.78,7,1),zl(2.2,150,5,165,8,250,10,300),1.8)]
+    L+=[shield('state-signs',['state'],.8,320,7.5),shield('us-signs',['us','scenic','historic'],.8,360,5.6),shield('city-signs',['city','toll'],.82,300,6.6),shield('interstate-signs',['main'],zl(2.2,.62,3.5,.78,7,1),zl(2.2,150,5,165,8,210,10,240),1.8)]
     places('cities',['>=',['get','p'],250000])
     return dict(version=8,name='Mileway '+('dark' if dark else 'light'),glyphs='{glyphs}/{fontstack}-{range}.pbf',sources=dict(hills=dict(type='raster',url='{hills}',tileSize=256),atlas=dict(type='vector',url='{atlas}')),layers=L)
 if __name__=='__main__':

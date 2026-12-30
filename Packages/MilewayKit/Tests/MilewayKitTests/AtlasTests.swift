@@ -53,6 +53,20 @@ private func first(_ q: String, _ n: Int = 6) -> [String] {
             #expect(atlas.line(r).passes(through: box(c.lon, c.lat, 0.0005)), "\(r.id)")
         }
     }
+    /// A road can pass a park or a bridge that lies across the state line.
+    @Test func sightsNameTheirOwnState() throws {
+        func states(_ road: String, _ name: String) throws -> [String] {
+            let d = try #require(atlas.detail(atlas[road]!)), s = try #require(d.sights.first { $0.name == name }, "\(road) \(name)")
+            return d.states(of: s)
+        }
+        #expect(try states("nj-turnpike", "Independence National Historical Park") == ["PA"])
+        #expect(try states("I-57", "Indiana Dunes National Park") == ["IN"])
+        #expect(try states("I-90", "Lookout Pass") == ["ID", "MT"])
+        #expect(try states("I-70", "Eisenhower Tunnel") == ["CO"])
+        // I-74 stops in Ohio and starts again in North Carolina.
+        let d = try #require(atlas.detail(atlas["I-74"]!)), ohio = try #require(d.states.first { $0.code == "OH" })
+        #expect(d.isBroken(at: ohio.to) && !d.isBroken(at: d.states[0].to))
+    }
     @Test func savingWorks() {
         var k = Keepsakes()
         k.toggle(.init(kind: .road, ref: "I-70"))

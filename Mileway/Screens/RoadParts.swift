@@ -251,7 +251,7 @@ struct SightsPart: View {
                 Choice(options: [(Pick.all, "Everything"), (.parks, "Parks"), (.crossings, "Bridges and more")], value: $pick, isFull: true).background(Look.tint, in: .rect(cornerRadius: Look.corner)).padding(.top, 18).padding(.bottom, 8)
                 let all = shown
                 if all.isEmpty { Text("None of these along \(road.short).").font(.reading).foregroundStyle(Look.quiet).padding(.top, 16) }
-                ForEach(all.prefix(limit)) { s in SightRow(sight: s, road: road, state: detail.state(at: s.mile)?.name ?? ""); Rule().padding(.leading, 52) }
+                ForEach(all.prefix(limit)) { s in SightRow(sight: s, road: road, states: detail.states(of: s).map(States.name)); Rule().padding(.leading, 52) }
                 if all.count > limit { Button("Show \(min(all.count - limit, 40)) more") { limit += 40 }.buttonStyle(SecondButton()).padding(.top, 14) }
                 Text("Distances to parks are in a straight line. The drive is longer.").font(.small).foregroundStyle(Look.quiet).padding(.top, 14)
             }
@@ -269,8 +269,13 @@ extension RoadDetail.SightKind {
 struct SightRow: View {
     let sight: RoadDetail.Sight
     let road: Road
-    let state: String
+    let states: [String]
     @Environment(AppModel.self) private var app
+
+    private var place: String {
+        let list = Words.list(states)
+        return states.count > 1 && ![.np, .nat, .sp].contains(sight.kind) ? "between \(list)" : "in \(list)"
+    }
 
     var body: some View {
         let u = Settings.shared.units, on = app.keep.all.has(.sight, sight.name, on: road.id)
@@ -278,7 +283,7 @@ struct SightRow: View {
             Icon(sight.kind.glyph, size: 24).foregroundStyle(Look.greenText).frame(width: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sight.name).font(.strong)
-                Text("\(sight.kind.label) in \(state)").font(.small).foregroundStyle(Look.quiet)
+                Text("\(sight.kind.label) \(place)").font(.small).foregroundStyle(Look.quiet)
                 Text(sight.isOnTheRoad ? "On the road, \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))" : "\(u.text(sight.away.rounded())) away from \(u == .miles ? "mile" : "kilometer") \(u.number(sight.mile.rounded()))").font(.small).foregroundStyle(Look.quiet)
             }
             Spacer(minLength: 0)

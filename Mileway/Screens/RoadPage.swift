@@ -213,7 +213,7 @@ struct OverviewPart: View {
             Fact("Driving time, no stops", Describe.hours(road.miles, road.kind))
             if road.kind.isInterstate || road.kind == .toll || road.tollMiles >= 1 || road.pay != nil { Fact("Where you pay", road.tollWords) }
             let names = detail.names.prefix(3).filter { $0.name != road.title }.map(\.name)
-            if !names.isEmpty { Fact("Also called", names.joined(separator: "\n")) }
+            if !names.isEmpty { Fact("Also called", names.joined(separator: ", ")) }
             if road.gaps > 0 { Fact("In pieces", road.gaps == 1 ? "There is a gap where the road stops and starts again" : "There are gaps where the road stops and starts again") }
             Text(road.isOfficialLength ? "The length is the published one. Other distances are measured along the road." : "Length and distances are measured along the road.").font(.small).foregroundStyle(Look.quiet).padding(.top, 10)
         }

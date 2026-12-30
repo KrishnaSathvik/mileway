@@ -142,7 +142,7 @@ struct StatePage: View {
                     let next = neighbors(all.map(\.road))
                     if !next.isEmpty {
                         Heading("Drive on into").padding(.horizontal, Look.side).padding(.top, 32).padding(.bottom, 4)
-                        ForEach(next, id: \.0) { n in Button { app.open(.state(n.0)) } label: { Fact(States.name(n.0), "by " + n.1.prefix(4).joined(separator: ", ")).padding(.horizontal, Look.side) }.buttonStyle(QuietPress()) }
+                        ForEach(next, id: \.0) { n in Button { app.open(.state(n.0)) } label: { Fact(States.name(n.0), "by " + (n.1.count > 4 ? n.1.prefix(3).joined(separator: ", ") + " and \(n.1.count - 3) more" : Words.list(n.1))).padding(.horizontal, Look.side) }.buttonStyle(QuietPress()) }
                     }
                 }
                 .padding(.bottom, 36)
@@ -187,8 +187,9 @@ struct StatePage: View {
     private func neighbors(_ roads: [Road]) -> [(String, [String])] {
         var found: [String: [String]] = [:]
         for r in roads where [.main, .us].contains(r.kind) && r.states.count > 1 {
-            let s = app.atlas.detail(r)?.states.map(\.code) ?? []
-            for i in s.indices.dropLast() {
+            guard let d = app.atlas.detail(r) else { continue }
+            let s = d.states.map(\.code)
+            for i in s.indices.dropLast() where !d.isBroken(at: d.states[i].to) {
                 let pair = [s[i], s[i + 1]]
                 if let k = pair.firstIndex(of: code), !(found[pair[1 - k]] ?? []).contains(r.short) { found[pair[1 - k], default: []].append(r.short) }
             }
