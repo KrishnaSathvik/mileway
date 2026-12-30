@@ -4,6 +4,7 @@ D='/home/user/mileway/Mileway/Resources/Data/'; M='/home/user/mileway/Mileway/Re
 raw=lambda b:(lambda c:c.compress(b)+c.flush())(zlib.compressobj(9,zlib.DEFLATED,-15))
 def town(n):
     n=n.split(' / ')[0]; n=re.sub(r'^(Town/Village of |Village/|Borough of )','',n); n=re.sub(r' (Borough|CDP)$','',n)
+    n={'Lower':'Lower Township','Blue Eye, MO':'Blue Eye'}.get(n,n)
     return re.sub(r'^(Wolf Point|Poplar|Busby|Brockton) District$',r'\1',n).replace("'",'’')
 def varint(b,i):
     s=v=0
@@ -44,6 +45,8 @@ if __name__=='__main__':
     I=json.load(open(D+'roads.json')); o=bytearray(); n=0
     for r in I:
         f=f"detail_json/{r['id']}.json"; d=json.load(open(f))
+        for k in 'ab':
+            if isinstance(r[k],list): r[k][0]=town(r[k][0])
         for t in d['towns']: n+=town(t[0])!=t[0]; t[0]=town(t[0])
         b=json.dumps(d,separators=(',',':'),ensure_ascii=False).encode(); open(f,'wb').write(b); z=raw(b); r['at']=[len(o),len(z)]; o+=z
     open(D+'details.bin','wb').write(o); json.dump(I,open(D+'roads.json','w'),separators=(',',':'),ensure_ascii=False); print('on pages',n)
