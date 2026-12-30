@@ -22,6 +22,20 @@ def road(t,st):
     t=re.sub(r'(?<![\w-])(SR|SH|STH|TH|CR|CSAH|FM|RM|RR|BW|WIS|M|K)[ -](?=[A-Z]{0,2}\d)',one,t)
     t=re.sub(r'^(CTH|CR)[ -](?=[A-Z]{1,3}\b)','County Road ',t)
     return t
+ST={'Rd':'Road','Hwy':'Highway','Ave':'Avenue','Blvd':'Boulevard','Pkwy':'Parkway','Dr':'Drive','Univ':'University','Intl':'International'}
+def place(t):
+    """Where an exit leads, as (maybe several) plain names."""
+    out=[]
+    for q in t.split('|'):
+        q=q.strip()
+        if len(q)<2: continue
+        q=re.sub(r'\b('+'|'.join(ST)+r')\b\.?',lambda m:'Dr.' if m[1]=='Dr' and (m.start()==0 or q[:m.start()].endswith('Rev. ')) else ST[m[1]],q); q=re.sub(r'^Drive (?=M\.|Martin|Humph|F E)|(?<=Rev\. )Drive ','Dr. ',q); q=re.sub(r'(?<=\w )St\.?(?= (North|South|East|West|NE|NW|SE|SW)$|$)','Street',q)
+        q=re.sub(r'^E (?=[A-Z])','East ',q)
+        if q.isupper() and len(q)>5 and not re.search(r'\d',q): q=q.title()
+        q=re.sub(r'\bPIKEPASS\b','Pikepass',q)
+        if q[0].islower() and not re.match(r'^(to |iPark|deKoven)',q): q=q[0].upper()+q[1:] if ' ' not in q else q.title()
+        q=re.sub(r'^to ','To ',q).replace("'",'’'); q in out or out.append(q)
+    return out
 def number(x):
     x=re.sub(r'^Exit ','',x.replace('А','A')).rstrip('.')
     x=re.sub(r'\s*[;&,/]\s*','-',x.replace('–','-')); x=re.sub(r'(?<=\d) (?=[A-Z]\b)','',x)
@@ -49,7 +63,7 @@ if __name__=='__main__':
             ls=[]
             for k in(2,3):
                 L=[]
-                for t in e[k]:
+                for t in [y for t in e[k] for y in place(t)]:
                     x=road(t,st)
                     if x!=t: c['road']+=1; show.setdefault(re.sub(r'\d+','#',t)+'>',t+' > '+x)
                     if x not in L: L.append(x)
