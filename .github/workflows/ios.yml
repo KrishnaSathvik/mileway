@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 concurrency:
   # New pictures don't stop tests that are still running, and the other way around.
-  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only intel]') && github.sha || contains(github.event.head_commit.message, '[pictures]') && 'pictures' || contains(github.event.head_commit.message, '[audit') && 'audit' || 'tests' }}
+  group: ios-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only ') && github.sha || contains(github.event.head_commit.message, '[pictures]') && 'pictures' || contains(github.event.head_commit.message, '[audit') && 'audit' || 'tests' }}
   cancel-in-progress: true
 permissions:
   contents: read
