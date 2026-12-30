@@ -28,6 +28,8 @@ pages() { # simulator, list, mark at the end of the names, more switches
       xcrun simctl spawn "$1" launchctl list | grep -c mileway > /dev/null || echo "::error title=closed::$name $n closed by itself"
       if [[ -n "$last" ]] && cmp -s "$last" "$file"; then rm "$file"; break; fi
       last="$file"
+      # Into the log at once, so that nothing is lost when a slow Mac runs out of time.
+      sips -Z 1250 -s format jpeg -s formatOptions 55 "$file" --out "$file.jpg" > /dev/null && base64 -b 3000 -i "$file.jpg" | sed "s/^/ONE:$name-$n$3:/"; rm -f "$file.jpg"
     done
   done 3< "$list"
 }
@@ -37,10 +39,10 @@ if [[ "$what" != audit-pace ]]; then
     xcrun simctl ui "$small" appearance dark
     { pages "$small" "$here/scripts/audit-small.txt" -se-dark
       xcrun simctl ui "$small" appearance light
-      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } > "$out/small.txt" 2>&1 & other=$!
+      only="(I-90-[1456]|disc|city|compare-r|saved|here|settings|ways|atlas|follow |search)"; pages "$small" "$here/scripts/audit-small.txt" -se-huge "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL"; } & other=$!
   }
   [[ "$what" == audit-small ]] || pages "$big" "$here/scripts/audit-pages.txt" ""
-  [[ "$what" == audit-big* ]] || { wait $other; cat "$out/small.txt"; }
+  [[ "$what" == audit-big* ]] || wait $other
 fi
 [[ "$what" == audit || "$what" == audit-pace ]] || exit 0
 [[ "$only" == . ]] || exit 0
